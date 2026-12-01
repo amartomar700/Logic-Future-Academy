@@ -1,1021 +1,2350 @@
 <!DOCTYPE html>
 <html lang="hi">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CCTV Drag &amp; Drop + Hanging TV Cable Lab | Logic Future Academy</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Logic Future Academy – CCTV Packet Lab</title>
+  <style>
+    :root {
+      --bg-0: #060b14;
+      --bg-1: #0c1526;
+      --bg-2: #111e36;
+      --bg-3: #172847;
+      --border: #24385c;
+      --border-bright: #38bdf8;
+      --text: #e6eef8;
+      --muted: #8fa3bf;
+      --accent: #0ea5e9;
+      --accent-2: #38bdf8;
+      --ok: #22c55e;
+      --err: #ef4444;
+      --warn: #eab308;
+      --idle: #64748b;
+      --font-ui: "Segoe UI", "Noto Sans Devanagari", system-ui, -apple-system, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Noto+Serif+Devanagari:wght@600;700&display=swap" rel="stylesheet">
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      background: var(--bg-0);
+      color: var(--text);
+      font-family: var(--font-ui);
+      font-size: 13px;
+      overflow: hidden;
+    }
 
-    <style>
-        :root {
-            --navy-dark: #071629;
-            --navy: #0f294a;
-            --navy-mid: #1e3a8a;
-            --gold: #d97706;
-            --gold-light: #fcd34d;
-            --bg: #eef2f6;
-            --card: #ffffff;
-            --text: #1e293b;
-            --muted: #64748b;
-            --border: #cbd5e1;
-            --success: #15803d;
-            --danger: #b91c1c;
-        }
+    button, input, select, textarea {
+      font-family: var(--font-ui);
+      color: var(--text);
+    }
 
-        * {
-            box-sizing: border-box;
-            font-family: 'Noto Sans Devanagari', sans-serif;
-        }
+    .app-shell {
+      display: grid;
+      grid-template-rows: 46px 1fr 165px;
+      height: 100vh;
+      width: 100vw;
+    }
 
-        body {
-            margin: 0;
-            background: var(--bg);
-            color: var(--text);
-            line-height: 1.6;
-        }
+    /* TOP TOOLBAR */
+    .top-toolbar {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 0 10px;
+      background: var(--bg-1);
+      border-bottom: 1px solid var(--border);
+      overflow-x: auto;
+      white-space: nowrap;
+    }
+    .brand-tag {
+      font-weight: 700;
+      color: var(--accent-2);
+      letter-spacing: 0.3px;
+      margin-right: 6px;
+      font-size: 13px;
+    }
+    .tool-sep {
+      width: 1px;
+      height: 22px;
+      background: var(--border);
+      margin: 0 3px;
+      flex-shrink: 0;
+    }
+    .t-btn {
+      background: var(--bg-2);
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      padding: 5px 8px;
+      font-size: 12px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: 0.15s ease;
+    }
+    .t-btn:hover { border-color: var(--accent-2); background: var(--bg-3); }
+    .t-btn.active { background: #075985; border-color: var(--accent-2); color: #fff; font-weight: 600; }
+    .t-btn.danger:hover { border-color: var(--err); color: #fca5a5; }
+    .zoom-readout { font-family: var(--font-mono); font-size: 11.5px; color: var(--muted); min-width: 42px; text-align: center; }
 
-        .hidden { display: none !important; }
+    /* MAIN WORKBENCH */
+    .main-area {
+      display: grid;
+      grid-template-columns: 245px 1fr 310px;
+      min-height: 0;
+      overflow: hidden;
+    }
 
-        .top-hdr {
-            background: var(--navy);
-            color: #ffffff;
-            padding: 13px 18px;
-            border-bottom: 4px solid var(--gold);
-            position: sticky;
-            top: 0;
-            z-index: 100;
-        }
-        .hdr-inner {
-            max-width: 1320px;
-            margin: 0 auto;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 10px;
-        }
-        .hdr-title {
-            margin: 0;
-            font-family: 'Noto Serif Devanagari', serif;
-            font-size: 19px;
-        }
-        .hdr-sub {
-            margin: 2px 0 0 0;
-            font-size: 12px;
-            color: var(--gold-light);
-        }
-        .hdr-btns {
-            display: flex;
-            gap: 8px;
-            flex-wrap: wrap;
-        }
-        .hdr-btn, .hdr-link {
-            color: #ffffff;
-            text-decoration: none;
-            font-size: 12.5px;
-            padding: 6px 11px;
-            border-radius: 6px;
-            border: 1px solid rgba(255,255,255,0.25);
-            background: transparent;
-            cursor: pointer;
-            font-weight: 600;
-        }
-        .hdr-btn:hover, .hdr-link:hover {
-            background: rgba(255,255,255,0.12);
-            color: var(--gold-light);
-        }
-        .hdr-gold {
-            background: var(--gold);
-            border-color: var(--gold);
-        }
+    .panel {
+      background: var(--bg-1);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+      overflow: hidden;
+    }
+    .panel-right {
+      border-right: none;
+      border-left: 1px solid var(--border);
+    }
+    .panel-header {
+      padding: 8px 10px;
+      font-weight: 700;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      color: var(--accent-2);
+      background: var(--bg-2);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .panel-body {
+      padding: 8px;
+      overflow-y: auto;
+      flex: 1;
+    }
 
-        .wrap {
-            max-width: 1320px;
-            margin: 16px auto;
-            padding: 0 12px;
-        }
+    /* LEFT PALETTE */
+    .cat-block { margin-bottom: 10px; }
+    .cat-title {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 5px;
+      padding-left: 2px;
+    }
+    .dev-palette-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 6px 8px;
+      margin-bottom: 4px;
+      background: var(--bg-2);
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      cursor: grab;
+      font-size: 12px;
+    }
+    .dev-palette-item:hover { border-color: var(--accent-2); background: var(--bg-3); }
+    .dev-palette-item .add-quick {
+      background: var(--bg-3);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 1px 6px;
+      font-size: 11px;
+      cursor: pointer;
+    }
 
-        .status-bar {
-            background: var(--card);
-            border: 1px solid var(--border);
-            border-radius: 8px;
-            padding: 10px 14px;
-            margin-bottom: 12px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 8px;
-            font-size: 13px;
-        }
-        .pill {
-            display: inline-block;
-            padding: 3px 10px;
-            border-radius: 14px;
-            font-size: 12px;
-            font-weight: 700;
-        }
-        .pill-ok { background: #dcfce7; color: #166534; }
-        .pill-warn { background: #fef3c7; color: #92400e; }
-        .pill-err { background: #fee2e2; color: #991b1b; }
-        .pill-navy { background: #e0e7ff; color: var(--navy); }
+    .cable-selector {
+      width: 100%;
+      background: var(--bg-2);
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      padding: 6px 8px;
+      font-size: 12px;
+      margin-bottom: 8px;
+    }
 
-        /* Mobile Single-Box Tabs */
-        .mobile-tabs {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 6px;
-            margin-bottom: 12px;
-        }
-        .m-tab {
-            padding: 9px 4px;
-            border-radius: 8px;
-            border: 1.5px solid var(--border);
-            background: var(--card);
-            color: var(--navy);
-            font-weight: 700;
-            font-size: 12px;
-            cursor: pointer;
-            text-align: center;
-        }
-        .m-tab.active {
-            background: var(--navy);
-            color: #ffffff;
-            border-color: var(--navy);
-        }
-        .mobile-nav-row {
-            display: flex;
-            justify-content: space-between;
-            gap: 10px;
-            margin-top: 12px;
-        }
+    /* CENTER CANVAS */
+    .canvas-wrap {
+      position: relative;
+      background: var(--bg-0);
+      overflow: hidden;
+      user-select: none;
+      touch-action: none;
+    }
+    .canvas-hud {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      z-index: 15;
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      pointer-events: auto;
+    }
+    .hud-chip {
+      background: rgba(12, 21, 38, 0.9);
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      padding: 4px 8px;
+      font-size: 11.5px;
+      color: var(--text);
+    }
 
-        /* Main Workbench: Left Tools Sidebar + Center Work Area + Right Controls */
-        .workbench-layout {
-            display: grid;
-            grid-template-columns: 1fr;
-            gap: 14px;
-        }
-        @media (min-width: 960px) {
-            .workbench-layout {
-                grid-template-columns: 230px 1fr 330px;
-                align-items: start;
-            }
-            .mobile-tabs, .mobile-nav-row {
-                display: none !important;
-            }
-            .zone-panel.hidden-on-desktop {
-                display: block !important;
-            }
-        }
+    .viewport {
+      position: absolute;
+      top: 0; left: 0;
+      width: 3200px;
+      height: 2200px;
+      transform-origin: 0 0;
+      background-image:
+        linear-gradient(to right, rgba(56, 189, 248, 0.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(56, 189, 248, 0.06) 1px, transparent 1px);
+      background-size: 28px 28px;
+    }
 
-        .zone-panel {
-            background: var(--card);
-            border: 1.5px solid var(--border);
-            border-top: 4px solid var(--navy);
-            border-radius: 10px;
-            padding: 14px;
-            box-shadow: 0 4px 12px rgba(15, 41, 74, 0.04);
-        }
-        .panel-title {
-            margin: 0 0 10px 0;
-            font-family: 'Noto Serif Devanagari', serif;
-            color: var(--navy);
-            font-size: 16px;
-            padding-bottom: 6px;
-            border-bottom: 1px solid #e2e8f0;
-        }
+    svg.cables-layer {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 4;
+      pointer-events: none;
+    }
+    svg.cables-layer path.cable-hit {
+      pointer-events: stroke;
+      stroke: transparent;
+      stroke-width: 14px;
+      fill: none;
+      cursor: pointer;
+    }
+    svg.cables-layer path.cable-line {
+      pointer-events: none;
+      fill: none;
+      stroke-width: 3;
+      stroke-linecap: round;
+    }
+    svg.cables-layer path.cable-flow {
+      pointer-events: none;
+      fill: none;
+      stroke-width: 3;
+      stroke-dasharray: 8 8;
+      animation: dashFlow 0.9s linear infinite;
+    }
+    svg.cables-layer path.cable-selected {
+      filter: drop-shadow(0 0 6px #38bdf8);
+      stroke-width: 4.5;
+    }
+    @keyframes dashFlow {
+      to { stroke-dashoffset: -16; }
+    }
 
-        /* Left Tools Palette */
-        .tool-item {
-            border: 1.5px solid #cbd5e1;
-            border-radius: 8px;
-            padding: 9px 10px;
-            margin-bottom: 8px;
-            background: #f8fafc;
-            cursor: grab;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            transition: all 0.2s ease;
-        }
-        .tool-item:hover {
-            border-color: var(--navy-mid);
-            background: #eff6ff;
-        }
-        .tool-item:active {
-            cursor: grabbing;
-        }
-        .tool-name {
-            font-weight: 700;
-            font-size: 13px;
-            color: var(--navy);
-        }
-        .tool-ports {
-            font-size: 11px;
-            color: var(--muted);
-            margin-top: 2px;
-        }
+    .node-card {
+      position: absolute;
+      width: 148px;
+      background: var(--bg-2);
+      border: 1.5px solid var(--border);
+      border-radius: 7px;
+      z-index: 6;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+      cursor: move;
+    }
+    .node-card.selected { border-color: var(--accent-2); box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.35); }
+    .node-card.status-working { border-top: 3px solid var(--ok); }
+    .node-card.status-error { border-top: 3px solid var(--err); }
+    .node-card.status-warning { border-top: 3px solid var(--warn); }
+    .node-card.status-idle { border-top: 3px solid var(--idle); }
 
-        /* Top TV / Monitor + Hanging HDMI Cable inside Work Area */
-        .top-tv-stage {
-            background: #0f172a;
-            border-radius: 10px;
-            padding: 12px;
-            color: #ffffff;
-            margin-bottom: 12px;
-            position: relative;
-        }
-        .tv-frame {
-            max-width: 440px;
-            margin: 0 auto;
-            background: #090d16;
-            border: 4px solid #334155;
-            border-radius: 8px;
-            padding: 10px;
-            text-align: center;
-        }
-        .tv-screen {
-            min-height: 115px;
-            background: #111827;
-            border: 1px solid #1e293b;
-            border-radius: 6px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            padding: 10px;
-            position: relative;
-        }
-        .tv-screen.live-view {
-            background: radial-gradient(circle, #1e293b 0%, #090d16 100%);
-            border-color: #22c55e;
-        }
-        .tv-cam-sprite {
-            font-size: 28px;
-        }
-        .tv-screen.live-view .tv-cam-sprite {
-            animation: camSweep 2.2s ease-in-out infinite alternate;
-        }
-        @keyframes camSweep {
-            0% { transform: translateX(-16px); }
-            100% { transform: translateX(16px); }
-        }
+    .node-head {
+      padding: 6px 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+    .node-title {
+      font-weight: 700;
+      font-size: 11.5px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .led {
+      width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0;
+      background: var(--idle);
+    }
+    .led.working { background: var(--ok); box-shadow: 0 0 6px var(--ok); }
+    .led.error { background: var(--err); box-shadow: 0 0 6px var(--err); }
+    .led.warning { background: var(--warn); box-shadow: 0 0 6px var(--warn); }
 
-        /* Hanging HDMI Cable from TV */
-        .hanging-cable-zone {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            margin-top: 6px;
-        }
-        .hanging-cord {
-            width: 5px;
-            height: 36px;
-            background: linear-gradient(180deg, #38bdf8, #0284c7);
-            border-radius: 4px;
-            transform-origin: top center;
-            animation: cableSway 2.4s ease-in-out infinite;
-        }
-        .hanging-cord.plugged {
-            animation: none;
-            background: #22c55e;
-            height: 24px;
-        }
-        @keyframes cableSway {
-            0%, 100% { transform: rotate(6deg); }
-            50% { transform: rotate(-6deg); }
-        }
-        .hdmi-plug-btn {
-            background: #0284c7;
-            color: #ffffff;
-            border: 2px solid #7dd3fc;
-            border-radius: 16px;
-            padding: 4px 12px;
-            font-size: 12px;
-            font-weight: 700;
-            cursor: pointer;
-            margin-top: 2px;
-        }
-        .hdmi-plug-btn.plugged {
-            background: #15803d;
-            border-color: #86efac;
-        }
+    .node-sub {
+      padding: 3px 8px;
+      font-size: 10.5px;
+      color: var(--muted);
+      font-family: var(--font-mono);
+    }
+    .node-ports {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      padding: 6px 8px 8px;
+      background: rgba(6, 11, 20, 0.45);
+      border-bottom-left-radius: 6px;
+      border-bottom-right-radius: 6px;
+    }
+    .port-pin {
+      font-size: 10px;
+      font-family: var(--font-mono);
+      padding: 2px 5px;
+      border-radius: 4px;
+      background: var(--bg-3);
+      border: 1px solid var(--border);
+      cursor: pointer;
+      transition: 0.12s ease;
+    }
+    .port-pin:hover { border-color: var(--accent-2); }
+    .port-pin.source-active { background: #0369a1; border-color: #7dd3fc; color: #fff; }
+    .port-pin.compat { border-color: var(--ok); color: #86efac; }
+    .port-pin.incompat { border-color: var(--err); color: #fca5a5; opacity: 0.65; }
+    .port-pin.connected { background: #14532d; border-color: var(--ok); }
 
-        /* Work Area Canvas */
-        .work-canvas {
-            min-height: 330px;
-            border: 2px dashed #94a3b8;
-            border-radius: 10px;
-            background: #f8fafc;
-            padding: 12px;
-            position: relative;
-        }
-        .work-canvas.drag-over {
-            border-color: var(--gold);
-            background: #fffbeb;
-        }
-        .placed-devices-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
-            gap: 10px;
-            margin-top: 8px;
-        }
-        .placed-card {
-            background: #ffffff;
-            border: 1.5px solid var(--navy);
-            border-radius: 8px;
-            padding: 10px;
-            cursor: move;
-            box-shadow: 0 2px 6px rgba(0,0,0,0.06);
-        }
-        .placed-card.wired-ok {
-            border-color: var(--success);
-            background: #f0fdf4;
-        }
-        .placed-head {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            font-weight: 700;
-            font-size: 13px;
-            color: var(--navy);
-        }
-        .rm-dev-btn {
-            background: none;
-            border: none;
-            color: var(--danger);
-            font-weight: 700;
-            cursor: pointer;
-            font-size: 13px;
-        }
-        .port-badge {
-            display: inline-block;
-            font-size: 10.5px;
-            font-weight: 700;
-            padding: 2px 6px;
-            border-radius: 4px;
-            background: #e2e8f0;
-            color: #0f172a;
-            margin: 4px 3px 0 0;
-        }
-        .port-badge.active-port {
-            background: #bbf7d0;
-            color: #14532d;
-            border: 1px solid #22c55e;
-        }
+    /* RIGHT INSPECTOR */
+    .right-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border-bottom: 1px solid var(--border);
+      background: var(--bg-2);
+    }
+    .r-tab {
+      padding: 7px 4px;
+      font-size: 11.5px;
+      background: transparent;
+      border: none;
+      border-bottom: 2px solid transparent;
+      cursor: pointer;
+    }
+    .r-tab.active { border-bottom-color: var(--accent-2); color: var(--accent-2); font-weight: 700; }
 
-        .guide-note {
-            background: #fdfbf7;
-            border: 1px solid #e5dec9;
-            border-left: 4px solid var(--gold);
-            border-radius: 6px;
-            padding: 10px 12px;
-            font-size: 13px;
-            margin-bottom: 10px;
-            white-space: pre-line;
-        }
+    .kv-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 4px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+      font-size: 12px;
+    }
+    .kv-key { color: var(--muted); }
+    .kv-val { font-family: var(--font-mono); font-weight: 600; text-align: right; }
 
-        .result-box {
-            padding: 10px 12px;
-            border-radius: 8px;
-            font-weight: 700;
-            font-size: 13.5px;
-            margin-top: 10px;
-        }
-        .res-ok { background: #f0fdf4; color: var(--success); border: 1.5px solid #86efac; }
-        .res-bad { background: #fef2f2; color: var(--danger); border: 1.5px solid #fca5a5; }
-        .res-info { background: #eff6ff; color: var(--navy); border: 1.5px solid #bfdbfe; }
+    .field-group { margin-bottom: 8px; }
+    .field-group label { display: block; font-size: 11px; color: var(--muted); margin-bottom: 3px; }
+    .field-group input, .field-group select {
+      width: 100%;
+      background: var(--bg-0);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 5px 7px;
+      font-size: 12px;
+    }
 
-        .feed-box {
-            max-height: 150px;
-            overflow-y: auto;
-            background: #f8fafc;
-            border: 1px solid #e2e8f0;
-            border-radius: 8px;
-            padding: 8px 10px;
-            margin-bottom: 8px;
-            font-size: 12.5px;
-        }
-        .bubble {
-            background: #ffffff;
-            border: 1px solid #e2e8f0;
-            border-radius: 6px;
-            padding: 6px 9px;
-            margin-bottom: 6px;
-        }
-        .bubble.bot-b {
-            background: #fffbeb;
-            border-color: #fcd34d;
-        }
+    /* BOTTOM DOCK */
+    .bottom-dock {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr 240px;
+      background: var(--bg-1);
+      border-top: 1px solid var(--border);
+      min-height: 0;
+      overflow: hidden;
+    }
+    .dock-col {
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+    }
+    .dock-col:last-child { border-right: none; }
+    .log-list {
+      padding: 6px 8px;
+      overflow-y: auto;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      flex: 1;
+    }
+    .log-item { padding: 2px 0; border-bottom: 1px solid rgba(255,255,255,0.04); }
+    .log-ok { color: #86efac; }
+    .log-err { color: #fca5a5; }
+    .log-warn { color: #fde047; }
 
-        .admin-section {
-            background: var(--card);
-            border: 2px solid var(--gold);
-            border-radius: 10px;
-            padding: 18px;
-            margin-top: 18px;
-        }
-        .grid-2 {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-            gap: 12px;
-        }
-        label {
-            display: block;
-            font-weight: 600;
-            font-size: 12.5px;
-            color: var(--navy);
-            margin-bottom: 3px;
-        }
-        select, input, textarea {
-            width: 100%;
-            padding: 8px 10px;
-            border: 1.5px solid var(--border);
-            border-radius: 6px;
-            font-size: 13px;
-            margin-bottom: 9px;
-            background: #ffffff;
-        }
-        .btn {
-            background: var(--navy);
-            color: #ffffff;
-            border: none;
-            padding: 8px 14px;
-            border-radius: 6px;
-            font-size: 13px;
-            font-weight: 600;
-            cursor: pointer;
-        }
-        .btn:hover:not(:disabled) { background: var(--navy-mid); }
-        .btn:disabled { background: #94a3b8; cursor: not-allowed; }
-        .btn-gold { background: var(--gold); color: #ffffff; }
-        .btn-success { background: var(--success); color: #ffffff; }
-        .btn-sm { padding: 5px 10px; font-size: 12px; }
-    </style>
+    /* MODALS / DRAWERS */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 14, 0.78);
+      z-index: 200;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      width: min(980px, 96vw);
+      max-height: 88vh;
+      background: var(--bg-1);
+      border: 1px solid var(--border-bright);
+      border-radius: 8px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .modal-head {
+      padding: 10px 14px;
+      background: var(--bg-2);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 700;
+    }
+    .modal-body { padding: 12px 14px; overflow-y: auto; flex: 1; }
+
+    /* SIMULATED CCTV MONITOR GRID */
+    .monitor-grid {
+      display: grid;
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .grid-1 { grid-template-columns: 1fr; }
+    .grid-4 { grid-template-columns: repeat(2, 1fr); }
+    .grid-9 { grid-template-columns: repeat(3, 1fr); }
+    .grid-16 { grid-template-columns: repeat(4, 1fr); }
+
+    .cam-tile {
+      position: relative;
+      background: #050911;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      min-height: 118px;
+      padding: 8px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .cam-tile.live { border-color: #16a34a; }
+    .cam-sim-bar {
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(
+        90deg,
+        rgba(14, 165, 233, 0.04) 0px,
+        rgba(14, 165, 233, 0.04) 24px,
+        rgba(34, 197, 94, 0.05) 24px,
+        rgba(34, 197, 94, 0.05) 48px
+      );
+      animation: simPan 4s linear infinite;
+      pointer-events: none;
+    }
+    @keyframes simPan {
+      0% { transform: translateX(-24px); }
+      100% { transform: translateX(24px); }
+    }
+    .sim-watermark {
+      position: relative;
+      z-index: 2;
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      color: #fde047;
+      background: rgba(0, 0, 0, 0.65);
+      padding: 1px 5px;
+      border-radius: 3px;
+      align-self: flex-start;
+    }
+    .cam-meta { position: relative; z-index: 2; font-family: var(--font-mono); font-size: 10.5px; }
+
+    /* MOBILE NAVIGATION */
+    .mobile-nav { display: none; }
+    @media (max-width: 860px) {
+      .app-shell { grid-template-rows: 46px 1fr 50px; }
+      .main-area { grid-template-columns: 1fr; }
+      .bottom-dock { display: none; }
+      .panel, .canvas-wrap, .mobile-stage { display: none !important; width: 100%; height: 100%; }
+      .mobile-active { display: flex !important; flex-direction: column; }
+      .mobile-nav {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 8px;
+        background: var(--bg-1);
+        border-top: 1px solid var(--border);
+        gap: 6px;
+      }
+      .mobile-nav select {
+        background: var(--bg-2);
+        border: 1px solid var(--border);
+        border-radius: 5px;
+        padding: 4px 6px;
+        font-size: 12px;
+        max-width: 170px;
+      }
+    }
+  </style>
 </head>
 <body>
+<div class="app-shell">
+  <!-- TOP TOOLBAR -->
+  <header class="top-toolbar" role="toolbar" aria-label="CCTV Packet Lab Toolbar">
+    <span class="brand-tag">LFA • CCTV PACKET LAB</span>
+    <button class="t-btn" id="btnNew">नया (New)</button>
+    <button class="t-btn" id="btnSaveJson">सेव JSON</button>
+    <button class="t-btn" id="btnLoadJson">खोलें JSON</button>
+    <input type="file" id="fileImportInput" accept=".json" style="display:none" />
+    <div class="tool-sep"></div>
+    <button class="t-btn" id="btnUndo" title="Undo">↶ Undo</button>
+    <button class="t-btn" id="btnRedo" title="Redo">↷ Redo</button>
+    <div class="tool-sep"></div>
+    <button class="t-btn active" id="modeSelect">↖ Select</button>
+    <button class="t-btn" id="modeCable">🔌 Cable</button>
+    <button class="t-btn danger" id="modeDelete">🗑 Delete</button>
+    <div class="tool-sep"></div>
+    <button class="t-btn" id="btnZoomOut">−</button>
+    <span class="zoom-readout" id="zoomLabel">100%</span>
+    <button class="t-btn" id="btnZoomIn">+</button>
+    <button class="t-btn" id="btnZoomFit">Fit</button>
+    <button class="t-btn" id="btnGroup">⧉ Group</button>
+    <button class="t-btn" id="btnDuplicate">❐ Copy</button>
+    <div class="tool-sep"></div>
+    <button class="t-btn active" id="viewLogical">Logical</button>
+    <button class="t-btn" id="viewSim">▶ Simulation</button>
+    <button class="t-btn" id="btnMonitor">📺 Live Monitor</button>
+    <button class="t-btn" id="btnExam">📝 Practical Exam</button>
+    <button class="t-btn" id="btnBotModal">🤖 Auto-Bot</button>
+    <button class="t-btn" id="btnAdmin">🛡 Admin</button>
+  </header>
 
-<header class="top-hdr">
-    <div class="hdr-inner">
-        <div>
-            <h1 class="hdr-title">LOGIC FUTURE ACADEMY — CCTV DRAG &amp; DROP WORKBENCH</h1>
-            <p class="hdr-sub">Tools से Device लाएं • ऊपर TV की लटकती HDMI Wire DVR/NVR में लगाएं • Connections जोड़ें • Live View व Marks पाएं</p>
+  <!-- MAIN WORKBENCH -->
+  <main class="main-area">
+    <!-- LEFT SIDEBAR -->
+    <aside class="panel" id="leftPanel" data-mview="devices">
+      <div class="panel-header">
+        <span>Devices &amp; Cables</span>
+        <span style="font-size:10.5px;color:var(--muted)">Drag / Tap</span>
+      </div>
+      <div class="panel-body">
+        <div class="cat-block">
+          <div class="cat-title">Active Cable Type (केबल चुनें)</div>
+          <select class="cable-selector" id="activeCableType">
+            <option value="BNC">BNC Coaxial Cable</option>
+            <option value="RJ45">RJ45 Ethernet Cable (CAT6)</option>
+            <option value="HDMI">HDMI Cable</option>
+            <option value="VGA">VGA Cable</option>
+            <option value="DC_12V">DC Power Cable (12V)</option>
+            <option value="AC_PWR">AC Power Cable (230V)</option>
+            <option value="SATA">SATA Data + Power Cable</option>
+          </select>
         </div>
-        <div class="hdr-btns">
-            <a href="index.html" class="hdr-link">🏠 Main Page</a>
-            <a href="code-class.html" class="hdr-link">💻 Coding Lab</a>
-            <button type="button" class="hdr-btn hdr-gold" onclick="goAdminPanel()">🛡️ Admin Control</button>
-        </div>
-    </div>
-</header>
+        <div id="paletteContainer"></div>
+      </div>
+    </aside>
 
-<div class="wrap">
-
-    <!-- Status & Marks Strip -->
-    <div class="status-bar">
-        <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-            <span class="pill pill-navy">CCTV Workbench</span>
-            <strong id="stu-badge">छात्र: Guest</strong>
-            <button type="button" class="btn btn-sm" onclick="askRollNo()">Roll No सेट करें</button>
-        </div>
-        <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-            <span class="pill pill-ok" id="marks-pill">Marks: 0</span>
-            <span class="pill pill-warn" id="status-pill">Connection: प्रतीक्षारत</span>
-        </div>
-    </div>
-
-    <!-- Phone Single-Box Switcher -->
-    <div class="mobile-tabs" id="mobile-tabs">
-        <button type="button" class="m-tab active" data-box="1" onclick="selectBox(1)">1. Tools</button>
-        <button type="button" class="m-tab" data-box="2" onclick="selectBox(2)">2. Work Area</button>
-        <button type="button" class="m-tab" data-box="3" onclick="selectBox(3)">3. Wires</button>
-        <button type="button" class="m-tab" data-box="4" onclick="selectBox(4)">4. Bot/Chat</button>
-    </div>
-
-    <div class="workbench-layout">
-
-        <!-- LEFT SIDEBAR: TOOLS PALETTE (ALL CCTV DEVICES) -->
-        <aside class="zone-panel" id="zone-1" data-zone="1">
-            <h2 class="panel-title">🧰 Devices (Tools)</h2>
-            <p style="font-size:12px; color:var(--muted); margin:0 0 8px 0;">Device को drag करके Work Area में डालें या "+" दबाएं:</p>
-
-            <div class="tool-item" draggable="true" ondragstart="onToolDragStart(event, 'HD_CAM')">
-                <div>
-                    <div class="tool-name">📷 HD Camera</div>
-                    <div class="tool-ports">Ports: BNC Out, 12V DC</div>
-                </div>
-                <button type="button" class="btn btn-sm" onclick="addDeviceToWorkArea('HD_CAM')">+</button>
-            </div>
-
-            <div class="tool-item" draggable="true" ondragstart="onToolDragStart(event, 'IP_CAM')">
-                <div>
-                    <div class="tool-name">🎥 IP Camera</div>
-                    <div class="tool-ports">Port: RJ45 PoE/LAN</div>
-                </div>
-                <button type="button" class="btn btn-sm" onclick="addDeviceToWorkArea('IP_CAM')">+</button>
-            </div>
-
-            <div class="tool-item" draggable="true" ondragstart="onToolDragStart(event, 'DVR')">
-                <div>
-                    <div class="tool-name">📼 DVR</div>
-                    <div class="tool-ports">BNC, DC, HDD, HDMI</div>
-                </div>
-                <button type="button" class="btn btn-sm" onclick="addDeviceToWorkArea('DVR')">+</button>
-            </div>
-
-            <div class="tool-item" draggable="true" ondragstart="onToolDragStart(event, 'NVR')">
-                <div>
-                    <div class="tool-name">🗄️ NVR</div>
-                    <div class="tool-ports">LAN/PoE, HDD, HDMI</div>
-                </div>
-                <button type="button" class="btn btn-sm" onclick="addDeviceToWorkArea('NVR')">+</button>
-            </div>
-
-            <div class="tool-item" draggable="true" ondragstart="onToolDragStart(event, 'POE')">
-                <div>
-                    <div class="tool-name">🔀 PoE Switch</div>
-                    <div class="tool-ports">PoE Out, LAN Uplink</div>
-                </div>
-                <button type="button" class="btn btn-sm" onclick="addDeviceToWorkArea('POE')">+</button>
-            </div>
-
-            <div class="tool-item" draggable="true" ondragstart="onToolDragStart(event, 'SMPS')">
-                <div>
-                    <div class="tool-name">⚡ 12V SMPS</div>
-                    <div class="tool-ports">AC 230V, 12V DC Out</div>
-                </div>
-                <button type="button" class="btn btn-sm" onclick="addDeviceToWorkArea('SMPS')">+</button>
-            </div>
-
-            <div class="tool-item" draggable="true" ondragstart="onToolDragStart(event, 'HDD')">
-                <div>
-                    <div class="tool-name">💾 HDD (Hard Disk)</div>
-                    <div class="tool-ports">Port: SATA Data+Power</div>
-                </div>
-                <button type="button" class="btn btn-sm" onclick="addDeviceToWorkArea('HDD')">+</button>
-            </div>
-        </aside>
-
-        <!-- CENTER: TOP TV WITH HANGING CABLE + WORK AREA -->
-        <main class="zone-panel hidden-on-desktop" id="zone-2" data-zone="2">
-            <h2 class="panel-title">🖼️ Work Area (ऊपर TV व लटकती HDMI Wire)</h2>
-
-            <div class="guide-note" id="admin-box-text">शिक्षक (Admin): बाईं तरफ से HD Camera, DVR, SMPS और HDD को Work Area में लाएं। ऊपर TV से लटकती HDMI wire को DVR के HDMI पोर्ट में लगाएं और कैमरा/पावर wire जोड़ें।</div>
-
-            <!-- Top TV / Monitor + Hanging HDMI Cable -->
-            <div class="top-tv-stage">
-                <div class="tv-frame">
-                    <div class="tv-screen" id="tv-screen">
-                        <div class="tv-cam-sprite" id="tv-icon">📺</div>
-                        <strong id="tv-title" style="font-size:14px; margin-top:4px;">TV / MONITOR — NO SIGNAL</strong>
-                        <span id="tv-sub" style="font-size:11.5px; color:#94a3b8;">लटकती HDMI Wire को DVR या NVR में जोड़ें</span>
-                    </div>
-                </div>
-
-                <div class="hanging-cable-zone">
-                    <div style="font-size:11.5px; color:#7dd3fc;">↓ TV से लटकती HDMI Wire ↓</div>
-                    <div class="hanging-cord" id="tv-hanging-cord"></div>
-                    <button type="button" class="hdmi-plug-btn" id="tv-hdmi-plug-btn" onclick="plugHangingTvCable()">
-                        🔌 TV की लटकती HDMI Wire लगाएं
-                    </button>
-                </div>
-            </div>
-
-            <!-- Drag & Drop Work Area -->
-            <div class="work-canvas" id="work-canvas" ondragover="onCanvasDragOver(event)" ondragleave="onCanvasDragLeave(event)" ondrop="onCanvasDrop(event)">
-                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">
-                    <strong style="font-size:13px; color:var(--navy);">Work Area Devices (यहाँ devices drop करें व drag करके क्रम बदलें):</strong>
-                    <button type="button" class="btn btn-sm" onclick="clearWorkArea()">साफ़ करें</button>
-                </div>
-                <div class="placed-devices-grid" id="placed-devices-grid"></div>
-            </div>
-        </main>
-
-        <!-- RIGHT SIDEBAR: WIRE CONNECTIONS + AUTO-BOT + DISCUSSION -->
-        <section class="zone-panel hidden-on-desktop" id="zone-3" data-zone="3">
-            <h2 class="panel-title">🔌 Wire Connections &amp; जाँच</h2>
-
-            <label>TV की लटकती HDMI Wire किसमें लगानी है?</label>
-            <select id="tv-target-recorder">
-                <option value="DVR">DVR — HDMI Out Port</option>
-                <option value="NVR">NVR — HDMI Out Port</option>
-            </select>
-
-            <label>Device Wire व Connector चुनें:</label>
-            <select id="wire-pair-select">
-                <option value="HD_CAM_BNC->DVR_BNC">HD Camera BNC Wire ➔ DVR BNC CH1</option>
-                <option value="SMPS_DC->HD_CAM_DC">12V SMPS DC Wire ➔ HD Camera 12V In</option>
-                <option value="SMPS_DC->DVR_DC">12V SMPS DC Wire ➔ DVR 12V DC In</option>
-                <option value="HDD_SATA->DVR_HDD">HDD SATA Cable ➔ DVR SATA Port</option>
-                <option value="IP_CAM_RJ45->POE_OUT">IP Camera CAT6 (RJ45) ➔ PoE Switch</option>
-                <option value="POE_UP->NVR_LAN">PoE Switch Uplink ➔ NVR LAN Port</option>
-                <option value="HDD_SATA->NVR_HDD">HDD SATA Cable ➔ NVR SATA Port</option>
-            </select>
-
-            <div style="display:flex; gap:8px; flex-wrap:wrap;">
-                <button type="button" class="btn btn-success btn-sm" onclick="verifySetupAndConnections()">✅ Connection जाँचें</button>
-                <button type="button" class="btn btn-gold btn-sm" onclick="saveCctvMarks()">💾 Marks सेव</button>
-            </div>
-
-            <div id="conn-feedback-box" class="result-box res-info">
-                TV की लटकती wire लगाएं, devices जोड़ें और "Connection जाँचें" दबाएं।
-            </div>
-
-            <div id="zone-4" data-zone="4" class="hidden-on-desktop" style="margin-top:14px; border-top:1px solid #e2e8f0; padding-top:12px;">
-                <h3 class="panel-title" style="font-size:15px;">🤖 Auto-Bot व Student Discussion</h3>
-                <div class="feed-box" id="bot-log">
-                    <div class="bubble bot-b"><strong>Auto-Bot:</strong> ऊपर TV से लटकती HDMI wire को DVR/NVR में जोड़ें। HD Camera के लिए BNC + 12V SMPS और IP Camera के लिए RJ45 + PoE Switch/NVR चुनें।</div>
-                </div>
-                <div style="display:flex; gap:6px; margin-bottom:8px;">
-                    <input type="text" id="bot-ask" placeholder="Bot से पूछें (hdmi, dvr, hdd, poe)..." style="margin:0; flex:1;" onkeydown="if(event.key==='Enter') askBot()">
-                    <button type="button" class="btn btn-sm btn-gold" onclick="askBot()">पूछें</button>
-                </div>
-
-                <div class="feed-box" id="chat-log">
-                    <div class="bubble"><strong>शिक्षक:</strong> अपना setup बनाएं और सवाल यहाँ लिखें।</div>
-                </div>
-                <div style="display:flex; gap:6px;">
-                    <input type="text" id="chat-ask" placeholder="शिक्षक को संदेश लिखें..." style="margin:0; flex:1;" onkeydown="if(event.key==='Enter') sendChat()">
-                    <button type="button" class="btn btn-sm" onclick="sendChat()">भेजें</button>
-                </div>
-            </div>
-        </section>
-
-    </div>
-
-    <!-- Mobile Prev / Next Box Navigation -->
-    <div class="mobile-nav-row" id="mobile-nav-row">
-        <button type="button" class="btn btn-sm" id="btn-prev-box" onclick="stepBox(-1)">← पिछला</button>
-        <button type="button" class="btn btn-sm btn-gold" id="btn-next-box" onclick="stepBox(1)">अगला ➔</button>
-    </div>
-
-    <!-- ADMIN CONTROL PANEL INSIDE cctv.html -->
-    <section class="admin-section" id="admin-panel">
-        <h2 class="panel-title" style="color:#92400e;">🛡️ Admin CCTV Lab Control</h2>
-        <div id="admin-lock-box">
-            <div style="display:flex; gap:8px; flex-wrap:wrap;">
-                <input type="password" id="admin-password" placeholder="एडमिन पासवर्ड डालें" style="margin:0; flex:1; min-width:180px;">
-                <button type="button" class="btn btn-gold" onclick="unlockAdmin()">Admin Unlock</button>
-            </div>
-        </div>
-        <div id="admin-open-box" class="hidden">
-            <label>Box 1 — शिक्षक का निर्देश / पाठ (क्या है और कैसे जुड़ता है):</label>
-            <textarea id="admin-note-input" rows="2"></textarea>
-            <div class="grid-2">
-                <div>
-                    <label>सही TV HDMI Target:</label>
-                    <select id="admin-req-tv">
-                        <option value="DVR">DVR</option>
-                        <option value="NVR">NVR</option>
-                    </select>
-                </div>
-                <div>
-                    <label>सही Wire Connection:</label>
-                    <select id="admin-req-wire">
-                        <option value="HD_CAM_BNC->DVR_BNC">HD Camera BNC ➔ DVR BNC</option>
-                        <option value="SMPS_DC->DVR_DC">12V SMPS DC ➔ DVR DC</option>
-                        <option value="HDD_SATA->DVR_HDD">HDD SATA ➔ DVR HDD</option>
-                        <option value="IP_CAM_RJ45->POE_OUT">IP Camera RJ45 ➔ PoE Switch</option>
-                    </select>
-                </div>
-            </div>
-            <button type="button" class="btn btn-success" onclick="saveAdminLabSettings()">निर्देश व नियम अपडेट करें</button>
-        </div>
+    <!-- CENTER WORKSPACE -->
+    <section class="canvas-wrap" id="centerCanvas" data-mview="workspace">
+      <div class="canvas-hud">
+        <span class="hud-chip" id="hudTool">Tool: Select</span>
+        <span class="hud-chip" id="hudCable">Cable: BNC</span>
+        <span class="hud-chip" id="hudSelection">Selected: 0</span>
+        <span class="hud-chip" id="hudSimState">Sim: Ready</span>
+        <button class="t-btn" id="btnPanMode" style="padding:2px 7px;font-size:11px;">✋ Pan Mode</button>
+      </div>
+      <div class="viewport" id="viewport">
+        <svg class="cables-layer" id="cablesSvg"></svg>
+        <div id="nodesLayer"></div>
+      </div>
     </section>
 
+    <!-- RIGHT INSPECTOR -->
+    <aside class="panel panel-right" id="rightPanel" data-mview="config">
+      <div class="panel-header">
+        <span>Inspector &amp; Config</span>
+        <span id="inspStatusBadge" style="font-size:11px;color:var(--muted)">--</span>
+      </div>
+      <div class="right-tabs">
+        <button class="r-tab active" data-rtab="props">Properties</button>
+        <button class="r-tab" data-rtab="config">Configure</button>
+        <button class="r-tab" data-rtab="diag">Diagnostics</button>
+      </div>
+      <div class="panel-body" id="inspectorBody"></div>
+    </aside>
+
+    <!-- MOBILE STAGES FOR CONNECTIONS, SIMULATION, AUTO-BOT -->
+    <section class="panel mobile-stage" id="mobileConnStage" data-mview="connections">
+      <div class="panel-header"><span>Active Connections (कनेक्शन सूची)</span></div>
+      <div class="panel-body" id="mobileConnBody"></div>
+    </section>
+
+    <section class="panel mobile-stage" id="mobileSimStage" data-mview="simulation">
+      <div class="panel-header"><span>Simulation &amp; Event Log</span></div>
+      <div class="panel-body" id="mobileSimBody"></div>
+    </section>
+
+    <section class="panel mobile-stage" id="mobileBotStage" data-mview="bot">
+      <div class="panel-header"><span>Auto-Bot Trainer (सहायक)</span></div>
+      <div class="panel-body" id="mobileBotBody"></div>
+    </section>
+  </main>
+
+  <!-- BOTTOM DOCK -->
+  <footer class="bottom-dock">
+    <div class="dock-col">
+      <div class="panel-header">
+        <span>Event Log &amp; Diagnostics</span>
+        <button class="t-btn" id="btnClearLog" style="padding:1px 6px;font-size:10.5px;">Clear</button>
+      </div>
+      <div class="log-list" id="eventLogList"></div>
+    </div>
+    <div class="dock-col">
+      <div class="panel-header"><span>Simulation Timeline &amp; Health</span></div>
+      <div class="log-list" id="simSummaryList"></div>
+    </div>
+    <div class="dock-col">
+      <div class="panel-header"><span>Quick Controls</span></div>
+      <div class="panel-body" style="display:flex;flex-direction:column;gap:6px;">
+        <button class="t-btn" id="btnStepSim">⚡ Run / Refresh Simulation</button>
+        <button class="t-btn" id="btnAutoWireDemo">✨ Sample HD + Monitor Lab</button>
+        <div style="font-size:11px;color:var(--muted)" id="autosaveStatus">Autosave: Active</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- MOBILE NAVIGATION BAR -->
+  <nav class="mobile-nav" aria-label="Mobile View Switcher">
+    <button class="t-btn" id="mPrevBtn">◀ Prev</button>
+    <select id="mViewSelect">
+      <option value="devices">1. Devices</option>
+      <option value="workspace" selected>2. Workspace</option>
+      <option value="connections">3. Connections</option>
+      <option value="config">4. Configuration</option>
+      <option value="simulation">5. Simulation</option>
+      <option value="bot">6. Auto-Bot</option>
+    </select>
+    <button class="t-btn" id="mNextBtn">Next ▶</button>
+  </nav>
+</div>
+
+<!-- MODAL -->
+<div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true">
+  <div class="modal-card">
+    <div class="modal-head">
+      <span id="modalTitle">Modal</span>
+      <button class="t-btn danger" id="btnCloseModal">✕ Close</button>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+  </div>
 </div>
 
 <script>
-    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyewTrYSdFgqaZvCkFdwRLOotlEf4OPhfhI7_p30xcFpF9nb_Pd1SQeMshTlQTk7ftOrw/exec";
+(() => {
+  "use strict";
 
-    const DEVICE_META = {
-        HD_CAM: { title: "📷 HD Camera", ports: ["BNC Out", "12V DC In"] },
-        IP_CAM: { title: "🎥 IP Camera", ports: ["RJ45 PoE/LAN"] },
-        DVR: { title: "📼 DVR", ports: ["BNC CH1", "12V DC", "SATA HDD", "HDMI Out"] },
-        NVR: { title: "🗄️ NVR", ports: ["LAN/PoE", "SATA HDD", "HDMI Out"] },
-        POE: { title: "🔀 PoE Switch", ports: ["PoE Out", "LAN Uplink"] },
-        SMPS: { title: "⚡ 12V SMPS", ports: ["AC 230V", "12V DC Out"] },
-        HDD: { title: "💾 HDD", ports: ["SATA Cable"] }
+  const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyewTrYSdFgqaZvCkFdwRLOotlEf4OPhfhI7_p30xcFpF9nb_Pd1SQeMshTlQTk7ftOrw/exec";
+  const STORAGE_KEY = "lfa_cctv_packet_lab_v1";
+
+  /* ---------------- 1. DEVICE & CABLE SCHEMA ---------------- */
+  const DEVICE_TYPES = {
+    hd_analog_cam: {
+      name: "HD Analog Camera", category: "CCTV Cameras", tech: "HD-TVI/CVI/AHD",
+      ports: [
+        { id: "BNC_OUT", label: "BNC Out", media: "BNC", dir: "OUT" },
+        { id: "DC_12V_IN", label: "12V DC In", media: "DC_12V", dir: "IN", powerDrawW: 5 }
+      ]
+    },
+    hd_bullet_cam: {
+      name: "HD Bullet Camera", category: "CCTV Cameras", tech: "HD Analog Bullet",
+      ports: [
+        { id: "BNC_OUT", label: "BNC Out", media: "BNC", dir: "OUT" },
+        { id: "DC_12V_IN", label: "12V DC In", media: "DC_12V", dir: "IN", powerDrawW: 6 }
+      ]
+    },
+    hd_dome_cam: {
+      name: "HD Dome Camera", category: "CCTV Cameras", tech: "HD Analog Dome",
+      ports: [
+        { id: "BNC_OUT", label: "BNC Out", media: "BNC", dir: "OUT" },
+        { id: "DC_12V_IN", label: "12V DC In", media: "DC_12V", dir: "IN", powerDrawW: 4.5 }
+      ]
+    },
+    ip_bullet_cam: {
+      name: "IP Bullet Camera", category: "CCTV Cameras", tech: "ONVIF / PoE IP",
+      ports: [
+        { id: "ETH_1", label: "RJ45 PoE/LAN", media: "RJ45", dir: "BIDIR", poePd: true, powerDrawW: 8 },
+        { id: "DC_12V_IN", label: "12V DC Opt", media: "DC_12V", dir: "IN", powerDrawW: 8 }
+      ]
+    },
+    ip_dome_cam: {
+      name: "IP Dome Camera", category: "CCTV Cameras", tech: "ONVIF / PoE IP",
+      ports: [
+        { id: "ETH_1", label: "RJ45 PoE/LAN", media: "RJ45", dir: "BIDIR", poePd: true, powerDrawW: 7 },
+        { id: "DC_12V_IN", label: "12V DC Opt", media: "DC_12V", dir: "IN", powerDrawW: 7 }
+      ]
+    },
+    ptz_cam: {
+      name: "PTZ Camera", category: "CCTV Cameras", tech: "Pan-Tilt-Zoom",
+      ports: [
+        { id: "ETH_1", label: "RJ45 PoE+", media: "RJ45", dir: "BIDIR", poePd: true, powerDrawW: 18 },
+        { id: "BNC_OUT", label: "BNC Video", media: "BNC", dir: "OUT" },
+        { id: "DC_12V_IN", label: "12V DC In", media: "DC_12V", dir: "IN", powerDrawW: 18 }
+      ]
+    },
+    wifi_cam: {
+      name: "Wi-Fi Camera", category: "CCTV Cameras", tech: "Wireless / LAN",
+      ports: [
+        { id: "ETH_1", label: "RJ45 LAN", media: "RJ45", dir: "BIDIR", powerDrawW: 6 },
+        { id: "DC_12V_IN", label: "12V DC In", media: "DC_12V", dir: "IN", powerDrawW: 6 }
+      ]
+    },
+    dvr_4ch: {
+      name: "4 Channel DVR", category: "Recording Devices", recorderType: "DVR", channels: 4,
+      ports: [
+        { id: "BNC_1", label: "BNC CH1", media: "BNC", dir: "IN" },
+        { id: "BNC_2", label: "BNC CH2", media: "BNC", dir: "IN" },
+        { id: "BNC_3", label: "BNC CH3", media: "BNC", dir: "IN" },
+        { id: "BNC_4", label: "BNC CH4", media: "BNC", dir: "IN" },
+        { id: "HDMI_OUT", label: "HDMI Out", media: "HDMI", dir: "OUT" },
+        { id: "VGA_OUT", label: "VGA Out", media: "VGA", dir: "OUT" },
+        { id: "SATA_1", label: "SATA HDD", media: "SATA", dir: "BIDIR" },
+        { id: "DC_12V_IN", label: "12V DC In", media: "DC_12V", dir: "IN", powerDrawW: 15 }
+      ]
+    },
+    dvr_8ch: {
+      name: "8 Channel DVR", category: "Recording Devices", recorderType: "DVR", channels: 8,
+      ports: [
+        { id: "BNC_1", label: "BNC CH1", media: "BNC", dir: "IN" },
+        { id: "BNC_2", label: "BNC CH2", media: "BNC", dir: "IN" },
+        { id: "BNC_3", label: "BNC CH3", media: "BNC", dir: "IN" },
+        { id: "BNC_4", label: "BNC CH4", media: "BNC", dir: "IN" },
+        { id: "HDMI_OUT", label: "HDMI Out", media: "HDMI", dir: "OUT" },
+        { id: "VGA_OUT", label: "VGA Out", media: "VGA", dir: "OUT" },
+        { id: "SATA_1", label: "SATA HDD", media: "SATA", dir: "BIDIR" },
+        { id: "DC_12V_IN", label: "12V DC In", media: "DC_12V", dir: "IN", powerDrawW: 20 }
+      ]
+    },
+    dvr_16ch: {
+      name: "16 Channel DVR", category: "Recording Devices", recorderType: "DVR", channels: 16,
+      ports: [
+        { id: "BNC_1", label: "BNC CH1-4", media: "BNC", dir: "IN" },
+        { id: "BNC_2", label: "BNC CH5-8", media: "BNC", dir: "IN" },
+        { id: "HDMI_OUT", label: "HDMI Out", media: "HDMI", dir: "OUT" },
+        { id: "VGA_OUT", label: "VGA Out", media: "VGA", dir: "OUT" },
+        { id: "SATA_1", label: "SATA HDD", media: "SATA", dir: "BIDIR" },
+        { id: "DC_12V_IN", label: "12V DC In", media: "DC_12V", dir: "IN", powerDrawW: 28 }
+      ]
+    },
+    dvr_32ch: {
+      name: "32 Channel DVR", category: "Recording Devices", recorderType: "DVR", channels: 32,
+      ports: [
+        { id: "BNC_1", label: "BNC Bank A", media: "BNC", dir: "IN" },
+        { id: "BNC_2", label: "BNC Bank B", media: "BNC", dir: "IN" },
+        { id: "HDMI_OUT", label: "HDMI Out", media: "HDMI", dir: "OUT" },
+        { id: "VGA_OUT", label: "VGA Out", media: "VGA", dir: "OUT" },
+        { id: "SATA_1", label: "SATA HDD", media: "SATA", dir: "BIDIR" },
+        { id: "AC_IN", label: "AC 230V In", media: "AC_PWR", dir: "IN", powerDrawW: 40 }
+      ]
+    },
+    nvr_dev: {
+      name: "NVR", category: "Recording Devices", recorderType: "NVR", channels: 8,
+      ports: [
+        { id: "LAN_UP", label: "LAN Uplink", media: "RJ45", dir: "BIDIR" },
+        { id: "POE_1", label: "PoE CH1", media: "RJ45", dir: "BIDIR", poePse: true, poeBudgetW: 25 },
+        { id: "POE_2", label: "PoE CH2", media: "RJ45", dir: "BIDIR", poePse: true, poeBudgetW: 25 },
+        { id: "POE_3", label: "PoE CH3", media: "RJ45", dir: "BIDIR", poePse: true, poeBudgetW: 25 },
+        { id: "POE_4", label: "PoE CH4", media: "RJ45", dir: "BIDIR", poePse: true, poeBudgetW: 25 },
+        { id: "HDMI_OUT", label: "HDMI Out", media: "HDMI", dir: "OUT" },
+        { id: "VGA_OUT", label: "VGA Out", media: "VGA", dir: "OUT" },
+        { id: "SATA_1", label: "SATA HDD", media: "SATA", dir: "BIDIR" },
+        { id: "DC_12V_IN", label: "12V DC In", media: "DC_12V", dir: "IN", powerDrawW: 22 }
+      ]
+    },
+    xvr_dev: {
+      name: "XVR (Hybrid)", category: "Recording Devices", recorderType: "XVR", channels: 8,
+      ports: [
+        { id: "BNC_1", label: "BNC CH1", media: "BNC", dir: "IN" },
+        { id: "BNC_2", label: "BNC CH2", media: "BNC", dir: "IN" },
+        { id: "LAN_1", label: "RJ45 IP In", media: "RJ45", dir: "BIDIR" },
+        { id: "HDMI_OUT", label: "HDMI Out", media: "HDMI", dir: "OUT" },
+        { id: "SATA_1", label: "SATA HDD", media: "SATA", dir: "BIDIR" },
+        { id: "DC_12V_IN", label: "12V DC In", media: "DC_12V", dir: "IN", powerDrawW: 20 }
+      ]
+    },
+    poe_4p: {
+      name: "4 Port PoE Switch", category: "Networking Devices", poeBudgetW: 60,
+      ports: [
+        { id: "POE_1", label: "PoE 1", media: "RJ45", dir: "BIDIR", poePse: true, poeBudgetW: 20 },
+        { id: "POE_2", label: "PoE 2", media: "RJ45", dir: "BIDIR", poePse: true, poeBudgetW: 20 },
+        { id: "POE_3", label: "PoE 3", media: "RJ45", dir: "BIDIR", poePse: true, poeBudgetW: 20 },
+        { id: "POE_4", label: "PoE 4", media: "RJ45", dir: "BIDIR", poePse: true, poeBudgetW: 20 },
+        { id: "UPLINK", label: "LAN Uplink", media: "RJ45", dir: "BIDIR" },
+        { id: "AC_IN", label: "AC 230V In", media: "AC_PWR", dir: "IN", powerDrawW: 10 }
+      ]
+    },
+    poe_8p: {
+      name: "8 Port PoE Switch", category: "Networking Devices", poeBudgetW: 120,
+      ports: [
+        { id: "POE_1", label: "PoE 1", media: "RJ45", dir: "BIDIR", poePse: true, poeBudgetW: 30 },
+        { id: "POE_2", label: "PoE 2", media: "RJ45", dir: "BIDIR", poePse: true, poeBudgetW: 30 },
+        { id: "POE_3", label: "PoE 3", media: "RJ45", dir: "BIDIR", poePse: true, poeBudgetW: 30 },
+        { id: "POE_4", label: "PoE 4", media: "RJ45", dir: "BIDIR", poePse: true, poeBudgetW: 30 },
+        { id: "UPLINK", label: "LAN Uplink", media: "RJ45", dir: "BIDIR" },
+        { id: "AC_IN", label: "AC 230V In", media: "AC_PWR", dir: "IN", powerDrawW: 15 }
+      ]
+    },
+    poe_16p: {
+      name: "16 Port PoE Switch", category: "Networking Devices", poeBudgetW: 220,
+      ports: [
+        { id: "POE_1", label: "PoE 1-4", media: "RJ45", dir: "BIDIR", poePse: true, poeBudgetW: 60 },
+        { id: "POE_2", label: "PoE 5-8", media: "RJ45", dir: "BIDIR", poePse: true, poeBudgetW: 60 },
+        { id: "POE_3", label: "PoE 9-12", media: "RJ45", dir: "BIDIR", poePse: true, poeBudgetW: 50 },
+        { id: "POE_4", label: "PoE 13-16", media: "RJ45", dir: "BIDIR", poePse: true, poeBudgetW: 50 },
+        { id: "UPLINK", label: "LAN Uplink", media: "RJ45", dir: "BIDIR" },
+        { id: "AC_IN", label: "AC 230V In", media: "AC_PWR", dir: "IN", powerDrawW: 25 }
+      ]
+    },
+    poe_24p: {
+      name: "24 Port PoE Switch", category: "Networking Devices", poeBudgetW: 370,
+      ports: [
+        { id: "POE_1", label: "PoE 1-6", media: "RJ45", dir: "BIDIR", poePse: true, poeBudgetW: 100 },
+        { id: "POE_2", label: "PoE 7-12", media: "RJ45", dir: "BIDIR", poePse: true, poeBudgetW: 100 },
+        { id: "POE_3", label: "PoE 13-18", media: "RJ45", dir: "BIDIR", poePse: true, poeBudgetW: 85 },
+        { id: "POE_4", label: "PoE 19-24", media: "RJ45", dir: "BIDIR", poePse: true, poeBudgetW: 85 },
+        { id: "UPLINK", label: "LAN Uplink", media: "RJ45", dir: "BIDIR" },
+        { id: "AC_IN", label: "AC 230V In", media: "AC_PWR", dir: "IN", powerDrawW: 35 }
+      ]
+    },
+    router_dev: {
+      name: "Router", category: "Networking Devices",
+      ports: [
+        { id: "WAN", label: "WAN", media: "RJ45", dir: "BIDIR" },
+        { id: "LAN_1", label: "LAN 1", media: "RJ45", dir: "BIDIR" },
+        { id: "LAN_2", label: "LAN 2", media: "RJ45", dir: "BIDIR" },
+        { id: "DC_12V_IN", label: "12V DC In", media: "DC_12V", dir: "IN", powerDrawW: 12 }
+      ]
+    },
+    net_switch: {
+      name: "Network Switch", category: "Networking Devices",
+      ports: [
+        { id: "LAN_1", label: "Port 1", media: "RJ45", dir: "BIDIR" },
+        { id: "LAN_2", label: "Port 2", media: "RJ45", dir: "BIDIR" },
+        { id: "LAN_3", label: "Port 3", media: "RJ45", dir: "BIDIR" },
+        { id: "LAN_4", label: "Port 4", media: "RJ45", dir: "BIDIR" },
+        { id: "AC_IN", label: "AC 230V In", media: "AC_PWR", dir: "IN", powerDrawW: 8 }
+      ]
+    },
+    wireless_ap: {
+      name: "Wireless Access Point", category: "Networking Devices",
+      ports: [
+        { id: "ETH_1", label: "RJ45 PoE/LAN", media: "RJ45", dir: "BIDIR", poePd: true, powerDrawW: 9 },
+        { id: "DC_12V_IN", label: "12V DC In", media: "DC_12V", dir: "IN", powerDrawW: 9 }
+      ]
+    },
+    smps_12v: {
+      name: "12V SMPS", category: "Power Devices", maxCurrentA: 3, maxPowerW: 36,
+      ports: [
+        { id: "AC_IN", label: "AC 230V In", media: "AC_PWR", dir: "IN" },
+        { id: "DC_1", label: "12V Out 1", media: "DC_12V", dir: "OUT", powerSource: true },
+        { id: "DC_2", label: "12V Out 2", media: "DC_12V", dir: "OUT", powerSource: true }
+      ]
+    },
+    psu_5a: {
+      name: "5A Power Supply", category: "Power Devices", maxCurrentA: 5, maxPowerW: 60,
+      ports: [
+        { id: "AC_IN", label: "AC 230V In", media: "AC_PWR", dir: "IN" },
+        { id: "DC_1", label: "12V Out 1", media: "DC_12V", dir: "OUT", powerSource: true },
+        { id: "DC_2", label: "12V Out 2", media: "DC_12V", dir: "OUT", powerSource: true },
+        { id: "DC_3", label: "12V Out 3", media: "DC_12V", dir: "OUT", powerSource: true }
+      ]
+    },
+    psu_10a: {
+      name: "10A Power Supply", category: "Power Devices", maxCurrentA: 10, maxPowerW: 120,
+      ports: [
+        { id: "AC_IN", label: "AC 230V In", media: "AC_PWR", dir: "IN" },
+        { id: "DC_1", label: "12V Out 1", media: "DC_12V", dir: "OUT", powerSource: true },
+        { id: "DC_2", label: "12V Out 2", media: "DC_12V", dir: "OUT", powerSource: true },
+        { id: "DC_3", label: "12V Out 3", media: "DC_12V", dir: "OUT", powerSource: true },
+        { id: "DC_4", label: "12V Out 4", media: "DC_12V", dir: "OUT", powerSource: true }
+      ]
+    },
+    ups_dev: {
+      name: "UPS", category: "Power Devices", maxPowerW: 600,
+      ports: [
+        { id: "MAINS_IN", label: "Mains In", media: "AC_PWR", dir: "IN" },
+        { id: "AC_OUT_1", label: "AC Out 1", media: "AC_PWR", dir: "OUT", powerSource: true },
+        { id: "AC_OUT_2", label: "AC Out 2", media: "AC_PWR", dir: "OUT", powerSource: true }
+      ]
+    },
+    hdd_surveillance: {
+      name: "Surveillance HDD", category: "Storage Devices", capacityTB: 2,
+      ports: [
+        { id: "SATA_PORT", label: "SATA Data+Pwr", media: "SATA", dir: "BIDIR" }
+      ]
+    },
+    hdmi_monitor: {
+      name: "HDMI Monitor", category: "Display Devices", isMonitor: true,
+      ports: [
+        { id: "HDMI_IN", label: "HDMI In", media: "HDMI", dir: "IN" },
+        { id: "AC_IN", label: "AC 230V In", media: "AC_PWR", dir: "IN", powerDrawW: 25 }
+      ]
+    },
+    vga_monitor: {
+      name: "VGA Monitor", category: "Display Devices", isMonitor: true,
+      ports: [
+        { id: "VGA_IN", label: "VGA In", media: "VGA", dir: "IN" },
+        { id: "AC_IN", label: "AC 230V In", media: "AC_PWR", dir: "IN", powerDrawW: 25 }
+      ]
+    }
+  };
+
+  const CABLE_COLORS = {
+    BNC: "#f59e0b",
+    RJ45: "#38bdf8",
+    HDMI: "#a855f7",
+    VGA: "#6366f1",
+    DC_12V: "#ef4444",
+    AC_PWR: "#22c55e",
+    SATA: "#14b8a6"
+  };
+
+  /* ---------------- 2. EXERCISES (100 MARKS) ---------------- */
+  let EXERCISES = [
+    {
+      id: 1, title: "Exercise 1: HD Camera → DVR → Monitor", marks: 20,
+      instructions: "एक HD Camera का BNC Out DVR के BNC CH1 में जोड़ें, 12V SMPS से Camera व DVR को पावर दें, और DVR HDMI Out को HDMI Monitor से जोड़ें।",
+      requiredHint: "HD Camera + DVR + 12V SMPS + HDMI Monitor",
+      check: (sim, state) => {
+        const hasHd = state.nodes.some(n => n.type.startsWith("hd_") || n.type === "hd_analog_cam");
+        const hasDvr = state.nodes.some(n => n.type.startsWith("dvr_"));
+        const hasMon = state.nodes.some(n => DEVICE_TYPES[n.type]?.isMonitor);
+        const liveCams = sim.liveFeeds.length;
+        const ok = hasHd && hasDvr && hasMon && liveCams >= 1;
+        return { ok, earned: ok ? 20 : 0, mistakes: ok ? [] : ["HD Camera, DVR, SMPS power और HDMI Monitor का पूरा live video path पूरा नहीं हुआ।"] };
+      }
+    },
+    {
+      id: 2, title: "Exercise 2: IP Camera via PoE Switch to NVR", marks: 20,
+      instructions: "IP Camera को PoE Switch के PoE पोर्ट से जोड़ें, PoE Switch Uplink से NVR को जोड़ें, और NVR से Monitor जोड़ें।",
+      requiredHint: "IP Camera + PoE Switch + NVR + Monitor",
+      check: (sim, state) => {
+        const hasIp = state.nodes.some(n => n.type.startsWith("ip_"));
+        const hasPoe = state.nodes.some(n => n.type.startsWith("poe_"));
+        const hasNvr = state.nodes.some(n => n.type === "nvr_dev");
+        const hasMon = state.nodes.some(n => DEVICE_TYPES[n.type]?.isMonitor);
+        const poeActive = sim.poeLinks > 0;
+        const ok = hasIp && hasPoe && hasNvr && hasMon && poeActive && sim.liveFeeds.length >= 1;
+        return { ok, earned: ok ? 20 : 0, mistakes: ok ? [] : ["IP Camera → PoE Switch → NVR → Monitor path या PoE power अधूरा है।"] };
+      }
+    },
+    {
+      id: 3, title: "Exercise 3: Multi-Camera (2+ IP Cameras) to NVR", marks: 20,
+      instructions: "कम से कम 2 IP Cameras को NVR या PoE Switch+NVR से जोड़ें और Monitor पर multiple feeds दिखाएं।",
+      requiredHint: "2+ IP Cameras + NVR/PoE + Monitor",
+      check: (sim, state) => {
+        const ipCount = state.nodes.filter(n => n.type.startsWith("ip_")).length;
+        const ok = ipCount >= 2 && sim.liveFeeds.length >= 2;
+        return { ok, earned: ok ? 20 : 0, mistakes: ok ? [] : [`कम से कम 2 live IP camera feeds चाहिए (वर्तमान live: ${sim.liveFeeds.length})।`] };
+      }
+    },
+    {
+      id: 4, title: "Exercise 4: Install Surveillance HDD & Enable Recording", marks: 20,
+      instructions: "DVR या NVR के SATA पोर्ट में Surveillance HDD जोड़ें ताकि Recording Status ACTIVE दिखे।",
+      requiredHint: "DVR/NVR + Surveillance HDD connected via SATA",
+      check: (sim) => {
+        const ok = sim.recordingEnabled === true;
+        return { ok, earned: ok ? 20 : 0, mistakes: ok ? [] : ["Surveillance HDD recorder के SATA port से जुड़ा नहीं है (STORAGE NOT DETECTED)।"] };
+      }
+    },
+    {
+      id: 5, title: "Exercise 5: Complete Multi-Camera + Recording Topology", marks: 20,
+      instructions: "कम से कम 2 cameras, recorder (DVR/NVR), HDD recording, power/PoE, और Monitor को एक साथ WORKING स्थिति में लाएं।",
+      requiredHint: "2+ live feeds + HDD recording active",
+      check: (sim) => {
+        const ok = sim.liveFeeds.length >= 2 && sim.recordingEnabled;
+        return { ok, earned: ok ? 20 : 0, mistakes: ok ? [] : ["Complete topology में 2+ live feeds और active HDD recording दोनों आवश्यक हैं।"] };
+      }
+    }
+  ];
+
+  /* ---------------- 3. APPLICATION STATE ---------------- */
+  const state = {
+    nodes: [],
+    cables: [],
+    selectedNodeIds: new Set(),
+    selectedCableId: null,
+    toolMode: "select", // select | cable | delete
+    panMode: false,
+    simMode: false,
+    zoom: 1,
+    panX: 0,
+    panY: 0,
+    pendingPort: null, // { nodeId, portId }
+    undoStack: [],
+    redoStack: [],
+    logs: [],
+    adminAuthed: false,
+    adminPwdCache: "",
+    examResults: []
+  };
+
+  let idCounter = 1;
+  const uid = (prefix) => `${prefix}_${idCounter++}_${Math.random().toString(36).slice(2, 6)}`;
+
+  function pushHistory() {
+    const snap = JSON.stringify({ nodes: state.nodes, cables: state.cables });
+    if (state.undoStack[state.undoStack.length - 1] !== snap) {
+      state.undoStack.push(snap);
+      if (state.undoStack.length > 40) state.undoStack.shift();
+      state.redoStack = [];
+    }
+    saveLocalAutosave();
+  }
+
+  function saveLocalAutosave() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({
+        nodes: state.nodes,
+        cables: state.cables,
+        examResults: state.examResults,
+        savedAt: new Date().toLocaleTimeString()
+      }));
+      const el = document.getElementById("autosaveStatus");
+      if (el) el.textContent = "Autosave: " + new Date().toLocaleTimeString("en-IN");
+    } catch (_) {}
+  }
+
+  function addLog(msg, level = "info") {
+    const time = new Date().toLocaleTimeString("en-IN", { hour12: false });
+    state.logs.unshift({ time, msg, level });
+    if (state.logs.length > 120) state.logs.pop();
+    renderLogs();
+  }
+
+  /* ---------------- 4. PORT & CONNECTION VALIDATION ---------------- */
+  function getPortMeta(node, portId) {
+    const def = DEVICE_TYPES[node.type];
+    return def ? def.ports.find(p => p.id === portId) : null;
+  }
+
+  function isPortBusy(nodeId, portId) {
+    return state.cables.some(c =>
+      (c.fromNode === nodeId && c.fromPort === portId) ||
+      (c.toNode === nodeId && c.toPort === portId)
+    );
+  }
+
+  function validateConnection(aNodeId, aPortId, bNodeId, bPortId, cableType) {
+    if (aNodeId === bNodeId) return { ok: false, reason: "Same device ports cannot be linked." };
+    const nA = state.nodes.find(n => n.id === aNodeId);
+    const nB = state.nodes.find(n => n.id === bNodeId);
+    if (!nA || !nB) return { ok: false, reason: "Device not found." };
+    const pA = getPortMeta(nA, aPortId);
+    const pB = getPortMeta(nB, bPortId);
+    if (!pA || !pB) return { ok: false, reason: "Port metadata missing." };
+
+    if (pA.media !== cableType || pB.media !== cableType) {
+      return { ok: false, reason: `${cableType} cable incompatible with ${pA.media}/${pB.media} port.` };
+    }
+    if (pA.media !== pB.media) {
+      return { ok: false, reason: `Port media mismatch: ${pA.media} vs ${pB.media}.` };
+    }
+    if (pA.dir === "OUT" && pB.dir === "OUT") return { ok: false, reason: "Cannot link two OUT ports." };
+    if (pA.dir === "IN" && pB.dir === "IN") return { ok: false, reason: "Cannot link two IN ports." };
+
+    if (isPortBusy(aNodeId, aPortId) || isPortBusy(bNodeId, bPortId)) {
+      return { ok: false, reason: "One of the selected ports is already in use." };
+    }
+
+    // Specific CCTV/Network rules
+    if (cableType === "BNC") {
+      const aIsCam = nA.type.startsWith("hd_") || nA.type === "ptz_cam";
+      const bIsCam = nB.type.startsWith("hd_") || nB.type === "ptz_cam";
+      const aIsRec = nA.type.startsWith("dvr_") || nA.type === "xvr_dev";
+      const bIsRec = nB.type.startsWith("dvr_") || nB.type === "xvr_dev";
+      if (!((aIsCam && bIsRec) || (bIsCam && aIsRec))) {
+        return { ok: false, reason: "BNC Coaxial connects Analog/HD Camera to DVR/XVR." };
+      }
+    }
+
+    if (cableType === "HDMI") {
+      const pairOk =
+        (nA.type.startsWith("dvr_") || nA.type === "nvr_dev" || nA.type === "xvr_dev") && nB.type === "hdmi_monitor" ||
+        (nB.type.startsWith("dvr_") || nB.type === "nvr_dev" || nB.type === "xvr_dev") && nA.type === "hdmi_monitor";
+      if (!pairOk) return { ok: false, reason: "HDMI connects DVR/NVR/XVR Out to HDMI Monitor In." };
+    }
+
+    if (cableType === "VGA") {
+      const pairOk =
+        (nA.type.startsWith("dvr_") || nA.type === "nvr_dev" || nA.type === "xvr_dev") && nB.type === "vga_monitor" ||
+        (nB.type.startsWith("dvr_") || nB.type === "nvr_dev" || nB.type === "xvr_dev") && nA.type === "vga_monitor";
+      if (!pairOk) return { ok: false, reason: "VGA connects Recorder VGA Out to VGA Monitor In." };
+    }
+
+    if (cableType === "SATA") {
+      const pairOk =
+        (nA.type === "hdd_surveillance" && (nB.type.startsWith("dvr_") || nB.type === "nvr_dev" || nB.type === "xvr_dev")) ||
+        (nB.type === "hdd_surveillance" && (nA.type.startsWith("dvr_") || nA.type === "nvr_dev" || nA.type === "xvr_dev"));
+      if (!pairOk) return { ok: false, reason: "SATA connects Surveillance HDD to DVR/NVR/XVR." };
+    }
+
+    if (cableType === "DC_12V") {
+      const aSrc = Boolean(pA.powerSource);
+      const bSrc = Boolean(pB.powerSource);
+      if (aSrc === bSrc) return { ok: false, reason: "12V DC requires one DC Output and one DC Input." };
+    }
+
+    if (cableType === "AC_PWR") {
+      const aSrc = Boolean(pA.powerSource);
+      const bSrc = Boolean(pB.powerSource);
+      // Allow direct mains or UPS AC_OUT -> AC_IN
+      if (aSrc && bSrc) return { ok: false, reason: "Cannot link two AC power sources." };
+    }
+
+    return { ok: true, reason: "Valid connection." };
+  }
+
+  /* ---------------- 5. SIMULATION ENGINE ---------------- */
+  function runSimulation() {
+    const nodeSim = {};
+    const cableSim = {};
+
+    for (const n of state.nodes) {
+      const def = DEVICE_TYPES[n.type];
+      nodeSim[n.id] = {
+        powered: false,
+        powerSource: "NONE",
+        loadW: 0,
+        hddConnected: false,
+        monitorConnected: false,
+        videoSignal: false,
+        ethLink: false,
+        poeActive: false,
+        status: "idle",
+        diagnostics: []
+      };
+    }
+
+    // Step 1: Base AC / DC Power distribution
+    // SMPS/PSU/UPS devices have AC or DC outputs; if SMPS has AC_IN connected or mains assumed in lab mode
+    for (const n of state.nodes) {
+      if (n.type === "smps_12v" || n.type === "psu_5a" || n.type === "psu_10a" || n.type === "ups_dev") {
+        const acInCable = state.cables.find(c => (c.fromNode === n.id && c.fromPort === "AC_IN" || c.toNode === n.id && c.toPort === "AC_IN") ||
+          (c.fromNode === n.id && c.fromPort === "MAINS_IN" || c.toNode === n.id && c.toPort === "MAINS_IN"));
+        // In lab simulator, SMPS/UPS can run on lab power if AC_IN is connected OR if user enabled lab mains (default true for ease, warning if AC cable missing)
+        nodeSim[n.id].powered = true;
+        nodeSim[n.id].powerSource = acInCable ? "AC Cable" : "Lab Mains (Unwired AC)";
+        if (!acInCable) {
+          nodeSim[n.id].diagnostics.push("Warning: AC Power cable not attached to AC_IN.");
+        }
+      }
+    }
+
+    // Propagate 12V DC power to connected loads
+    for (const c of state.cables) {
+      if (c.cableType === "DC_12V") {
+        const nA = state.nodes.find(x => x.id === c.fromNode);
+        const nB = state.nodes.find(x => x.id === c.toNode);
+        const pA = getPortMeta(nA, c.fromPort);
+        const pB = getPortMeta(nB, c.toPort);
+        let src = null, dst = null, dstPort = null;
+        if (pA?.powerSource) { src = nA; dst = nB; dstPort = pB; }
+        else if (pB?.powerSource) { src = nB; dst = nA; dstPort = pA; }
+        if (src && dst && nodeSim[src.id].powered) {
+          const draw = dstPort?.powerDrawW || DEVICE_TYPES[dst.type]?.ports.find(p => p.powerDrawW)?.powerDrawW || 6;
+          nodeSim[src.id].loadW += draw;
+          const maxW = DEVICE_TYPES[src.type]?.maxPowerW || 36;
+          if (nodeSim[src.id].loadW > maxW) {
+            nodeSim[src.id].diagnostics.push(`Overload: ${nodeSim[src.id].loadW}W > ${maxW}W`);
+            nodeSim[dst.id].powered = false;
+            nodeSim[dst.id].diagnostics.push("Power lost: PSU overloaded.");
+            cableSim[c.id] = { active: false, color: varColor(c.cableType), label: "Overload" };
+          } else {
+            nodeSim[dst.id].powered = true;
+            nodeSim[dst.id].powerSource = `12V DC (${src.cfg.name})`;
+            cableSim[c.id] = { active: true, color: varColor(c.cableType), label: "12V DC OK" };
+          }
+        }
+      }
+    }
+
+    // AC power cables (e.g., UPS -> DVR/Switch/Monitor)
+    for (const c of state.cables) {
+      if (c.cableType === "AC_PWR") {
+        const nA = state.nodes.find(x => x.id === c.fromNode);
+        const nB = state.nodes.find(x => x.id === c.toNode);
+        const pA = getPortMeta(nA, c.fromPort);
+        const pB = getPortMeta(nB, c.toPort);
+        let src = null, dst = null;
+        if (pA?.powerSource) { src = nA; dst = nB; }
+        else if (pB?.powerSource) { src = nB; dst = nA; }
+        if (src && dst && nodeSim[src.id].powered) {
+          nodeSim[dst.id].powered = true;
+          nodeSim[dst.id].powerSource = `AC (${src.cfg.name})`;
+          cableSim[c.id] = { active: true, color: varColor(c.cableType), label: "AC Power OK" };
+        }
+      }
+    }
+
+    // Switches / Recorders / Monitors base power in logical lab if not explicitly DC-cut
+    for (const n of state.nodes) {
+      const def = DEVICE_TYPES[n.type];
+      if (!nodeSim[n.id].powered) {
+        const hasDcIn = def.ports.some(p => p.media === "DC_12V");
+        if (!hasDcIn || n.type.startsWith("poe_") || n.type === "net_switch" || n.type === "nvr_dev" || def.isMonitor) {
+          // If device has DC_12V port and a DC cable is attached without power, keep unpowered
+          const hasAnyDcCable = state.cables.some(c => c.cableType === "DC_12V" && (c.fromNode === n.id || c.toNode === n.id));
+          if (!hasAnyDcCable) {
+            nodeSim[n.id].powered = true;
+            nodeSim[n.id].powerSource = "Standard Supply";
+          }
+        }
+      }
+    }
+
+    // Step 2: PoE Switch & NVR PoE power negotiation over RJ45
+    let poeLinks = 0;
+    for (const c of state.cables) {
+      if (c.cableType === "RJ45") {
+        const nA = state.nodes.find(x => x.id === c.fromNode);
+        const nB = state.nodes.find(x => x.id === c.toNode);
+        const pA = getPortMeta(nA, c.fromPort);
+        const pB = getPortMeta(nB, c.toPort);
+        const linkUp = nodeSim[nA.id].powered && nodeSim[nB.id].powered;
+        if (linkUp) {
+          nodeSim[nA.id].ethLink = true;
+          nodeSim[nB.id].ethLink = true;
+        }
+        let pse = null, pd = null, pdPort = null;
+        if (pA?.poePse && pB?.poePd) { pse = nA; pd = nB; pdPort = pB; }
+        else if (pB?.poePse && pA?.poePd) { pse = nB; pd = nA; pdPort = pA; }
+
+        if (pse && pd && nodeSim[pse.id].powered && nB.cfg?.poeEnabled !== false && nA.cfg?.poeEnabled !== false) {
+          const draw = pdPort?.powerDrawW || 8;
+          nodeSim[pse.id].loadW += draw;
+          const budget = DEVICE_TYPES[pse.type]?.maxPowerW || 120;
+          if (nodeSim[pse.id].loadW <= budget) {
+            pd.cfg.poeStatus = "ACTIVE (802.3af/at)";
+            nodeSim[pd.id].powered = true;
+            nodeSim[pd.id].poeActive = true;
+            nodeSim[pd.id].powerSource = `PoE (${pse.cfg.name})`;
+            poeLinks++;
+            cableSim[c.id] = { active: true, color: varColor("RJ45"), label: "PoE + Data" };
+          } else {
+            pd.cfg.poeStatus = "DENIED (Budget Exceeded)";
+            nodeSim[pd.id].diagnostics.push("PoE power budget exceeded on switch.");
+            cableSim[c.id] = { active: false, color: varColor("RJ45"), label: "PoE Overload" };
+          }
+        } else if (!cableSim[c.id]) {
+          cableSim[c.id] = { active: linkUp, color: varColor("RJ45"), label: linkUp ? "Ethernet Link" : "No Power" };
+        }
+      }
+    }
+
+    // Step 3: HDD & Monitor links
+    let recordingEnabled = false;
+    for (const c of state.cables) {
+      const nA = state.nodes.find(x => x.id === c.fromNode);
+      const nB = state.nodes.find(x => x.id === c.toNode);
+      if (c.cableType === "SATA") {
+        const rec = (nA.type.startsWith("dvr_") || nA.type === "nvr_dev" || nA.type === "xvr_dev") ? nA : nB;
+        const hdd = nA.type === "hdd_surveillance" ? nA : nB;
+        if (nodeSim[rec.id].powered) {
+          nodeSim[rec.id].hddConnected = true;
+          nodeSim[hdd.id].powered = true;
+          nodeSim[hdd.id].hddConnected = true;
+          recordingEnabled = true;
+          cableSim[c.id] = { active: true, color: varColor("SATA"), label: "SATA Active" };
+        } else {
+          cableSim[c.id] = { active: false, color: varColor("SATA"), label: "Recorder Off" };
+        }
+      }
+      if (c.cableType === "HDMI" || c.cableType === "VGA") {
+        const rec = DEVICE_TYPES[nA.type]?.isMonitor ? nB : nA;
+        const mon = DEVICE_TYPES[nA.type]?.isMonitor ? nA : nB;
+        const ok = nodeSim[rec.id].powered && nodeSim[mon.id].powered;
+        if (ok) {
+          nodeSim[rec.id].monitorConnected = true;
+          nodeSim[mon.id].monitorConnected = true;
+        }
+        cableSim[c.id] = { active: ok, color: varColor(c.cableType), label: ok ? `${c.cableType} Signal` : "No Signal" };
+      }
+    }
+
+    // Step 4: Camera -> Recorder -> Monitor video paths
+    const liveFeeds = [];
+    const recorders = state.nodes.filter(n => n.type.startsWith("dvr_") || n.type === "nvr_dev" || n.type === "xvr_dev");
+    const cameras = state.nodes.filter(n => DEVICE_TYPES[n.type]?.category === "CCTV Cameras");
+
+    for (const cam of cameras) {
+      const cSim = nodeSim[cam.id];
+      if (!cSim.powered) {
+        cSim.diagnostics.push("Camera offline: Power missing (12V DC or PoE).");
+        continue;
+      }
+
+      // Check direct or switched path to a recorder
+      let reachedRec = null;
+      for (const rec of recorders) {
+        if (!nodeSim[rec.id].powered) continue;
+        // Direct BNC or RJ45
+        const direct = state.cables.some(c =>
+          (c.cableType === "BNC" || c.cableType === "RJ45") &&
+          ((c.fromNode === cam.id && c.toNode === rec.id) || (c.toNode === cam.id && c.fromNode === rec.id)) &&
+          cableSim[c.id]?.active
+        );
+        if (direct) { reachedRec = rec; break; }
+
+        // Camera -> Switch -> Recorder (via RJ45)
+        if (cam.type.startsWith("ip_") || cam.type === "wifi_cam" || cam.type === "ptz_cam") {
+          const camToSw = state.cables.filter(c => c.cableType === "RJ45" && (c.fromNode === cam.id || c.toNode === cam.id) && cableSim[c.id]?.active);
+          for (const l1 of camToSw) {
+            const midId = l1.fromNode === cam.id ? l1.toNode : l1.fromNode;
+            const midToRec = state.cables.some(c => c.cableType === "RJ45" &&
+              ((c.fromNode === midId && c.toNode === rec.id) || (c.toNode === midId && c.fromNode === rec.id)) &&
+              cableSim[c.id]?.active);
+            if (midToRec) { reachedRec = rec; break; }
+          }
+        }
+        if (reachedRec) break;
+      }
+
+      if (!reachedRec) {
+        cSim.diagnostics.push("No active video/network path to DVR/NVR/XVR.");
+        continue;
+      }
+
+      if (cam.type.startsWith("ip_") && reachedRec.type === "nvr_dev") {
+        // Verify IP subnet compatibility
+        const camSub = (cam.cfg.subnet || "255.255.255.0").trim();
+        const nvrSub = (reachedRec.cfg.subnet || "255.255.255.0").trim();
+        if (camSub !== nvrSub) {
+          cSim.diagnostics.push(`Subnet mismatch: Camera (${camSub}) vs NVR (${nvrSub}).`);
+          continue;
+        }
+      }
+
+      cSim.videoSignal = true;
+      for (const c of state.cables) {
+        if ((c.cableType === "BNC" || c.cableType === "RJ45") && (c.fromNode === cam.id || c.toNode === cam.id) && cableSim[c.id]?.active) {
+          cableSim[c.id].label = "Video Stream OK";
+        }
+      }
+
+      if (nodeSim[reachedRec.id].monitorConnected) {
+        liveFeeds.push({
+          camera: cam,
+          recorder: reachedRec,
+          recording: nodeSim[reachedRec.id].hddConnected
+        });
+      } else {
+        cSim.diagnostics.push(`Stream active on ${reachedRec.cfg.name}, but Monitor HDMI/VGA is disconnected.`);
+      }
+    }
+
+    // Assign final status badges
+    for (const n of state.nodes) {
+      const ns = nodeSim[n.id];
+      if (!ns.powered) {
+        ns.status = "error";
+        if (!ns.diagnostics.length) ns.diagnostics.push("Device unpowered.");
+      } else if (ns.diagnostics.some(d => d.toLowerCase().includes("overload") || d.toLowerCase().includes("mismatch"))) {
+        ns.status = "warning";
+      } else if (DEVICE_TYPES[n.type]?.category === "CCTV Cameras" && !ns.videoSignal) {
+        ns.status = "warning";
+      } else if ((n.type.startsWith("dvr_") || n.type === "nvr_dev" || n.type === "xvr_dev") && !ns.hddConnected) {
+        ns.status = "warning";
+        ns.diagnostics.push("STORAGE NOT DETECTED: Connect Surveillance HDD via SATA.");
+      } else if (state.cables.some(c => c.fromNode === n.id || c.toNode === n.id)) {
+        ns.status = "working";
+      } else {
+        ns.status = "idle";
+      }
+    }
+
+    return { nodeSim, cableSim, liveFeeds, recordingEnabled, poeLinks };
+  }
+
+  function varColor(type) {
+    return CABLE_COLORS[type] || "#38bdf8";
+  }
+
+  /* ---------------- 6. RENDERING ---------------- */
+  function buildPalette() {
+    const container = document.getElementById("paletteContainer");
+    const groups = {};
+    for (const [key, def] of Object.entries(DEVICE_TYPES)) {
+      if (!groups[def.category]) groups[def.category] = [];
+      groups[def.category].push({ key, def });
+    }
+    container.innerHTML = "";
+    for (const [cat, items] of Object.entries(groups)) {
+      const block = document.createElement("div");
+      block.className = "cat-block";
+      block.innerHTML = `<div class="cat-title">${cat}</div>`;
+      for (const { key, def } of items) {
+        const row = document.createElement("div");
+        row.className = "dev-palette-item";
+        row.draggable = true;
+        row.dataset.dtype = key;
+        row.innerHTML = `<span>${def.name}</span><button class="add-quick" type="button" title="Add to canvas">+</button>`;
+        row.addEventListener("dragstart", (e) => {
+          e.dataTransfer.setData("text/plain", key);
+        });
+        row.querySelector(".add-quick").addEventListener("click", (e) => {
+          e.stopPropagation();
+          createNode(key, 240 + (state.nodes.length % 5) * 40, 180 + (state.nodes.length % 4) * 35);
+        });
+        block.appendChild(row);
+      }
+      container.appendChild(block);
+    }
+  }
+
+  function createNode(type, x, y) {
+    const def = DEVICE_TYPES[type];
+    if (!def) return;
+    pushHistory();
+    const idx = state.nodes.length + 1;
+    const node = {
+      id: uid("dev"),
+      type,
+      x: Math.round(x / 14) * 14,
+      y: Math.round(y / 14) * 14,
+      groupId: null,
+      cfg: {
+        name: `${def.name.split(" ")[0]}_${idx}`,
+        ip: `192.168.1.${100 + idx}`,
+        subnet: "255.255.255.0",
+        gateway: "192.168.1.1",
+        username: "admin",
+        resolution: "1080p",
+        fps: 25,
+        bitrate: "2048 kbps",
+        poeEnabled: true,
+        poeStatus: "AUTO",
+        videoStandard: "TVI/CVI/AHD",
+        recordingSchedule: "24x7 Continuous",
+        hdmiResolution: "1920x1080@60Hz",
+        inputVoltage: "230V AC",
+        outputVoltage: "12V DC"
+      }
     };
+    state.nodes.push(node);
+    state.selectedNodeIds = new Set([node.id]);
+    addLog(`Added device: ${node.cfg.name} (${def.name})`, "info");
+    renderAll();
+  }
 
-    let placedDevices = ["HD_CAM", "DVR", "SMPS"];
-    let draggedToolType = null;
-    let draggedPlacedIndex = null;
-    let tvCablePlugged = false;
-    let currentBox = 1;
-    let marks = 0;
-
-    let studentData = JSON.parse(sessionStorage.getItem("lfa_code_student") || "null");
-    if (!studentData) {
-        const s = JSON.parse(sessionStorage.getItem("lfa_student_session") || "null");
-        if (s && s.rollNo) studentData = { rollNo: s.rollNo, name: s.fullName || s.rollNo };
+  function getPortScreenCenter(node, portId) {
+    const card = document.querySelector(`.node-card[data-nid="${node.id}"]`);
+    const pin = card?.querySelector(`.port-pin[data-pid="${portId}"]`);
+    const vp = document.getElementById("viewport");
+    if (card && pin && vp) {
+      const vpRect = vp.getBoundingClientRect();
+      const pinRect = pin.getBoundingClientRect();
+      return {
+        x: (pinRect.left + pinRect.width / 2 - vpRect.left) / state.zoom,
+        y: (pinRect.top + pinRect.height / 2 - vpRect.top) / state.zoom
+      };
     }
+    return { x: node.x + 74, y: node.y + 45 };
+  }
 
-    function updateStudentBadge() {
-        const el = document.getElementById("stu-badge");
-        el.innerText = (studentData && studentData.rollNo)
-            ? `छात्र: ${studentData.name} (${studentData.rollNo})`
-            : "छात्र: Guest";
-    }
+  function renderAll() {
+    const sim = runSimulation();
+    renderNodes(sim);
+    renderCables(sim);
+    renderInspector(sim);
+    renderLogs();
+    renderSimSummary(sim);
+    renderMobileStages(sim);
+    updateHud(sim);
+  }
 
-    function askRollNo() {
-        const r = prompt("अपना Roll Number डालें (जैसे LFA-1001):", (studentData && studentData.rollNo) || "");
-        if (!r) return;
-        const n = prompt("अपना नाम डालें:", (studentData && studentData.name) || r.trim().toUpperCase());
-        studentData = { rollNo: r.trim().toUpperCase(), name: (n || r.trim().toUpperCase()).trim() };
-        sessionStorage.setItem("lfa_code_student", JSON.stringify(studentData));
-        updateStudentBadge();
-    }
+  function renderNodes(sim) {
+    const layer = document.getElementById("nodesLayer");
+    layer.innerHTML = "";
+    const activeCable = document.getElementById("activeCableType").value;
 
-    /* Phone Single-Box Switcher */
-    function selectBox(num) {
-        currentBox = Math.max(1, Math.min(4, num));
-        document.querySelectorAll(".m-tab").forEach(b => {
-            b.classList.toggle("active", Number(b.getAttribute("data-box")) === currentBox);
-        });
-        document.querySelectorAll("[data-zone]").forEach(z => {
-            const zNum = Number(z.getAttribute("data-zone"));
-            if (window.innerWidth <= 959) {
-                z.classList.toggle("hidden", zNum !== currentBox);
-            } else {
-                z.classList.remove("hidden");
-            }
-        });
-        document.getElementById("btn-prev-box").disabled = currentBox === 1;
-        document.getElementById("btn-next-box").disabled = currentBox === 4;
-    }
+    for (const n of state.nodes) {
+      const def = DEVICE_TYPES[n.type];
+      const ns = sim.nodeSim[n.id] || { status: "idle", powerSource: "--" };
+      const card = document.createElement("div");
+      card.className = `node-card status-${ns.status} ${state.selectedNodeIds.has(n.id) ? "selected" : ""}`;
+      card.style.left = `${n.x}px`;
+      card.style.top = `${n.y}px`;
+      card.dataset.nid = n.id;
 
-    function stepBox(d) {
-        selectBox(currentBox + d);
-    }
+      const infoLine = n.type.startsWith("ip_") || n.type === "nvr_dev"
+        ? `${n.cfg.ip} • ${ns.powered ? "PWR" : "NO PWR"}`
+        : `${def.category.split(" ")[0]} • ${ns.powered ? "PWR" : "NO PWR"}`;
 
-    window.addEventListener("resize", () => selectBox(currentBox));
-
-    /* Drag & Drop onto Work Area */
-    function onToolDragStart(ev, type) {
-        draggedToolType = type;
-        draggedPlacedIndex = null;
-    }
-
-    function onCanvasDragOver(ev) {
-        ev.preventDefault();
-        document.getElementById("work-canvas").classList.add("drag-over");
-    }
-
-    function onCanvasDragLeave() {
-        document.getElementById("work-canvas").classList.remove("drag-over");
-    }
-
-    function onCanvasDrop(ev) {
-        ev.preventDefault();
-        document.getElementById("work-canvas").classList.remove("drag-over");
-        if (draggedToolType) {
-            placedDevices.push(draggedToolType);
-            draggedToolType = null;
-            renderPlacedDevices();
+      const portsHtml = def.ports.map(p => {
+        const busy = isPortBusy(n.id, p.id);
+        let cls = "port-pin";
+        if (busy) cls += " connected";
+        if (state.pendingPort && state.pendingPort.nodeId === n.id && state.pendingPort.portId === p.id) {
+          cls += " source-active";
+        } else if (state.pendingPort && state.pendingPort.nodeId !== n.id) {
+          const check = validateConnection(state.pendingPort.nodeId, state.pendingPort.portId, n.id, p.id, activeCable);
+          cls += check.ok ? " compat" : " incompat";
         }
-    }
+        return `<span class="${cls}" data-nid="${n.id}" data-pid="${p.id}" title="${p.label} (${p.media})">${p.label}</span>`;
+      }).join("");
 
-    function addDeviceToWorkArea(type) {
-        placedDevices.push(type);
-        renderPlacedDevices();
-    }
+      card.innerHTML = `
+        <div class="node-head">
+          <span class="node-title">${n.cfg.name}${n.groupId ? " [G]" : ""}</span>
+          <span class="led ${ns.status}"></span>
+        </div>
+        <div class="node-sub">${infoLine}</div>
+        <div class="node-ports">${portsHtml}</div>
+      `;
 
-    function removePlacedDevice(idx) {
-        placedDevices.splice(idx, 1);
-        renderPlacedDevices();
-    }
-
-    function clearWorkArea() {
-        placedDevices = [];
-        tvCablePlugged = false;
-        document.getElementById("tv-hanging-cord").classList.remove("plugged");
-        const plugBtn = document.getElementById("tv-hdmi-plug-btn");
-        plugBtn.classList.remove("plugged");
-        plugBtn.innerText = "🔌 TV की लटकती HDMI Wire लगाएं";
-        setTvLive(false);
-        renderPlacedDevices();
-    }
-
-    function renderPlacedDevices() {
-        const grid = document.getElementById("placed-devices-grid");
-        if (!placedDevices.length) {
-            grid.innerHTML = `<p style="color:var(--muted); font-size:12.5px; margin:10px 0;">बाईं तरफ से devices drag करके यहाँ लाएं।</p>`;
-            return;
+      // Dragging node
+      card.addEventListener("mousedown", (e) => {
+        if (e.target.classList.contains("port-pin")) return;
+        e.stopPropagation();
+        if (state.toolMode === "delete") {
+          deleteNode(n.id);
+          return;
         }
-        grid.innerHTML = placedDevices.map((type, idx) => {
-            const meta = DEVICE_META[type] || { title: type, ports: [] };
-            const portsHtml = meta.ports.map(p => `<span class="port-badge">${p}</span>`).join("");
-            return `
-                <div class="placed-card" id="placed-card-${idx}" draggable="true"
-                     ondragstart="draggedPlacedIndex=${idx}; draggedToolType=null;"
-                     ondragover="event.preventDefault();"
-                     ondrop="onReorderDrop(${idx})">
-                    <div class="placed-head">
-                        <span>${meta.title}</span>
-                        <button type="button" class="rm-dev-btn" onclick="removePlacedDevice(${idx})">✕</button>
-                    </div>
-                    <div>${portsHtml}</div>
-                </div>
-            `;
+        if (!e.shiftKey && !state.selectedNodeIds.has(n.id)) {
+          state.selectedNodeIds = new Set([n.id]);
+        } else if (e.shiftKey) {
+          if (state.selectedNodeIds.has(n.id)) state.selectedNodeIds.delete(n.id);
+          else state.selectedNodeIds.add(n.id);
+        }
+        state.selectedCableId = null;
+        startDragNodes(e, n.id);
+        renderAll();
+      });
+
+      // Touch drag node
+      card.addEventListener("touchstart", (e) => {
+        if (e.target.classList.contains("port-pin")) return;
+        if (state.toolMode === "delete") {
+          deleteNode(n.id);
+          return;
+        }
+        state.selectedNodeIds = new Set([n.id]);
+        state.selectedCableId = null;
+        const t = e.touches[0];
+        startDragNodes({ clientX: t.clientX, clientY: t.clientY, stopPropagation: () => {} }, n.id);
+        renderAll();
+      }, { passive: true });
+
+      card.addEventListener("dblclick", (e) => {
+        e.stopPropagation();
+        state.selectedNodeIds = new Set([n.id]);
+        activeRightTab = "config";
+        syncRightTabs();
+        renderAll();
+      });
+
+      // Port clicks
+      card.querySelectorAll(".port-pin").forEach(pin => {
+        pin.addEventListener("click", (e) => {
+          e.stopPropagation();
+          handlePortClick(n.id, pin.dataset.pid);
+        });
+      });
+
+      layer.appendChild(card);
+    }
+  }
+
+  function renderCables(sim) {
+    const svg = document.getElementById("cablesSvg");
+    svg.innerHTML = "";
+    for (const c of state.cables) {
+      const nA = state.nodes.find(x => x.id === c.fromNode);
+      const nB = state.nodes.find(x => x.id === c.toNode);
+      if (!nA || !nB) continue;
+      const p1 = getPortScreenCenter(nA, c.fromPort);
+      const p2 = getPortScreenCenter(nB, c.toPort);
+      const dx = Math.max(45, Math.abs(p2.x - p1.x) * 0.45);
+      const d = `M ${p1.x} ${p1.y} C ${p1.x + dx} ${p1.y}, ${p2.x - dx} ${p2.y}, ${p2.x} ${p2.y}`;
+      const cSim = sim.cableSim[c.id] || { active: false, color: varColor(c.cableType) };
+      const sel = state.selectedCableId === c.id ? "cable-selected" : "";
+
+      const hit = document.createElementNS("http://www.w3.org/2000/svg", "path");
+      hit.setAttribute("d", d);
+      hit.setAttribute("class", "cable-hit");
+      hit.addEventListener("click", (e) => {
+        e.stopPropagation();
+        if (state.toolMode === "delete") {
+          deleteCable(c.id);
+        } else {
+          state.selectedCableId = c.id;
+          state.selectedNodeIds.clear();
+          renderAll();
+        }
+      });
+
+      const base = document.createElementNS("http://www.w3.org/2000/svg", "path");
+      base.setAttribute("d", d);
+      base.setAttribute("class", `cable-line ${sel}`);
+      base.setAttribute("stroke", cSim.active ? cSim.color : "#64748b");
+
+      svg.appendChild(hit);
+      svg.appendChild(base);
+
+      if (cSim.active && state.simMode) {
+        const flow = document.createElementNS("http://www.w3.org/2000/svg", "path");
+        flow.setAttribute("d", d);
+        flow.setAttribute("class", "cable-flow");
+        flow.setAttribute("stroke", "#ffffff");
+        svg.appendChild(flow);
+      }
+    }
+  }
+
+  function handlePortClick(nodeId, portId) {
+    const cableType = document.getElementById("activeCableType").value;
+    if (!state.pendingPort) {
+      state.pendingPort = { nodeId, portId };
+      addLog(`Source port selected: ${portId} (${cableType}). Choose target port.`, "info");
+      renderAll();
+      return;
+    }
+    if (state.pendingPort.nodeId === nodeId && state.pendingPort.portId === portId) {
+      state.pendingPort = null;
+      renderAll();
+      return;
+    }
+
+    const res = validateConnection(state.pendingPort.nodeId, state.pendingPort.portId, nodeId, portId, cableType);
+    if (!res.ok) {
+      addLog(`Connection rejected: ${res.reason}`, "err");
+      alert(`अमान्य कनेक्शन: ${res.reason}`);
+      state.pendingPort = null;
+      renderAll();
+      return;
+    }
+
+    pushHistory();
+    state.cables.push({
+      id: uid("cab"),
+      cableType,
+      fromNode: state.pendingPort.nodeId,
+      fromPort: state.pendingPort.portId,
+      toNode: nodeId,
+      toPort: portId
+    });
+    addLog(`Connected ${cableType}: ${state.pendingPort.portId} ⇄ ${portId}`, "ok");
+    state.pendingPort = null;
+    renderAll();
+  }
+
+  function deleteNode(nodeId) {
+    pushHistory();
+    state.nodes = state.nodes.filter(n => n.id !== nodeId);
+    state.cables = state.cables.filter(c => c.fromNode !== nodeId && c.toNode !== nodeId);
+    state.selectedNodeIds.delete(nodeId);
+    addLog(`Removed device ${nodeId}`, "warn");
+    renderAll();
+  }
+
+  function deleteCable(cableId) {
+    pushHistory();
+    state.cables = state.cables.filter(c => c.id !== cableId);
+    if (state.selectedCableId === cableId) state.selectedCableId = null;
+    addLog(`Removed cable ${cableId}`, "warn");
+    renderAll();
+  }
+
+  function startDragNodes(e, anchorId) {
+    const startX = e.clientX;
+    const startY = e.clientY;
+    const origCoords = new Map();
+    const moveSet = new Set(state.selectedNodeIds);
+    // Include grouped members
+    const anchor = state.nodes.find(x => x.id === anchorId);
+    if (anchor?.groupId) {
+      state.nodes.forEach(x => { if (x.groupId === anchor.groupId) moveSet.add(x.id); });
+    }
+    moveSet.forEach(id => {
+      const n = state.nodes.find(x => x.id === id);
+      if (n) origCoords.set(id, { x: n.x, y: n.y });
+    });
+
+    let moved = false;
+    const onMove = (ev) => {
+      const cx = ev.touches ? ev.touches[0].clientX : ev.clientX;
+      const cy = ev.touches ? ev.touches[0].clientY : ev.clientY;
+      const dx = (cx - startX) / state.zoom;
+      const dy = (cy - startY) / state.zoom;
+      if (Math.abs(dx) > 2 || Math.abs(dy) > 2) moved = true;
+      origCoords.forEach((pos, id) => {
+        const n = state.nodes.find(x => x.id === id);
+        if (n) {
+          n.x = Math.max(10, Math.round((pos.x + dx) / 14) * 14);
+          n.y = Math.max(10, Math.round((pos.y + dy) / 14) * 14);
+        }
+      });
+      renderNodes(runSimulation());
+      renderCables(runSimulation());
+    };
+    const onUp = () => {
+      window.removeEventListener("mousemove", onMove);
+      window.removeEventListener("mouseup", onUp);
+      window.removeEventListener("touchmove", onMove);
+      window.removeEventListener("touchend", onUp);
+      if (moved) pushHistory();
+    };
+    window.addEventListener("mousemove", onMove);
+    window.addEventListener("mouseup", onUp);
+    window.addEventListener("touchmove", onMove, { passive: false });
+    window.addEventListener("touchend", onUp);
+  }
+
+  /* ---------------- 7. INSPECTOR & CONFIG ---------------- */
+  let activeRightTab = "props";
+  function syncRightTabs() {
+    document.querySelectorAll(".r-tab").forEach(b => b.classList.toggle("active", b.dataset.rtab === activeRightTab));
+  }
+  document.querySelectorAll(".r-tab").forEach(b => {
+    b.addEventListener("click", () => {
+      activeRightTab = b.dataset.rtab;
+      syncRightTabs();
+      renderInspector(runSimulation());
+    });
+  });
+
+  function renderInspector(sim) {
+    const body = document.getElementById("inspectorBody");
+    const badge = document.getElementById("inspStatusBadge");
+
+    if (state.selectedCableId) {
+      const c = state.cables.find(x => x.id === state.selectedCableId);
+      if (!c) return;
+      const nA = state.nodes.find(x => x.id === c.fromNode);
+      const nB = state.nodes.find(x => x.id === c.toNode);
+      const cSim = sim.cableSim[c.id] || {};
+      badge.textContent = c.cableType;
+      body.innerHTML = `
+        <div class="kv-row"><span class="kv-key">Cable Type</span><span class="kv-val">${c.cableType}</span></div>
+        <div class="kv-row"><span class="kv-key">Endpoint A</span><span class="kv-val">${nA?.cfg.name}:${c.fromPort}</span></div>
+        <div class="kv-row"><span class="kv-key">Endpoint B</span><span class="kv-val">${nB?.cfg.name}:${c.toPort}</span></div>
+        <div class="kv-row"><span class="kv-key">Status</span><span class="kv-val">${cSim.label || "Link"}</span></div>
+        <button class="t-btn danger" style="margin-top:10px;width:100%" id="btnRemoveSelectedCable">Remove Cable</button>
+      `;
+      document.getElementById("btnRemoveSelectedCable")?.addEventListener("click", () => deleteCable(c.id));
+      return;
+    }
+
+    if (state.selectedNodeIds.size === 0) {
+      badge.textContent = "None";
+      body.innerHTML = `<p style="color:var(--muted)">Select a device on the workspace to inspect properties, configure IP/PoE/HDD settings, or run diagnostics.</p>`;
+      return;
+    }
+
+    const firstId = Array.from(state.selectedNodeIds)[0];
+    const node = state.nodes.find(x => x.id === firstId);
+    if (!node) return;
+    const def = DEVICE_TYPES[node.type];
+    const ns = sim.nodeSim[node.id] || {};
+    badge.textContent = ns.status.toUpperCase();
+
+    if (activeRightTab === "props") {
+      const connList = state.cables
+        .filter(c => c.fromNode === node.id || c.toNode === node.id)
+        .map(c => {
+          const otherId = c.fromNode === node.id ? c.toNode : c.fromNode;
+          const other = state.nodes.find(x => x.id === otherId);
+          return `<div class="kv-row"><span class="kv-key">${c.cableType}</span><span class="kv-val">→ ${other?.cfg.name || otherId}</span></div>`;
+        }).join("") || `<div style="color:var(--muted);font-size:11.5px">No cables attached.</div>`;
+
+      body.innerHTML = `
+        <div class="kv-row"><span class="kv-key">Name</span><span class="kv-val">${node.cfg.name}</span></div>
+        <div class="kv-row"><span class="kv-key">Model</span><span class="kv-val">${def.name}</span></div>
+        <div class="kv-row"><span class="kv-key">Power</span><span class="kv-val">${ns.powered ? ns.powerSource : "NO POWER"}</span></div>
+        <div class="kv-row"><span class="kv-key">Load</span><span class="kv-val">${ns.loadW || 0} W</span></div>
+        <div class="kv-row"><span class="kv-key">Video Signal</span><span class="kv-val">${ns.videoSignal ? "ACTIVE" : "NONE"}</span></div>
+        <div class="kv-row"><span class="kv-key">HDD Detected</span><span class="kv-val">${ns.hddConnected ? "YES" : "NO"}</span></div>
+        <div style="margin-top:8px;font-weight:700;font-size:11.5px;color:var(--accent-2)">Ports (${def.ports.length})</div>
+        <div style="margin-bottom:8px">${def.ports.map(p => `<span class="port-pin">${p.label} • ${p.media}</span>`).join(" ")}</div>
+        <div style="font-weight:700;font-size:11.5px;color:var(--accent-2)">Connections</div>
+        ${connList}
+      `;
+    } else if (activeRightTab === "config") {
+      body.innerHTML = `
+        <div class="field-group"><label>Device Name</label><input id="cfgName" value="${node.cfg.name}" /></div>
+        <div class="field-group"><label>IP Address</label><input id="cfgIp" value="${node.cfg.ip}" /></div>
+        <div class="field-group"><label>Subnet Mask</label><input id="cfgSub" value="${node.cfg.subnet}" /></div>
+        <div class="field-group"><label>Gateway</label><input id="cfgGw" value="${node.cfg.gateway}" /></div>
+        <div class="field-group"><label>Resolution</label>
+          <select id="cfgRes">
+            <option ${node.cfg.resolution==="720p"?"selected":""}>720p</option>
+            <option ${node.cfg.resolution==="1080p"?"selected":""}>1080p</option>
+            <option ${node.cfg.resolution==="4MP"?"selected":""}>4MP</option>
+            <option ${node.cfg.resolution==="8MP (4K)"?"selected":""}>8MP (4K)</option>
+          </select>
+        </div>
+        <div class="field-group"><label>PoE / Power Mode</label>
+          <select id="cfgPoe">
+            <option value="true" ${node.cfg.poeEnabled?"selected":""}>Enabled (Auto)</option>
+            <option value="false" ${!node.cfg.poeEnabled?"selected":""}>Disabled</option>
+          </select>
+        </div>
+        <button class="t-btn active" style="width:100%" id="btnSaveCfg">Apply Configuration</button>
+      `;
+      document.getElementById("btnSaveCfg")?.addEventListener("click", () => {
+        pushHistory();
+        node.cfg.name = document.getElementById("cfgName").value.trim() || node.cfg.name;
+        node.cfg.ip = document.getElementById("cfgIp").value.trim() || node.cfg.ip;
+        node.cfg.subnet = document.getElementById("cfgSub").value.trim() || node.cfg.subnet;
+        node.cfg.gateway = document.getElementById("cfgGw").value.trim() || node.cfg.gateway;
+        node.cfg.resolution = document.getElementById("cfgRes").value;
+        node.cfg.poeEnabled = document.getElementById("cfgPoe").value === "true";
+        addLog(`Updated config for ${node.cfg.name}`, "ok");
+        renderAll();
+      });
+    } else {
+      const diags = ns.diagnostics?.length ? ns.diagnostics : ["No faults detected on this device."];
+      body.innerHTML = diags.map(d => `<div class="log-item ${ns.status === "working" ? "log-ok" : "log-warn"}">• ${d}</div>`).join("");
+    }
+  }
+
+  function renderLogs() {
+    const el = document.getElementById("eventLogList");
+    if (!el) return;
+    el.innerHTML = state.logs.map(l =>
+      `<div class="log-item log-${l.level}">[${l.time}] ${l.msg}</div>`
+    ).join("") || `<div style="color:var(--muted)">No events yet.</div>`;
+  }
+
+  function renderSimSummary(sim) {
+    const el = document.getElementById("simSummaryList");
+    if (!el) return;
+    el.innerHTML = `
+      <div class="kv-row"><span class="kv-key">Devices</span><span class="kv-val">${state.nodes.length}</span></div>
+      <div class="kv-row"><span class="kv-key">Cables</span><span class="kv-val">${state.cables.length}</span></div>
+      <div class="kv-row"><span class="kv-key">Live Feeds</span><span class="kv-val">${sim.liveFeeds.length}</span></div>
+      <div class="kv-row"><span class="kv-key">Recording</span><span class="kv-val">${sim.recordingEnabled ? "ACTIVE" : "STORAGE NOT DETECTED"}</span></div>
+      <div class="kv-row"><span class="kv-key">PoE Links</span><span class="kv-val">${sim.poeLinks}</span></div>
+    `;
+  }
+
+  function updateHud(sim) {
+    document.getElementById("hudTool").textContent = `Tool: ${state.toolMode.toUpperCase()}`;
+    document.getElementById("hudCable").textContent = `Cable: ${document.getElementById("activeCableType").value}`;
+    document.getElementById("hudSelection").textContent = `Selected: ${state.selectedNodeIds.size}`;
+    document.getElementById("hudSimState").textContent = `Sim: ${sim.liveFeeds.length} Live • ${sim.recordingEnabled ? "REC ON" : "NO HDD"}`;
+    document.getElementById("zoomLabel").textContent = `${Math.round(state.zoom * 100)}%`;
+    const vp = document.getElementById("viewport");
+    vp.style.transform = `translate(${state.panX}px, ${state.panY}px) scale(${state.zoom})`;
+  }
+
+  /* ---------------- 8. LIVE SIMULATED MONITOR ---------------- */
+  function openMonitorModal() {
+    openModal("Live CCTV Monitor (SIMULATED VIDEO)", (body) => {
+      const sim = runSimulation();
+      body.innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
+          <span><strong>SIMULATED VIDEO</strong> • Active Feeds: ${sim.liveFeeds.length} • Storage: ${sim.recordingEnabled ? "HDD RECORDING" : "STORAGE NOT DETECTED"}</span>
+          <div style="display:flex;gap:6px">
+            <button class="t-btn" data-grid="1">1-Cam</button>
+            <button class="t-btn active" data-grid="4">4-Cam</button>
+            <button class="t-btn" data-grid="9">9-Cam</button>
+            <button class="t-btn" data-grid="16">16-Cam</button>
+          </div>
+        </div>
+        <div class="monitor-grid grid-4" id="monGrid"></div>
+      `;
+      const drawGrid = (count) => {
+        const g = document.getElementById("monGrid");
+        g.className = `monitor-grid grid-${count}`;
+        const nowStr = new Date().toLocaleString("en-IN");
+        g.innerHTML = Array.from({ length: count }, (_, i) => {
+          const feed = sim.liveFeeds[i];
+          if (!feed) {
+            return `<div class="cam-tile"><span class="sim-watermark">SIMULATED VIDEO</span><div class="cam-meta">CH-0${i + 1} • <strong>NO SIGNAL</strong></div><div class="cam-meta" style="color:var(--muted)">Check camera, recorder &amp; monitor link</div></div>`;
+          }
+          return `
+            <div class="cam-tile live">
+              <div class="cam-sim-bar"></div>
+              <span class="sim-watermark">SIMULATED VIDEO</span>
+              <div class="cam-meta">CH-0${i + 1} • <strong style="color:#86efac">ONLINE</strong> • ${feed.recording ? "● REC" : "NO HDD"}</div>
+              <div class="cam-meta">${feed.camera.cfg.name} (${feed.camera.cfg.resolution}) • ${nowStr}</div>
+            </div>
+          `;
         }).join("");
-    }
-
-    function onReorderDrop(targetIdx) {
-        if (draggedPlacedIndex === null || draggedPlacedIndex === targetIdx) return;
-        const moved = placedDevices.splice(draggedPlacedIndex, 1)[0];
-        placedDevices.splice(targetIdx, 0, moved);
-        draggedPlacedIndex = null;
-        renderPlacedDevices();
-    }
-
-    /* Plug Hanging TV HDMI Cable */
-    function plugHangingTvCable() {
-        const recorder = document.getElementById("tv-target-recorder").value;
-        if (!placedDevices.includes(recorder)) {
-            alert(`पहले Work Area में ${recorder} device लाएं, तभी TV की लटकती HDMI wire उसमें लग पाएगी।`);
-            return;
-        }
-        tvCablePlugged = true;
-        const cord = document.getElementById("tv-hanging-cord");
-        const btn = document.getElementById("tv-hdmi-plug-btn");
-        cord.classList.add("plugged");
-        btn.classList.add("plugged");
-        btn.innerText = `✅ TV HDMI Connected to ${recorder}`;
-    }
-
-    function verifySetupAndConnections() {
-        const chosenRecorder = document.getElementById("tv-target-recorder").value;
-        const chosenWire = document.getElementById("wire-pair-select").value;
-        const reqTv = document.getElementById("admin-req-tv").value;
-        const reqWire = document.getElementById("admin-req-wire").value;
-
-        const tvOk = tvCablePlugged && chosenRecorder === reqTv && placedDevices.includes(reqTv);
-        const wireOk = (chosenWire === reqWire);
-
-        const fbBox = document.getElementById("conn-feedback-box");
-        const stPill = document.getElementById("status-pill");
-
-        if (tvOk && wireOk) {
-            fbBox.className = "result-box res-ok";
-            fbBox.innerText = `✅ Connection Correct! TV की HDMI wire ${chosenRecorder} में लगी और ${chosenWire} सही जुड़ा है।`;
-            stPill.className = "pill pill-ok";
-            stPill.innerText = "Connection: Connection Correct";
-            setTvLive(true, chosenRecorder, chosenWire);
-            if (marks === 0) {
-                marks = 25;
-                document.getElementById("marks-pill").innerText = `Marks: ${marks}`;
-            }
-        } else {
-            setTvLive(false);
-            stPill.className = "pill pill-err";
-            stPill.innerText = "Connection: Galat";
-            let reason = "❌ Connection Galat: ";
-            if (!tvCablePlugged || chosenRecorder !== reqTv) {
-                reason += `TV की लटकती HDMI wire को सही (${reqTv}) में लगाएं। `;
-            }
-            if (!wireOk) {
-                reason += `सही device wire (${reqWire}) चुनें।`;
-            }
-            fbBox.className = "result-box res-bad";
-            fbBox.innerText = reason;
-        }
-    }
-
-    function setTvLive(isLive, recorder, wire) {
-        const screen = document.getElementById("tv-screen");
-        if (isLive) {
-            screen.classList.add("live-view");
-            document.getElementById("tv-icon").innerText = "📹";
-            document.getElementById("tv-title").innerText = "TV / MONITOR — LIVE CAMERA VIEW";
-            document.getElementById("tv-sub").innerText = `${recorder} HDMI Connected • ${wire}`;
-            document.querySelectorAll(".placed-card").forEach(c => c.classList.add("wired-ok"));
-        } else {
-            screen.classList.remove("live-view");
-            document.getElementById("tv-icon").innerText = "📺";
-            document.getElementById("tv-title").innerText = "TV / MONITOR — NO SIGNAL";
-            document.getElementById("tv-sub").innerText = "लटकती HDMI Wire को DVR या NVR में जोड़ें";
-            document.querySelectorAll(".placed-card").forEach(c => c.classList.remove("wired-ok"));
-        }
-    }
-
-    async function saveCctvMarks() {
-        if (!studentData || !studentData.rollNo) {
-            askRollNo();
-            if (!studentData || !studentData.rollNo) return;
-        }
-        if (marks <= 0) {
-            alert("पहले सही connection बनाएं ताकि Marks मिलें।");
-            return;
-        }
-        try {
-            await fetch(SCRIPT_URL, {
-                method: "POST",
-                body: JSON.stringify({
-                    action: "submitCodeAttempt",
-                    categoryKey: "IP_CCTV_LAN_GROUP",
-                    rollNo: studentData.rollNo,
-                    codeContent: `Devices: ${placedDevices.join(", ")} | Wire: ${document.getElementById("wire-pair-select").value}`,
-                    outputSummary: `Connection Correct | Marks: ${marks}`,
-                    isFinalSubmit: true
-                })
-            });
-            alert(`आपके ${marks} Marks सेव हो गए हैं!`);
-        } catch (e) {
-            alert("सेव करने में समस्या आई।");
-        }
-    }
-
-    /* Auto-Bot & Student Chat */
-    function askBot() {
-        const inp = document.getElementById("bot-ask");
-        const q = inp.value.trim();
-        if (!q) return;
-        const ql = q.toLowerCase();
-        let ans = "TV से लटकती HDMI wire को DVR या NVR के HDMI पोर्ट में लगाएं। HD Camera के लिए BNC + 12V SMPS, IP Camera के लिए RJ45 + PoE Switch, और रिकॉर्डिंग के लिए HDD (SATA) ज़रूरी है।";
-        if (ql.includes("hdmi") || ql.includes("tv") || ql.includes("latak")) {
-            ans = "ऊपर TV से लटकती HDMI wire को 'TV की लटकती HDMI Wire लगाएं' बटन से DVR या NVR में जोड़ें, तभी TV पर कैमरा व्यू दिखेगा।";
-        } else if (ql.includes("dvr") || ql.includes("bnc")) {
-            ans = "HD Camera की BNC wire DVR के BNC port में और 12V SMPS की DC wire से पावर जुड़ती है।";
-        } else if (ql.includes("ip") || ql.includes("poe") || ql.includes("nvr")) {
-            ans = "IP Camera की RJ45 (CAT6) wire PoE Switch के PoE port में और वहां से NVR के LAN port में जुड़ती है।";
-        } else if (ql.includes("hdd") || ql.includes("sata")) {
-            ans = "HDD की SATA wire DVR या NVR के SATA port में जुड़ती है ताकि वीडियो रिकॉर्ड हो सके।";
-        }
-        const log = document.getElementById("bot-log");
-        log.innerHTML += `<div class="bubble"><strong>आप:</strong> ${esc(q)}</div>`;
-        log.innerHTML += `<div class="bubble bot-b"><strong>Auto-Bot:</strong> ${esc(ans)}</div>`;
-        log.scrollTop = log.scrollHeight;
-        inp.value = "";
-    }
-
-    async function sendChat() {
-        const inp = document.getElementById("chat-ask");
-        const msg = inp.value.trim();
-        if (!msg) return;
-        if (!studentData || !studentData.rollNo) {
-            askRollNo();
-            if (!studentData || !studentData.rollNo) return;
-        }
-        const log = document.getElementById("chat-log");
-        log.innerHTML += `<div class="bubble"><strong>${esc(studentData.name)} (${esc(studentData.rollNo)}):</strong> ${esc(msg)}</div>`;
-        log.scrollTop = log.scrollHeight;
-        inp.value = "";
-
-        try {
-            await fetch(SCRIPT_URL, {
-                method: "POST",
-                body: JSON.stringify({
-                    action: "postCodeChat",
-                    categoryKey: "IP_CCTV_LAN_GROUP",
-                    senderRole: "STUDENT",
-                    rollNo: studentData.rollNo,
-                    message: "[CCTV Drag Lab] " + msg
-                })
-            });
-        } catch (e) {}
-    }
-
-    /* Admin Controls inside cctv.html */
-    function goAdminPanel() {
-        document.getElementById("admin-panel").scrollIntoView({ behavior: "smooth" });
-    }
-
-    async function unlockAdmin() {
-        const pwd = document.getElementById("admin-password").value.trim();
-        if (!pwd) return;
-        const res = await fetch(SCRIPT_URL, {
-            method: "POST",
-            body: JSON.stringify({ action: "verifyAdminPassword", password: pwd })
+      };
+      drawGrid(4);
+      body.querySelectorAll("[data-grid]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          body.querySelectorAll("[data-grid]").forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          drawGrid(Number(btn.dataset.grid));
         });
-        const data = await res.json();
-        if (data.status === "success") {
-            sessionStorage.setItem("lfa_admin_pwd", pwd);
-            document.getElementById("admin-lock-box").classList.add("hidden");
-            document.getElementById("admin-open-box").classList.remove("hidden");
-            document.getElementById("admin-note-input").value = document.getElementById("admin-box-text").innerText;
-        } else {
-            alert("गलत पासवर्ड।");
-        }
-    }
+      });
+    });
+  }
 
-    function saveAdminLabSettings() {
-        const txt = document.getElementById("admin-note-input").value.trim();
-        if (txt) document.getElementById("admin-box-text").innerText = txt;
-        alert("Admin निर्देश व नियम अपडेट हो गए हैं।");
-    }
+  /* ---------------- 9. OFFLINE AUTO-BOT TRAINER ---------------- */
+  const BOT_DOCS = {
+    "hd": "HD Camera (TVI/CVI/AHD) transmits analog HD video over BNC Coaxial cable to a DVR/XVR and requires 12V DC power (typically via SMPS).",
+    "ip": "IP Camera sends digital video packets over RJ45 Ethernet (CAT6). It can receive power via 802.3af/at PoE from a PoE Switch/NVR or via a separate 12V DC adapter.",
+    "dvr": "DVR (Digital Video Recorder) receives analog camera signals on BNC inputs, stores video on a SATA Surveillance HDD, and outputs video via HDMI/VGA.",
+    "nvr": "NVR (Network Video Recorder) records IP camera streams over LAN/PoE, stores footage on SATA HDD, and outputs display via HDMI/VGA.",
+    "poe": "PoE (Power over Ethernet) delivers both electrical power and network data over a single RJ45 cable. Always check switch PoE watt budget against connected cameras.",
+    "bnc": "BNC (Bayonet Neill–Concelman) is a twist-lock coaxial connector used for analog/HD CCTV video signals over RG59/RG6 cable.",
+    "rj45": "RJ45 modular connector terminates CAT5e/CAT6 twisted-pair Ethernet cables for IP cameras, switches, routers, and NVRs.",
+    "hdmi": "HDMI carries high-definition digital video from DVR/NVR/XVR to a monitor. Disconnecting HDMI results in NO SIGNAL on the monitor.",
+    "sata": "SATA connects internal Surveillance HDD storage to DVR/NVR/XVR. Without a connected HDD, recording shows STORAGE NOT DETECTED.",
+    "smps": "SMPS (Switched-Mode Power Supply) converts AC mains to regulated 12V DC for cameras and recorders. Do not exceed rated current/wattage.",
+    "hdd": "Surveillance HDD is rated for 24×7 continuous write workloads. Without it, live view may work but recording is unavailable.",
+    "ip addressing": "IP cameras and NVRs communicate on an IP subnet (e.g., 192.168.1.x / 255.255.255.0). Matching subnets prevent discovery failures.",
+    "topology": "Star topology via PoE/LAN switch is standard for IP CCTV; point-to-cable or multi-channel BNC runs connect to DVR/XVR."
+  };
 
-    function esc(s) {
-        return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  function buildBotHtml() {
+    const sim = runSimulation();
+    const faults = [];
+    for (const n of state.nodes) {
+      const ds = sim.nodeSim[n.id]?.diagnostics || [];
+      ds.forEach(d => faults.push(`<strong>${n.cfg.name}:</strong> ${d}`));
     }
+    return `
+      <div style="margin-bottom:8px;padding:8px;background:var(--bg-2);border:1px solid var(--border);border-radius:5px">
+        <div style="font-weight:700;color:var(--accent-2);margin-bottom:4px">Live Topology Diagnostics</div>
+        ${faults.length ? faults.map(f => `<div class="log-item log-warn">• ${f}</div>`).join("") : `<div class="log-ok">All current connections look healthy!</div>`}
+      </div>
+      <div class="field-group">
+        <label>Ask Auto-Bot (e.g., poe, hdd, bnc, hdmi, dvr, nvr, ip addressing)</label>
+        <input id="botQuestionInput" placeholder="Type topic or question..." />
+      </div>
+      <button class="t-btn active" id="btnAskBot">Ask Auto-Bot</button>
+      <div id="botAnswerBox" style="margin-top:8px;padding:8px;background:var(--bg-0);border:1px solid var(--border);border-radius:5px;min-height:60px">
+        Select a topic or ask about cables, power, IP setup, or current errors.
+      </div>
+    `;
+  }
 
-    updateStudentBadge();
-    renderPlacedDevices();
-    selectBox(1);
+  function wireBotEvents(container) {
+    container.querySelector("#btnAskBot")?.addEventListener("click", () => {
+      const q = (container.querySelector("#botQuestionInput")?.value || "").toLowerCase().trim();
+      const box = container.querySelector("#botAnswerBox");
+      if (!q) {
+        box.innerHTML = buildBotHtml();
+        wireBotEvents(container);
+        return;
+      }
+      const key = Object.keys(BOT_DOCS).find(k => q.includes(k));
+      const sim = runSimulation();
+      const errHint = Object.values(sim.nodeSim).flatMap(x => x.diagnostics)[0] || "";
+      box.textContent = key ? BOT_DOCS[key] : (errHint ? `Current lab note: ${errHint}` : "Try asking about: HD, IP, DVR, NVR, PoE, BNC, RJ45, HDMI, SATA, SMPS, HDD, or IP addressing.");
+    });
+  }
+
+  function openBotModal() {
+    openModal("Offline Auto-Bot Trainer", (body) => {
+      body.innerHTML = buildBotHtml();
+      wireBotEvents(body);
+    });
+  }
+
+  /* ---------------- 10. PRACTICAL EXAM MODE (100 MARKS) ---------------- */
+  function openExamModal() {
+    openModal("Student Practical Exam Mode (100 Marks)", (body) => {
+      const sim = runSimulation();
+      let totalEarned = 0;
+      const rowsHtml = EXERCISES.map(ex => {
+        const res = ex.check(sim, state);
+        totalEarned += res.earned;
+        return `
+          <div style="padding:8px;margin-bottom:8px;background:var(--bg-2);border:1px solid var(--border);border-radius:6px">
+            <div style="display:flex;justify-content:space-between;font-weight:700">
+              <span>${ex.title}</span>
+              <span style="color:${res.ok ? "var(--ok)" : "var(--warn)"}">${res.earned} / ${ex.marks} Marks</span>
+            </div>
+            <div style="font-size:12px;color:var(--muted);margin:3px 0">${ex.instructions}</div>
+            ${res.mistakes.length ? `<div class="log-err" style="font-size:11.5px">Mistake: ${res.mistakes.join(" ")}</div>` : `<div class="log-ok" style="font-size:11.5px">✓ Passed</div>`}
+          </div>
+        `;
+      }).join("");
+
+      body.innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+          <strong>Total Score: ${totalEarned} / 100</strong>
+          <button class="t-btn active" id="btnRecordExam">Save Attempt Score</button>
+        </div>
+        ${rowsHtml}
+      `;
+      body.querySelector("#btnRecordExam")?.addEventListener("click", () => {
+        state.examResults.push({ score: totalEarned, at: new Date().toLocaleString("en-IN") });
+        saveLocalAutosave();
+        addLog(`Practical Exam recorded: ${totalEarned}/100`, "ok");
+        alert(`Score recorded: ${totalEarned} / 100`);
+      });
+    });
+  }
+
+  /* ---------------- 11. ADMIN PANEL (SERVER AUTH VIA SCRIPT_URL) ---------------- */
+  function openAdminModal() {
+    openModal("Admin Control (Server-Side Auth)", (body) => {
+      if (!state.adminAuthed) {
+        body.innerHTML = `
+          <p style="color:var(--muted)">Authenticate via Google Apps Script Web App. Admin password is never stored in frontend code.</p>
+          <div class="field-group"><label>Admin Password</label><input type="password" id="admPwdInput" /></div>
+          <button class="t-btn active" id="btnAdmLogin">Verify Password</button>
+          <div id="admLoginStatus" style="margin-top:8px;font-size:12px"></div>
+        `;
+        body.querySelector("#btnAdmLogin")?.addEventListener("click", async () => {
+          const pwd = body.querySelector("#admPwdInput").value;
+          const st = body.querySelector("#admLoginStatus");
+          st.textContent = "Verifying...";
+          try {
+            const resp = await fetch(SCRIPT_URL, {
+              method: "POST",
+              body: JSON.stringify({ action: "verifyAdminPassword", password: pwd })
+            });
+            const json = await resp.json();
+            if (json.status === "success") {
+              state.adminAuthed = true;
+              state.adminPwdCache = pwd;
+              openAdminModal();
+            } else {
+              st.innerHTML = `<span class="log-err">${json.message || "Authentication failed."}</span>`;
+            }
+          } catch (err) {
+            st.innerHTML = `<span class="log-err">Network error reaching SCRIPT_URL.</span>`;
+          }
+        });
+        return;
+      }
+
+      body.innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+          <span class="log-ok">✓ Authenticated Admin Session</span>
+          <button class="t-btn" id="btnAdmLock">Lock Session</button>
+        </div>
+        <div class="field-group"><label>New Practical Exercise Title</label><input id="newExTitle" placeholder="e.g., Exercise 6: 4-Camera PoE Setup" /></div>
+        <div class="field-group"><label>Instructions</label><input id="newExInstr" placeholder="Connect 4 IP cameras to PoE switch..." /></div>
+        <div class="field-group"><label>Marks</label><input type="number" id="newExMarks" value="20" min="5" max="100" /></div>
+        <button class="t-btn active" id="btnAddEx">Add Custom Exercise</button>
+        <div style="margin-top:14px;font-weight:700">Saved Local Exam Attempts (${state.examResults.length})</div>
+        ${state.examResults.map(r => `<div class="log-item">${r.at} — Score: ${r.score}/100</div>`).join("") || `<div style="color:var(--muted)">No attempts yet.</div>`}
+      `;
+      body.querySelector("#btnAdmLock")?.addEventListener("click", () => {
+        state.adminAuthed = false;
+        state.adminPwdCache = "";
+        openAdminModal();
+      });
+      body.querySelector("#btnAddEx")?.addEventListener("click", () => {
+        const title = body.querySelector("#newExTitle").value.trim();
+        const instr = body.querySelector("#newExInstr").value.trim();
+        const marks = Number(body.querySelector("#newExMarks").value) || 20;
+        if (!title) return;
+        EXERCISES.push({
+          id: EXERCISES.length + 1,
+          title,
+          marks,
+          instructions: instr || title,
+          requiredHint: "Custom admin rule",
+          check: (sim) => ({ ok: sim.liveFeeds.length >= 1, earned: sim.liveFeeds.length >= 1 ? marks : 0, mistakes: sim.liveFeeds.length >= 1 ? [] : ["At least 1 live feed required."] })
+        });
+        addLog(`Admin added exercise: ${title}`, "ok");
+        alert("Exercise added.");
+      });
+    });
+  }
+
+  /* ---------------- 12. PROJECT SAVE / LOAD / UNDO / REDO ---------------- */
+  function exportProjectJson() {
+    const payload = { app: "Logic Future Academy – CCTV Packet Lab", nodes: state.nodes, cables: state.cables };
+    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "cctv-topology.json";
+    a.click();
+    URL.revokeObjectURL(url);
+    addLog("Exported topology JSON.", "ok");
+  }
+
+  function importProjectJson(file) {
+    const reader = new FileReader();
+    reader.onload = () => {
+      try {
+        const data = JSON.parse(reader.result);
+        if (!Array.isArray(data.nodes) || !Array.isArray(data.cables)) throw new Error("Invalid format");
+        pushHistory();
+        state.nodes = data.nodes;
+        state.cables = data.cables;
+        state.selectedNodeIds.clear();
+        state.selectedCableId = null;
+        addLog(`Imported topology (${state.nodes.length} devices, ${state.cables.length} cables).`, "ok");
+        renderAll();
+      } catch (e) {
+        alert("Invalid JSON project file.");
+      }
+    };
+    reader.readAsText(file);
+  }
+
+  /* ---------------- 13. MOBILE STAGES & NAVIGATION ---------------- */
+  const MOBILE_ORDER = ["devices", "workspace", "connections", "config", "simulation", "bot"];
+  let currentMobileView = "workspace";
+
+  function applyMobileView(view) {
+    currentMobileView = view;
+    const sel = document.getElementById("mViewSelect");
+    if (sel) sel.value = view;
+    document.querySelectorAll("[data-mview]").forEach(el => {
+      el.classList.toggle("mobile-active", el.dataset.mview === view);
+    });
+    renderMobileStages(runSimulation());
+  }
+
+  function renderMobileStages(sim) {
+    const connBody = document.getElementById("mobileConnBody");
+    if (connBody) {
+      connBody.innerHTML = state.cables.map(c => {
+        const a = state.nodes.find(x => x.id === c.fromNode);
+        const b = state.nodes.find(x => x.id === c.toNode);
+        return `<div class="kv-row"><span class="kv-key">${c.cableType}</span><span class="kv-val">${a?.cfg.name}:${c.fromPort} ↔ ${b?.cfg.name}:${c.toPort}</span></div>`;
+      }).join("") || `<p style="color:var(--muted)">No cables connected yet.</p>`;
+    }
+    const simBody = document.getElementById("mobileSimBody");
+    if (simBody) {
+      simBody.innerHTML = `
+        <div class="kv-row"><span class="kv-key">Live Feeds</span><span class="kv-val">${sim.liveFeeds.length}</span></div>
+        <div class="kv-row"><span class="kv-key">Recording</span><span class="kv-val">${sim.recordingEnabled ? "ACTIVE" : "NO HDD"}</span></div>
+        <div style="margin-top:8px">${state.logs.slice(0, 12).map(l => `<div class="log-item log-${l.level}">[${l.time}] ${l.msg}</div>`).join("")}</div>
+      `;
+    }
+    const botBody = document.getElementById("mobileBotBody");
+    if (botBody) {
+      botBody.innerHTML = buildBotHtml();
+      wireBotEvents(botBody);
+    }
+  }
+
+  /* ---------------- MODAL HELPER ---------------- */
+  function openModal(title, renderFn) {
+    document.getElementById("modalTitle").textContent = title;
+    const body = document.getElementById("modalBody");
+    renderFn(body);
+    document.getElementById("modalBackdrop").classList.add("open");
+  }
+  document.getElementById("btnCloseModal").addEventListener("click", () => {
+    document.getElementById("modalBackdrop").classList.remove("open");
+  });
+
+  /* ---------------- TOOLBAR & CANVAS EVENTS ---------------- */
+  function setTool(mode) {
+    state.toolMode = mode;
+    state.pendingPort = null;
+    document.getElementById("modeSelect").classList.toggle("active", mode === "select");
+    document.getElementById("modeCable").classList.toggle("active", mode === "cable");
+    document.getElementById("modeDelete").classList.toggle("active", mode === "delete");
+    renderAll();
+  }
+
+  document.getElementById("modeSelect").addEventListener("click", () => setTool("select"));
+  document.getElementById("modeCable").addEventListener("click", () => setTool("cable"));
+  document.getElementById("modeDelete").addEventListener("click", () => setTool("delete"));
+  document.getElementById("activeCableType").addEventListener("change", () => renderAll());
+
+  document.getElementById("btnNew").addEventListener("click", () => {
+    pushHistory();
+    state.nodes = [];
+    state.cables = [];
+    state.selectedNodeIds.clear();
+    state.selectedCableId = null;
+    addLog("Started new empty project.", "info");
+    renderAll();
+  });
+  document.getElementById("btnSaveJson").addEventListener("click", exportProjectJson);
+  document.getElementById("btnLoadJson").addEventListener("click", () => document.getElementById("fileImportInput").click());
+  document.getElementById("fileImportInput").addEventListener("change", (e) => {
+    if (e.target.files?.[0]) importProjectJson(e.target.files[0]);
+    e.target.value = "";
+  });
+
+  document.getElementById("btnUndo").addEventListener("click", () => {
+    if (!state.undoStack.length) return;
+    state.redoStack.push(JSON.stringify({ nodes: state.nodes, cables: state.cables }));
+    const prev = JSON.parse(state.undoStack.pop());
+    state.nodes = prev.nodes;
+    state.cables = prev.cables;
+    state.selectedNodeIds.clear();
+    state.selectedCableId = null;
+    addLog("Undo applied.", "info");
+    renderAll();
+  });
+  document.getElementById("btnRedo").addEventListener("click", () => {
+    if (!state.redoStack.length) return;
+    state.undoStack.push(JSON.stringify({ nodes: state.nodes, cables: state.cables }));
+    const next = JSON.parse(state.redoStack.pop());
+    state.nodes = next.nodes;
+    state.cables = next.cables;
+    addLog("Redo applied.", "info");
+    renderAll();
+  });
+
+  document.getElementById("btnZoomIn").addEventListener("click", () => { state.zoom = Math.min(1.8, +(state.zoom + 0.1).toFixed(2)); updateHud(runSimulation()); });
+  document.getElementById("btnZoomOut").addEventListener("click", () => { state.zoom = Math.max(0.5, +(state.zoom - 0.1).toFixed(2)); updateHud(runSimulation()); });
+  document.getElementById("btnZoomFit").addEventListener("click", () => { state.zoom = 1; state.panX = 0; state.panY = 0; updateHud(runSimulation()); });
+
+  document.getElementById("btnGroup").addEventListener("click", () => {
+    if (state.selectedNodeIds.size < 2) return alert("Select at least 2 devices to group.");
+    pushHistory();
+    const gid = uid("grp");
+    state.nodes.forEach(n => { if (state.selectedNodeIds.has(n.id)) n.groupId = gid; });
+    addLog(`Grouped ${state.selectedNodeIds.size} devices.`, "ok");
+    renderAll();
+  });
+
+  document.getElementById("btnDuplicate").addEventListener("click", () => {
+    if (!state.selectedNodeIds.size) return;
+    pushHistory();
+    const newIds = new Set();
+    state.nodes.slice().forEach(n => {
+      if (state.selectedNodeIds.has(n.id)) {
+        const copy = JSON.parse(JSON.stringify(n));
+        copy.id = uid("dev");
+        copy.x += 35;
+        copy.y += 35;
+        copy.cfg.name = `${n.cfg.name}_copy`;
+        state.nodes.push(copy);
+        newIds.add(copy.id);
+      }
+    });
+    state.selectedNodeIds = newIds;
+    addLog(`Duplicated ${newIds.size} device(s).`, "ok");
+    renderAll();
+  });
+
+  document.getElementById("viewLogical").addEventListener("click", () => {
+    state.simMode = false;
+    document.getElementById("viewLogical").classList.add("active");
+    document.getElementById("viewSim").classList.remove("active");
+    renderAll();
+  });
+  document.getElementById("viewSim").addEventListener("click", () => {
+    state.simMode = true;
+    document.getElementById("viewSim").classList.add("active");
+    document.getElementById("viewLogical").classList.remove("active");
+    addLog("Simulation animation mode enabled.", "ok");
+    renderAll();
+  });
+
+  document.getElementById("btnMonitor").addEventListener("click", openMonitorModal);
+  document.getElementById("btnExam").addEventListener("click", openExamModal);
+  document.getElementById("btnBotModal").addEventListener("click", openBotModal);
+  document.getElementById("btnAdmin").addEventListener("click", openAdminModal);
+  document.getElementById("btnStepSim").addEventListener("click", () => { addLog("Simulation evaluated.", "info"); renderAll(); });
+  document.getElementById("btnClearLog").addEventListener("click", () => { state.logs = []; renderLogs(); });
+
+  // Drop onto canvas
+  const centerCanvas = document.getElementById("centerCanvas");
+  centerCanvas.addEventListener("dragover", (e) => e.preventDefault());
+  centerCanvas.addEventListener("drop", (e) => {
+    e.preventDefault();
+    const dtype = e.dataTransfer.getData("text/plain");
+    if (!dtype) return;
+    const rect = document.getElementById("viewport").getBoundingClientRect();
+    const x = (e.clientX - rect.left) / state.zoom;
+    const y = (e.clientY - rect.top) / state.zoom;
+    createNode(dtype, x - 74, y - 35);
+  });
+
+  // Pan workspace
+  let isPanning = false, panStart = { x: 0, y: 0 };
+  document.getElementById("btnPanMode").addEventListener("click", (e) => {
+    state.panMode = !state.panMode;
+    e.target.classList.toggle("active", state.panMode);
+  });
+  centerCanvas.addEventListener("mousedown", (e) => {
+    if (e.target === centerCanvas || e.target === document.getElementById("viewport") || state.panMode) {
+      if (!e.target.closest(".node-card")) {
+        state.selectedNodeIds.clear();
+        state.selectedCableId = null;
+        state.pendingPort = null;
+        isPanning = true;
+        panStart = { x: e.clientX - state.panX, y: e.clientY - state.panY };
+        renderAll();
+      }
+    }
+  });
+  window.addEventListener("mousemove", (e) => {
+    if (!isPanning) return;
+    state.panX = e.clientX - panStart.x;
+    state.panY = e.clientY - panStart.y;
+    updateHud(runSimulation());
+  });
+  window.addEventListener("mouseup", () => { isPanning = false; });
+
+  // Mobile nav
+  document.getElementById("mViewSelect").addEventListener("change", (e) => applyMobileView(e.target.value));
+  document.getElementById("mPrevBtn").addEventListener("click", () => {
+    const idx = MOBILE_ORDER.indexOf(currentMobileView);
+    applyMobileView(MOBILE_ORDER[(idx - 1 + MOBILE_ORDER.length) % MOBILE_ORDER.length]);
+  });
+  document.getElementById("mNextBtn").addEventListener("click", () => {
+    const idx = MOBILE_ORDER.indexOf(currentMobileView);
+    applyMobileView(MOBILE_ORDER[(idx + 1) % MOBILE_ORDER.length]);
+  });
+
+  // Sample Starter Topology
+  function loadStarterDemo() {
+    state.nodes = [];
+    state.cables = [];
+    idCounter = 1;
+    const cam = { id: "n_cam1", type: "hd_bullet_cam", x: 110, y: 120, groupId: null, cfg: { name: "Cam_01", ip: "192.168.1.101", subnet: "255.255.255.0", gateway: "192.168.1.1", username: "admin", resolution: "1080p", fps: 25, bitrate: "2048 kbps", poeEnabled: true, poeStatus: "AUTO" } };
+    const smps = { id: "n_smps1", type: "smps_12v", x: 110, y: 270, groupId: null, cfg: { name: "SMPS_12V", ip: "192.168.1.102", subnet: "255.255.255.0", gateway: "192.168.1.1", username: "admin", resolution: "1080p", fps: 25, bitrate: "2048 kbps", poeEnabled: true, poeStatus: "AUTO" } };
+    const dvr = { id: "n_dvr1", type: "dvr_4ch", x: 360, y: 150, groupId: null, cfg: { name: "DVR_01", ip: "192.168.1.103", subnet: "255.255.255.0", gateway: "192.168.1.1", username: "admin", resolution: "1080p", fps: 25, bitrate: "2048 kbps", poeEnabled: true, poeStatus: "AUTO" } };
+    const hdd = { id: "n_hdd1", type: "hdd_surveillance", x: 360, y: 330, groupId: null, cfg: { name: "HDD_2TB", ip: "192.168.1.104", subnet: "255.255.255.0", gateway: "192.168.1.1", username: "admin", resolution: "1080p", fps: 25, bitrate: "2048 kbps", poeEnabled: true, poeStatus: "AUTO" } };
+    const mon = { id: "n_mon1", type: "hdmi_monitor", x: 630, y: 150, groupId: null, cfg: { name: "Monitor_01", ip: "192.168.1.105", subnet: "255.255.255.0", gateway: "192.168.1.1", username: "admin", resolution: "1080p", fps: 25, bitrate: "2048 kbps", poeEnabled: true, poeStatus: "AUTO" } };
+    state.nodes.push(cam, smps, dvr, hdd, mon);
+    state.cables.push(
+      { id: "c1", cableType: "BNC", fromNode: cam.id, fromPort: "BNC_OUT", toNode: dvr.id, toPort: "BNC_1" },
+      { id: "c2", cableType: "DC_12V", fromNode: smps.id, fromPort: "DC_1", toNode: cam.id, toPort: "DC_12V_IN" },
+      { id: "c3", cableType: "SATA", fromNode: hdd.id, fromPort: "SATA_PORT", toNode: dvr.id, toPort: "SATA_1" },
+      { id: "c4", cableType: "HDMI", fromNode: dvr.id, fromPort: "HDMI_OUT", toNode: mon.id, toPort: "HDMI_IN" }
+    );
+    addLog("Loaded sample HD CCTV + HDD + HDMI topology.", "ok");
+  }
+
+  document.getElementById("btnAutoWireDemo").addEventListener("click", () => {
+    pushHistory();
+    loadStarterDemo();
+    renderAll();
+  });
+
+  // Init
+  buildPalette();
+  try {
+    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+    if (saved && Array.isArray(saved.nodes) && saved.nodes.length) {
+      state.nodes = saved.nodes;
+      state.cables = saved.cables || [];
+      state.examResults = saved.examResults || [];
+      addLog("Restored previous session from localStorage.", "ok");
+    } else {
+      loadStarterDemo();
+    }
+  } catch (_) {
+    loadStarterDemo();
+  }
+  applyMobileView("workspace");
+  renderAll();
+})();
 </script>
 </body>
 </html>
