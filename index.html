@@ -498,13 +498,22 @@
             box-shadow: 0 8px 25px rgba(15, 41, 74, 0.08);
         }
         .auth-box {
-            max-width: 480px;
+            max-width: 540px;
             margin: 40px auto;
             background: var(--paper);
             padding: 32px;
             border-radius: 10px;
             border: 2px solid var(--navy);
             box-shadow: 0 10px 30px rgba(15, 41, 74, 0.1);
+        }
+        .admin-created-card {
+            background: #f0fdf4;
+            border: 1.5px solid #86efac;
+            color: #14532d;
+            padding: 14px 16px;
+            border-radius: 8px;
+            margin-top: 14px;
+            font-size: 14.5px;
         }
         .quiz-parent-reminder {
             background: #fffbeb;
@@ -961,6 +970,35 @@
 </div>
 
 <!-- ========================================================= -->
+<!-- VIEW 1A: ADMIN BYPASS & STUDENT ENTRY SECTION (#lfa-admin)  -->
+<!-- ========================================================= -->
+<div id="admin-section" class="auth-box hidden">
+    <h2 style="color: var(--navy); font-family: 'Noto Serif Devanagari', serif; margin-top: 0;">🛠️ एडमिन पैनल — परीक्षा बायपास व छात्र प्रवेश</h2>
+    <p style="font-size: 14px; color: var(--text-muted); margin-top: 0;">यहाँ से आप 50 प्रश्नों की परीक्षा और 7-दिन लॉक को बायपास करके सीधे शीट में छात्र जोड़ सकते हैं या पोर्टल खोल सकते हैं।</p>
+
+    <label><strong>1. छात्र का पूरा नाम:</strong></label>
+    <input type="text" id="admin-stu-name" placeholder="उदाहरण: आरव शर्मा">
+
+    <label><strong>2. 10-अंकों का मोबाइल नंबर:</strong></label>
+    <input type="tel" id="admin-stu-phone" maxlength="10" placeholder="उदाहरण: 9876543210">
+
+    <label><strong>3. गुप्त कोड (Secret Code):</strong></label>
+    <div style="display: flex; gap: 8px; align-items: center; margin-bottom: 14px;">
+        <input type="text" id="admin-stu-code" maxlength="10" placeholder="4-10 अक्षर/अंक" style="margin: 0;">
+        <button type="button" class="btn-primary" style="padding: 11px 14px; font-size: 13.5px; white-space: nowrap;" onclick="generateAdminCode()">नया कोड बनाएं</button>
+    </div>
+
+    <button type="button" class="btn-primary" id="admin-create-btn" style="width: 100%; background: var(--success); border-color: var(--success);" onclick="adminCreateStudentEntry()">शीट में छात्र दर्ज करें (Register in Sheet) ➔</button>
+
+    <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px;">
+        <button type="button" class="btn-primary" style="flex: 1; padding: 10px 14px; font-size: 14px;" onclick="adminOpenPortalDirect()">सीधे छात्र पोर्टल खोलें</button>
+        <button type="button" class="btn-outline" style="padding: 10px 14px; font-size: 14px;" onclick="backToHome()">मुख्य पृष्ठ</button>
+    </div>
+
+    <div id="admin-created-box" class="admin-created-card hidden"></div>
+</div>
+
+<!-- ========================================================= -->
 <!-- VIEW 2: 50 RANDOM QUESTIONS ASSESSMENT                    -->
 <!-- ========================================================= -->
 <div id="quiz-section" class="assessment-container hidden">
@@ -1161,11 +1199,17 @@
 
     function hideAllViews() {
         document.getElementById('landing-page').classList.add('hidden');
+        document.getElementById('admin-section').classList.add('hidden');
         document.getElementById('quiz-section').classList.add('hidden');
         document.getElementById('result-section').classList.add('hidden');
         document.getElementById('register-section').classList.add('hidden');
         document.getElementById('login-section').classList.add('hidden');
         document.getElementById('portal-section').classList.add('hidden');
+    }
+
+    function generateAdminCode() {
+        const randNum = Math.floor(100000 + Math.random() * 900000);
+        document.getElementById('admin-stu-code').value = "LFA" + randNum;
     }
 
     function adminBypassGate() {
@@ -1175,13 +1219,75 @@
         localStorage.removeItem('lfa_active_quiz_50_v1');
         localStorage.setItem('lfa_quiz_passed', 'true');
 
-        hideAllViews();
-        if (currentStudent) {
-            unlockPortal();
-        } else {
-            document.getElementById('register-section').classList.remove('hidden');
+        if (!document.getElementById('admin-stu-code').value.trim()) {
+            generateAdminCode();
         }
+
+        hideAllViews();
+        document.getElementById('admin-section').classList.remove('hidden');
         window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    async function adminCreateStudentEntry() {
+        const name = document.getElementById('admin-stu-name').value.trim();
+        const phone = document.getElementById('admin-stu-phone').value.trim().replace(/\D/g, "").slice(-10);
+        const code = document.getElementById('admin-stu-code').value.trim();
+
+        if (!name || phone.length !== 10 || code.length < 4) {
+            alert("कृपया छात्र का पूरा नाम, 10-अंकों का मोबाइल नंबर और कम से कम 4 अक्षरों का गुप्त कोड डालें।");
+            return;
+        }
+
+        const btn = document.getElementById('admin-create-btn');
+        const infoBox = document.getElementById('admin-created-box');
+        btn.disabled = true;
+        btn.innerText = "शीट में दर्ज किया जा रहा है...";
+
+        try {
+            const res = await fetch(SCRIPT_URL, {
+                method: "POST",
+                body: JSON.stringify({ action: "registerStudent", fullName: name, phone: phone, secretCode: code })
+            });
+            const result = await res.json();
+
+            infoBox.classList.remove('hidden');
+            if (result.status === "success") {
+                currentStudent = {
+                    studentId: result.studentId,
+                    fullName: result.fullName,
+                    phone: result.phone
+                };
+                localStorage.setItem('lfa_verified_student', JSON.stringify(currentStudent));
+                infoBox.innerHTML = `
+                    <strong>✅ शीट में सफलतापूर्वक दर्ज!</strong><br>
+                    <strong>Student ID:</strong> ${result.studentId}<br>
+                    <strong>Name:</strong> ${result.fullName}<br>
+                    <strong>Phone:</strong> ${result.phone}<br>
+                    <strong>Secret Code:</strong> ${code}
+                `;
+            } else {
+                infoBox.innerHTML = `<strong>ℹ️ सूचना:</strong> ${result.message || "रिकॉर्ड दर्ज नहीं हो सका।"}`;
+            }
+        } catch (err) {
+            alert("सर्वर से जुड़ने में समस्या आई। कृपया पुनः प्रयास करें।");
+        }
+
+        btn.disabled = false;
+        btn.innerText = "शीट में छात्र दर्ज करें (Register in Sheet) ➔";
+    }
+
+    function adminOpenPortalDirect() {
+        if (!currentStudent) {
+            const name = document.getElementById('admin-stu-name').value.trim() || "Admin Student";
+            const phone = document.getElementById('admin-stu-phone').value.trim().replace(/\D/g, "").slice(-10) || "9999999999";
+            currentStudent = {
+                studentId: "LFA-ADMIN",
+                fullName: name,
+                phone: phone
+            };
+            localStorage.setItem('lfa_verified_student', JSON.stringify(currentStudent));
+        }
+        unlockPortal();
     }
 
     function init() {
