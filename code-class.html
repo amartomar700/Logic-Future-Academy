@@ -1,0 +1,905 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>4-Box Coding Class Lab | Logic Future Academy</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Noto+Serif+Devanagari:wght@600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --navy-dark: #071629;
+            --navy: #0f294a;
+            --navy-mid: #1e3a8a;
+            --gold: #d97706;
+            --gold-light: #fcd34d;
+            --bg: #f4f6f9;
+            --card: #ffffff;
+            --text: #1e293b;
+            --muted: #64748b;
+            --border: #cbd5e1;
+            --success: #15803d;
+            --danger: #b91c1c;
+        }
+
+        * {
+            box-sizing: border-box;
+            font-family: 'Noto Sans Devanagari', sans-serif;
+        }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.65;
+        }
+
+        .hidden { display: none !important; }
+
+        /* Top Header */
+        .lab-header {
+            background: var(--navy);
+            color: #ffffff;
+            padding: 14px 18px;
+            border-bottom: 4px solid var(--gold);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .header-inner {
+            max-width: 1220px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .brand-title {
+            margin: 0;
+            font-family: 'Noto Serif Devanagari', serif;
+            font-size: 20px;
+        }
+        .brand-sub {
+            margin: 2px 0 0 0;
+            font-size: 12.5px;
+            color: var(--gold-light);
+        }
+        .header-actions {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+        .hdr-link, .hdr-btn {
+            color: #e2e8f0;
+            text-decoration: none;
+            font-size: 13px;
+            padding: 6px 12px;
+            border-radius: 6px;
+            border: 1px solid rgba(255,255,255,0.22);
+            background: transparent;
+            cursor: pointer;
+            font-weight: 600;
+        }
+        .hdr-link:hover, .hdr-btn:hover {
+            background: rgba(255,255,255,0.1);
+            color: var(--gold-light);
+        }
+        .hdr-admin-btn {
+            background: var(--gold);
+            color: #ffffff;
+            border-color: var(--gold);
+        }
+
+        .container {
+            max-width: 1220px;
+            margin: 20px auto;
+            padding: 0 14px;
+        }
+
+        /* Status Bar */
+        .status-strip {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 12px 16px;
+            margin-bottom: 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            font-size: 13.5px;
+        }
+        .pill {
+            display: inline-block;
+            padding: 3px 10px;
+            border-radius: 14px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+        .pill-navy { background: #e0e7ff; color: var(--navy); }
+        .pill-ok { background: #dcfce7; color: #166534; }
+        .pill-warn { background: #fef3c7; color: #92400e; }
+
+        /* Mobile Box Switcher (Single active box on phone) */
+        .mobile-box-tabs {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 6px;
+            margin-bottom: 12px;
+        }
+        .m-tab-btn {
+            padding: 10px 6px;
+            border-radius: 8px;
+            border: 1.5px solid var(--border);
+            background: var(--card);
+            color: var(--navy);
+            font-weight: 700;
+            font-size: 12.5px;
+            cursor: pointer;
+            text-align: center;
+        }
+        .m-tab-btn.active {
+            background: var(--navy);
+            color: #ffffff;
+            border-color: var(--navy);
+        }
+
+        .mobile-step-nav {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            margin-top: 12px;
+        }
+
+        /* 4-Box Grid: 1 active box on mobile, 2x2 grid on desktop */
+        .boxes-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 16px;
+        }
+        @media (min-width: 821px) {
+            .boxes-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .mobile-box-tabs, .mobile-step-nav {
+                display: none !important;
+            }
+            .box-card.hidden-on-desktop {
+                display: block !important;
+            }
+        }
+
+        .box-card {
+            background: var(--card);
+            border: 1.5px solid var(--border);
+            border-top: 4px solid var(--navy);
+            border-radius: 10px;
+            padding: 18px;
+            box-shadow: 0 4px 12px rgba(15, 41, 74, 0.04);
+            display: flex;
+            flex-direction: column;
+        }
+        .box-title {
+            margin: 0 0 10px 0;
+            font-family: 'Noto Serif Devanagari', serif;
+            color: var(--navy);
+            font-size: 17.5px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .lesson-body {
+            background: #fdfbf7;
+            border: 1px solid #e5dec9;
+            border-radius: 8px;
+            padding: 12px 14px;
+            font-size: 14.5px;
+            white-space: pre-line;
+            margin-bottom: 10px;
+        }
+        .rule-box {
+            background: #eff6ff;
+            border-left: 4px solid var(--navy-mid);
+            padding: 10px 12px;
+            border-radius: 6px;
+            font-size: 13.5px;
+            color: var(--navy);
+        }
+
+        /* Box 2 Chat */
+        .chat-feed {
+            max-height: 230px;
+            overflow-y: auto;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 10px 12px;
+            margin-bottom: 10px;
+        }
+        .chat-msg {
+            padding: 8px 10px;
+            border-radius: 6px;
+            margin-bottom: 8px;
+            font-size: 13.5px;
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+        }
+        .chat-msg.admin-msg {
+            background: #fffbeb;
+            border-color: #fcd34d;
+        }
+
+        /* Box 3 Code Editor & Preview */
+        textarea.code-editor {
+            width: 100%;
+            min-height: 165px;
+            font-family: Consolas, Monaco, 'Courier New', monospace;
+            font-size: 13.5px;
+            background: #0f172a;
+            color: #f8fafc;
+            border: 1.5px solid #334155;
+            border-radius: 8px;
+            padding: 12px;
+            margin-bottom: 10px;
+            resize: vertical;
+        }
+        .output-frame {
+            width: 100%;
+            height: 140px;
+            border: 1.5px solid var(--border);
+            border-radius: 8px;
+            background: #ffffff;
+            margin-bottom: 10px;
+        }
+
+        /* Box 4 Check & Solution */
+        .check-banner {
+            padding: 12px 14px;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 14.5px;
+            margin-bottom: 12px;
+        }
+        .check-pass { background: #f0fdf4; color: var(--success); border: 1.5px solid #86efac; }
+        .check-fail { background: #fef2f2; color: var(--danger); border: 1.5px solid #fca5a5; }
+        .check-wait { background: #f8fafc; color: var(--muted); border: 1.5px solid var(--border); }
+
+        .solution-pre {
+            background: #0f172a;
+            color: #86efac;
+            padding: 12px;
+            border-radius: 8px;
+            font-family: Consolas, Monaco, 'Courier New', monospace;
+            font-size: 13px;
+            overflow-x: auto;
+            white-space: pre-wrap;
+            margin: 8px 0 0 0;
+        }
+
+        /* Shared All-Students Code Wall (Shown after all submit or admin reveal) */
+        .shared-wall {
+            background: var(--card);
+            border: 2px solid var(--navy);
+            border-radius: 10px;
+            padding: 20px;
+            margin-top: 20px;
+        }
+        .student-code-card {
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 14px;
+            background: #f8fafc;
+            margin-bottom: 12px;
+        }
+        .student-code-card pre {
+            background: #0f172a;
+            color: #e2e8f0;
+            padding: 10px;
+            border-radius: 6px;
+            font-family: Consolas, Monaco, 'Courier New', monospace;
+            font-size: 12.5px;
+            overflow-x: auto;
+            margin: 8px 0 0 0;
+            white-space: pre-wrap;
+        }
+
+        /* Admin Control Panel inside code-class.html */
+        .admin-panel {
+            background: var(--card);
+            border: 2px solid var(--gold);
+            border-radius: 10px;
+            padding: 20px;
+            margin-top: 22px;
+        }
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 14px;
+        }
+        label {
+            display: block;
+            font-weight: 600;
+            font-size: 13.5px;
+            color: var(--navy);
+            margin-bottom: 4px;
+        }
+        input, select, textarea.form-txt {
+            width: 100%;
+            padding: 9px 12px;
+            border: 1.5px solid var(--border);
+            border-radius: 6px;
+            font-size: 14px;
+            margin-bottom: 12px;
+            background: #ffffff;
+        }
+        .btn {
+            background: var(--navy);
+            color: #ffffff;
+            border: none;
+            padding: 9px 16px;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .btn:hover:not(:disabled) { background: var(--navy-mid); }
+        .btn:disabled { background: #94a3b8; cursor: not-allowed; }
+        .btn-gold { background: var(--gold); color: #ffffff; }
+        .btn-success { background: var(--success); color: #ffffff; }
+        .btn-danger { background: var(--danger); color: #ffffff; }
+        .btn-sm { padding: 6px 12px; font-size: 13px; }
+        .alert-ok {
+            background: #f0fdf4;
+            color: var(--success);
+            border: 1px solid #86efac;
+            padding: 10px 14px;
+            border-radius: 6px;
+            margin-bottom: 12px;
+            font-size: 13.5px;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+
+<header class="lab-header">
+    <div class="header-inner">
+        <div>
+            <h1 class="brand-title">LOGIC FUTURE ACADEMY — 4-BOX CODING LAB</h1>
+            <p class="brand-sub">पाठ, चर्चा, लाइव कोड व आउटपुट, और कमांड चेकर (सबके सबमिट के बाद कोड साझा)</p>
+        </div>
+        <div class="header-actions">
+            <a href="index.html" class="hdr-link">🏠 Main Page</a>
+            <button type="button" class="hdr-btn" onclick="refreshClassState(true)">🔄 ताज़ा करें</button>
+            <button type="button" class="hdr-btn hdr-admin-btn" onclick="toggleAdminDrawer()">🛡️ Admin Class Control</button>
+        </div>
+    </div>
+</header>
+
+<div class="container">
+
+    <!-- Student Identity & Submission Status Strip -->
+    <div class="status-strip">
+        <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+            <span class="pill pill-navy" id="lab-round-badge">Round: ---</span>
+            <strong id="lab-user-label">छात्र पहचान: Guest</strong>
+            <button type="button" class="btn btn-sm" onclick="promptStudentIdentity()">Roll No / नाम बदलें</button>
+        </div>
+        <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+            <span class="pill pill-warn" id="lab-submit-counter">Submissions: 0 / 0</span>
+            <span class="pill pill-warn" id="lab-reveal-status">Code Lock: सबके सबमिट का इंतज़ार</span>
+        </div>
+    </div>
+
+    <!-- Mobile Box Switcher: Only 1 box visible at a time on mobile -->
+    <div class="mobile-box-tabs" id="mobile-box-tabs">
+        <button type="button" class="m-tab-btn active" data-box="1" onclick="selectMobileBox(1)">1. Lesson</button>
+        <button type="button" class="m-tab-btn" data-box="2" onclick="selectMobileBox(2)">2. Discuss</button>
+        <button type="button" class="m-tab-btn" data-box="3" onclick="selectMobileBox(3)">3. Code+Out</button>
+        <button type="button" class="m-tab-btn" data-box="4" onclick="selectMobileBox(4)">4. Check</button>
+    </div>
+
+    <!-- 4 BOXES LAYOUT -->
+    <div class="boxes-grid">
+
+        <!-- BOX 1: ADMIN LESSON & COMMAND RULE -->
+        <section class="box-card" id="box-1" data-box-card="1">
+            <h2 class="box-title">📦 Box 1: पाठ व कमांड नियम (Lesson & Command)</h2>
+            <div style="font-weight: 700; color: var(--navy-mid); margin-bottom: 6px;" id="lesson-round-title">---</div>
+            <div class="lesson-body" id="lesson-explanation-box">पाठ लोड हो रहा है...</div>
+            <div class="rule-box">
+                <strong>🎯 Command Check नियम:</strong> <span id="lesson-command-rule">---</span>
+            </div>
+        </section>
+
+        <!-- BOX 2: STUDENT DISCUSSION (VISIBLE TO ADMIN & CLASS) -->
+        <section class="box-card hidden-on-desktop" id="box-2" data-box-card="2">
+            <h2 class="box-title">💬 Box 2: छात्र चर्चा / प्रश्न (Student Discussion)</h2>
+            <p style="font-size: 13px; color: var(--muted); margin: 0 0 8px 0;">अपना सवाल या समझ यहाँ लिखें—यह एडमिन (शिक्षक) को दिखेगा:</p>
+            <div class="chat-feed" id="chat-feed-box">
+                <p style="color: var(--muted); font-size: 13px;">चर्चा लोड हो रही है...</p>
+            </div>
+            <div style="display: flex; gap: 8px;">
+                <input type="text" id="chat-input" placeholder="अपना सवाल या जवाब लिखें..." style="margin: 0; flex: 1;" onkeydown="if(event.key==='Enter') sendChatMessage('STUDENT')">
+                <button type="button" class="btn btn-sm" id="chat-send-btn" onclick="sendChatMessage('STUDENT')">भेजें</button>
+            </div>
+        </section>
+
+        <!-- BOX 3: STUDENT CODE EDITOR & LIVE OUTPUT -->
+        <section class="box-card hidden-on-desktop" id="box-3" data-box-card="3">
+            <h2 class="box-title">💻 Box 3: कोड एडिटर व लाइव परिणाम (Code & Output)</h2>
+            <textarea id="code-editor" class="code-editor" placeholder="यहाँ अपना HTML/CSS/JS कोड लिखें..."></textarea>
+
+            <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px;">
+                <button type="button" class="btn btn-sm" onclick="runCodeAndCheck(false)">▶ Run & Check</button>
+                <button type="button" class="btn btn-sm btn-success" id="final-submit-btn" onclick="runCodeAndCheck(true)">✅ Final Submit</button>
+            </div>
+
+            <label>Live Output Preview:</label>
+            <iframe id="code-output-frame" class="output-frame" sandbox="allow-scripts"></iframe>
+        </section>
+
+        <!-- BOX 4: COMMAND CHECKER & SOLUTION CODE -->
+        <section class="box-card hidden-on-desktop" id="box-4" data-box-card="4">
+            <h2 class="box-title">🔍 Box 4: कमांड जाँच व सही कोड (Check & Solution)</h2>
+            <div id="command-check-banner" class="check-banner check-wait">
+                अभी कोड जांचा नहीं गया है। Box 3 में "Run & Check" या "Final Submit" दबाएं।
+            </div>
+            <div style="font-size: 13.5px; color: var(--muted); margin-bottom: 10px;" id="command-check-detail"></div>
+
+            <div id="solution-locked-box" class="rule-box" style="background: #fffbeb; border-left-color: var(--gold); color: #92400e;">
+                🔒 <strong>सही कोड अभी सुरक्षित है:</strong> जब सभी छात्र सबमिट कर देंगे (या एडमिन कोड अनलॉक करेंगे), तब सही कोड और सभी छात्रों के कोड यहाँ खुलेंगे।
+            </div>
+
+            <div id="solution-unlocked-box" class="hidden">
+                <strong>✅ सही कोड (Reference Solution):</strong>
+                <pre class="solution-pre" id="solution-code-pre"></pre>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- Mobile Prev / Next Box Navigation -->
+    <div class="mobile-step-nav" id="mobile-step-nav">
+        <button type="button" class="btn btn-sm" id="mob-prev-btn" onclick="stepMobileBox(-1)">← पिछला Box</button>
+        <button type="button" class="btn btn-sm btn-gold" id="mob-next-btn" onclick="stepMobileBox(1)">अगला Box ➔</button>
+    </div>
+
+    <!-- SHARED ALL-STUDENTS CODE & RESULT WALL (Revealed once all submit or admin forces reveal) -->
+    <section class="shared-wall" id="shared-submissions-wall">
+        <h2 class="box-title">👥 सभी छात्रों के कोड व परिणाम (All Students Codes & Results)</h2>
+        <div id="shared-wall-content">
+            <p style="color: var(--muted); font-size: 14px;">🔒 जब सभी छात्र अपना कोड सबमिट कर देंगे, तब सबके कोड और परिणाम यहाँ एक साथ दिखेंगे।</p>
+        </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- ADMIN CLASS CONTROL PANEL (INSIDE code-class.html)        -->
+    <!-- ========================================================= -->
+    <section class="admin-panel" id="admin-class-panel">
+        <h2 class="box-title" style="color: #92400e;">🛡️ Admin Coding Class Control</h2>
+
+        <div id="admin-auth-box">
+            <p style="font-size: 13.5px; color: var(--muted); margin-top: 0;">क्लास का पाठ, सही कोड, चर्चा उत्तर, और कोड अनलॉक नियंत्रित करने के लिए एडमिन पासवर्ड डालें:</p>
+            <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                <input type="password" id="admin-pwd-input" placeholder="एडमिन पासवर्ड" style="margin: 0; flex: 1; min-width: 180px;" onkeydown="if(event.key==='Enter') unlockAdminControls()">
+                <button type="button" class="btn btn-gold" onclick="unlockAdminControls()">Admin Control खोलें</button>
+            </div>
+        </div>
+
+        <div id="admin-controls-body" class="hidden">
+            <div id="admin-action-msg" class="alert-ok hidden"></div>
+
+            <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px;">
+                <button type="button" class="btn btn-sm btn-success" id="force-reveal-btn" onclick="setRevealState('YES')">🔓 Sabke Code Unlock / Reveal Karein</button>
+                <button type="button" class="btn btn-sm btn-danger" onclick="setRevealState('NO')">🔒 Code Reveal Lock Karein</button>
+                <button type="button" class="btn btn-sm btn-gold" onclick="startNextRound()">➕ Naya Coding Round Shuru Karein</button>
+            </div>
+
+            <div class="grid-2">
+                <div>
+                    <label>Round Title:</label>
+                    <input type="text" id="adm-round-title">
+                </div>
+                <div>
+                    <label>Expected Text / Keyword (Command Check):</label>
+                    <input type="text" id="adm-expected-text" placeholder="जैसे Namaste">
+                </div>
+            </div>
+
+            <label>Box 1 — पाठ विवरण (कोड क्या है और कैसे काम करता है):</label>
+            <textarea id="adm-lesson-text" class="form-txt" rows="3"></textarea>
+
+            <label>Command Check Rule (छात्रों को दिखने वाला नियम):</label>
+            <input type="text" id="adm-command-rule">
+
+            <label>Box 4 — सही कोड (Solution Code - सबके सबमिट के बाद दिखेगा):</label>
+            <textarea id="adm-solution-code" class="code-editor" style="min-height: 110px;"></textarea>
+
+            <button type="button" class="btn btn-success" onclick="saveClassSettings()">पाठ व सही कोड सेव करें</button>
+
+            <hr style="border: 0; border-top: 1px solid #e2e8f0; margin: 20px 0;">
+
+            <h3 style="margin: 0 0 8px 0; color: var(--navy); font-size: 16px;">💬 Admin Reply in Box 2 (छात्र चर्चा में उत्तर दें)</h3>
+            <div style="display: flex; gap: 8px;">
+                <input type="text" id="admin-chat-input" placeholder="छात्रों के सवालों का उत्तर लिखें..." style="margin: 0; flex: 1;" onkeydown="if(event.key==='Enter') sendChatMessage('ADMIN')">
+                <button type="button" class="btn btn-sm btn-gold" onclick="sendChatMessage('ADMIN')">Admin Reply भेजें</button>
+            </div>
+        </div>
+    </section>
+
+</div>
+
+<script>
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyewTrYSdFgqaZvCkFdwRLOotlEf4OPhfhI7_p30xcFpF9nb_Pd1SQeMshTlQTk7ftOrw/exec";
+
+    let currentMobileBox = 1;
+    let adminPassword = sessionStorage.getItem("lfa_admin_pwd") || "";
+    let adminAuthorized = false;
+    let latestClassState = null;
+
+    let studentIdentity = JSON.parse(sessionStorage.getItem("lfa_code_student") || "null");
+    if (!studentIdentity) {
+        const savedSession = JSON.parse(sessionStorage.getItem("lfa_student_session") || "null");
+        if (savedSession && savedSession.rollNo) {
+            studentIdentity = { rollNo: savedSession.rollNo, name: savedSession.fullName || savedSession.rollNo };
+        }
+    }
+
+    function promptStudentIdentity() {
+        const roll = prompt("अपना Roll Number डालें (जैसे LFA-1001):", (studentIdentity && studentIdentity.rollNo) || "");
+        if (roll === null) return;
+        const cleanRoll = roll.trim().toUpperCase();
+        const name = prompt("अपना नाम डालें:", (studentIdentity && studentIdentity.name) || cleanRoll);
+        if (!cleanRoll) {
+            alert("Roll Number आवश्यक है।");
+            return;
+        }
+        studentIdentity = { rollNo: cleanRoll, name: (name || cleanRoll).trim() };
+        sessionStorage.setItem("lfa_code_student", JSON.stringify(studentIdentity));
+        updateUserLabel();
+        refreshClassState(true);
+    }
+
+    function updateUserLabel() {
+        const lbl = document.getElementById("lab-user-label");
+        if (studentIdentity && studentIdentity.rollNo) {
+            lbl.innerText = `छात्र: ${studentIdentity.name} (${studentIdentity.rollNo})`;
+        } else {
+            lbl.innerText = "छात्र पहचान: सेट नहीं है (क्लिक करें)";
+        }
+    }
+
+    /* Mobile Single-Box Switcher */
+    function selectMobileBox(boxNum) {
+        currentMobileBox = Math.max(1, Math.min(4, boxNum));
+        document.querySelectorAll(".m-tab-btn").forEach(btn => {
+            btn.classList.toggle("active", Number(btn.getAttribute("data-box")) === currentMobileBox);
+        });
+        document.querySelectorAll("[data-box-card]").forEach(card => {
+            const cNum = Number(card.getAttribute("data-box-card"));
+            if (window.innerWidth <= 820) {
+                card.classList.toggle("hidden", cNum !== currentMobileBox);
+            } else {
+                card.classList.remove("hidden");
+            }
+        });
+        document.getElementById("mob-prev-btn").disabled = currentMobileBox === 1;
+        document.getElementById("mob-next-btn").innerText = currentMobileBox === 4 ? "अंतिम Box ✓" : `अगला Box (${currentMobileBox + 1}) ➔`;
+        document.getElementById("mob-next-btn").disabled = currentMobileBox === 4;
+    }
+
+    function stepMobileBox(delta) {
+        selectMobileBox(currentMobileBox + delta);
+    }
+
+    window.addEventListener("resize", () => selectMobileBox(currentMobileBox));
+
+    /* Run Code in Sandbox + Command Check */
+    function runCodeAndCheck(isFinalSubmit) {
+        const code = document.getElementById("code-editor").value;
+        if (!code.trim()) {
+            alert("कृपया Box 3 में कोड लिखें।");
+            return;
+        }
+
+        const frame = document.getElementById("code-output-frame");
+        frame.srcdoc = code;
+
+        const expected = (latestClassState && latestClassState.codingClass && latestClassState.codingClass.expectedText)
+            ? latestClassState.codingClass.expectedText.trim()
+            : "";
+
+        let passed = true;
+        if (expected) {
+            passed = code.toLowerCase().indexOf(expected.toLowerCase()) !== -1;
+        }
+
+        const banner = document.getElementById("command-check-banner");
+        const detail = document.getElementById("command-check-detail");
+        if (passed) {
+            banner.className = "check-banner check-pass";
+            banner.innerText = "✅ Command Check: PASS (कोड नियम के अनुसार सही है)";
+            detail.innerText = expected ? `अपेक्षित तत्व/शब्द '${expected}' कोड में मिल गया।` : "कोड सफलतापूर्वक चला।";
+        } else {
+            banner.className = "check-banner check-fail";
+            banner.innerText = "❌ Command Check: FAIL (कोड में सुधार आवश्यक है)";
+            detail.innerText = expected ? `अपेक्षित तत्व/शब्द '${expected}' कोड में नहीं मिला।` : "कृपया निर्देश के अनुसार कोड सुधारें।";
+        }
+
+        if (window.innerWidth <= 820) {
+            selectMobileBox(4);
+        }
+
+        if (isFinalSubmit) {
+            if (!studentIdentity || !studentIdentity.rollNo) {
+                promptStudentIdentity();
+                if (!studentIdentity || !studentIdentity.rollNo) return;
+            }
+            submitCodeToServer(code, passed ? "PASS" : "FAIL");
+        }
+    }
+
+    async function submitCodeToServer(code, checkStatus) {
+        const btn = document.getElementById("final-submit-btn");
+        btn.disabled = true;
+        btn.innerText = "जमा हो रहा है...";
+
+        try {
+            const res = await fetch(SCRIPT_URL, {
+                method: "POST",
+                body: JSON.stringify({
+                    action: "submitCodeAttempt",
+                    rollNo: studentIdentity.rollNo,
+                    studentName: studentIdentity.name,
+                    codeContent: code,
+                    outputSummary: checkStatus,
+                    isFinalSubmit: true
+                })
+            });
+            const data = await res.json();
+            alert(data.message || "कोड जमा हो गया है।");
+            await refreshClassState(true);
+        } catch (e) {
+            alert("सर्वर से जुड़ने में समस्या आई।");
+        }
+
+        btn.disabled = false;
+        btn.innerText = "✅ Final Submit";
+    }
+
+    async function sendChatMessage(role) {
+        const inputEl = role === "ADMIN" ? document.getElementById("admin-chat-input") : document.getElementById("chat-input");
+        const msg = inputEl.value.trim();
+        if (!msg) return;
+
+        if (role === "STUDENT") {
+            if (!studentIdentity || !studentIdentity.rollNo) {
+                promptStudentIdentity();
+                if (!studentIdentity || !studentIdentity.rollNo) return;
+            }
+        } else if (!adminAuthorized) {
+            alert("पहले Admin Control अनलॉक करें।");
+            return;
+        }
+
+        inputEl.disabled = true;
+        try {
+            await fetch(SCRIPT_URL, {
+                method: "POST",
+                body: JSON.stringify({
+                    action: "postCodeChat",
+                    senderRole: role,
+                    rollNo: role === "ADMIN" ? "ADMIN" : studentIdentity.rollNo,
+                    senderName: role === "ADMIN" ? "एडमिन (शिक्षक)" : studentIdentity.name,
+                    message: msg,
+                    password: adminPassword
+                })
+            });
+            inputEl.value = "";
+            await refreshClassState(true);
+        } catch (e) {
+            alert("संदेश भेजने में त्रुटि आई।");
+        }
+        inputEl.disabled = false;
+        inputEl.focus();
+    }
+
+    async function refreshClassState(keepEditorIfTyping) {
+        const rollParam = (studentIdentity && studentIdentity.rollNo) ? encodeURIComponent(studentIdentity.rollNo) : "";
+        const admParam = adminAuthorized ? "&adminMode=YES&password=" + encodeURIComponent(adminPassword) : "";
+        const url = `${SCRIPT_URL}?action=getCodingClassState&rollNo=${rollParam}${admParam}`;
+
+        try {
+            const res = await fetch(url);
+            const data = await res.json();
+            if (!data || data.status !== "success") return;
+
+            latestClassState = data;
+            const cc = data.codingClass;
+            const st = data.submissionStats;
+
+            document.getElementById("lab-round-badge").innerText = `${cc.roundId}: ${cc.roundTitle}`;
+            document.getElementById("lesson-round-title").innerText = `${cc.roundId} — ${cc.roundTitle}`;
+            document.getElementById("lesson-explanation-box").innerText = cc.lessonExplanation;
+            document.getElementById("lesson-command-rule").innerText = cc.commandRule;
+
+            document.getElementById("lab-submit-counter").innerText = `Submissions: ${st.submittedCount} / ${st.totalActiveStudents}`;
+            const revPill = document.getElementById("lab-reveal-status");
+            if (st.isRevealed) {
+                revPill.className = "pill pill-ok";
+                revPill.innerText = "Code Reveal: सबके लिए खुला";
+            } else {
+                revPill.className = "pill pill-warn";
+                revPill.innerText = "Code Lock: सबके सबमिट का इंतज़ार";
+            }
+
+            // Populate student's saved code on initial load
+            const editor = document.getElementById("code-editor");
+            if (!keepEditorIfTyping && !editor.value.trim() && data.mySubmission && data.mySubmission.codeContent) {
+                editor.value = data.mySubmission.codeContent;
+                document.getElementById("code-output-frame").srcdoc = data.mySubmission.codeContent;
+            }
+
+            // Box 4 Solution visibility
+            const solLocked = document.getElementById("solution-locked-box");
+            const solUnlocked = document.getElementById("solution-unlocked-box");
+            if (st.isRevealed) {
+                solLocked.classList.add("hidden");
+                solUnlocked.classList.remove("hidden");
+                document.getElementById("solution-code-pre").innerText = cc.solutionCode || "// कोई संदर्भ कोड दर्ज नहीं है";
+            } else {
+                solLocked.classList.remove("hidden");
+                solUnlocked.classList.add("hidden");
+            }
+
+            // Shared All-Students Code Wall
+            const wall = document.getElementById("shared-wall-content");
+            if (!st.isRevealed) {
+                wall.innerHTML = `<p style="color:var(--muted); font-size:14px;">🔒 अभी <strong>${st.submittedCount} / ${st.totalActiveStudents}</strong> छात्रों ने सबमिट किया है। जब सभी छात्र सबमिट कर देंगे, तब सबके कोड और परिणाम यहाँ दिखेंगे।</p>`;
+            } else if (!data.sharedSubmissions || !data.sharedSubmissions.length) {
+                wall.innerHTML = `<p style="color:var(--muted); font-size:14px;">अभी कोई सबमिट किया गया कोड उपलब्ध नहीं है।</p>`;
+            } else {
+                wall.innerHTML = data.sharedSubmissions.map(item => `
+                    <div class="student-code-card">
+                        <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px;">
+                            <strong>${item.studentName} (${item.rollNo})</strong>
+                            <span class="pill ${item.checkStatus === 'PASS' ? 'pill-ok' : 'pill-warn'}">${item.checkStatus}</span>
+                        </div>
+                        <pre>${escapeHtml(item.codeContent)}</pre>
+                    </div>
+                `).join("");
+            }
+
+            // Chat Feed
+            const chatBox = document.getElementById("chat-feed-box");
+            if (!data.messages || !data.messages.length) {
+                chatBox.innerHTML = `<p style="color:var(--muted); font-size:13px;">अभी कोई संदेश नहीं है। अपना प्रश्न लिखें।</p>`;
+            } else {
+                chatBox.innerHTML = data.messages.map(m => `
+                    <div class="chat-msg ${m.senderRole === 'ADMIN' ? 'admin-msg' : ''}">
+                        <strong>${escapeHtml(m.senderName)}</strong> <span style="font-size:11px; color:var(--muted);">(${m.timestamp})</span>
+                        <div style="margin-top:3px;">${escapeHtml(m.message)}</div>
+                    </div>
+                `).join("");
+                chatBox.scrollTop = chatBox.scrollHeight;
+            }
+
+            // Sync Admin form inputs if authorized
+            if (adminAuthorized && !keepEditorIfTyping) {
+                document.getElementById("adm-round-title").value = cc.roundTitle;
+                document.getElementById("adm-expected-text").value = cc.expectedText;
+                document.getElementById("adm-lesson-text").value = cc.lessonExplanation;
+                document.getElementById("adm-command-rule").value = cc.commandRule;
+                document.getElementById("adm-solution-code").value = cc.solutionCode || "";
+            }
+        } catch (e) {}
+    }
+
+    function escapeHtml(str) {
+        return String(str || "")
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;")
+            .replace(/"/g, "&quot;");
+    }
+
+    /* ================= ADMIN CONTROLS INSIDE code-class.html ================= */
+
+    function toggleAdminDrawer() {
+        document.getElementById("admin-class-panel").scrollIntoView({ behavior: "smooth" });
+        if (!adminAuthorized && adminPassword) {
+            document.getElementById("admin-pwd-input").value = adminPassword;
+            unlockAdminControls();
+        }
+    }
+
+    async function unlockAdminControls() {
+        const pwd = document.getElementById("admin-pwd-input").value.trim();
+        if (!pwd) return;
+
+        const res = await fetch(SCRIPT_URL, {
+            method: "POST",
+            body: JSON.stringify({ action: "verifyAdminPassword", password: pwd })
+        });
+        const data = await res.json();
+        if (data.status === "success") {
+            adminPassword = pwd;
+            adminAuthorized = true;
+            sessionStorage.setItem("lfa_admin_pwd", pwd);
+            document.getElementById("admin-auth-box").classList.add("hidden");
+            document.getElementById("admin-controls-body").classList.remove("hidden");
+            await refreshClassState(false);
+        } else {
+            alert(data.message || "गलत पासवर्ड।");
+        }
+    }
+
+    function showAdminNotice(msg) {
+        const el = document.getElementById("admin-action-msg");
+        el.innerText = msg;
+        el.classList.remove("hidden");
+    }
+
+    async function saveClassSettings() {
+        const res = await fetch(SCRIPT_URL, {
+            method: "POST",
+            body: JSON.stringify({
+                action: "saveCodingClassAdmin",
+                password: adminPassword,
+                roundTitle: document.getElementById("adm-round-title").value.trim(),
+                expectedText: document.getElementById("adm-expected-text").value.trim(),
+                lessonExplanation: document.getElementById("adm-lesson-text").value.trim(),
+                commandRule: document.getElementById("adm-command-rule").value.trim(),
+                solutionCode: document.getElementById("adm-solution-code").value
+            })
+        });
+        const data = await res.json();
+        showAdminNotice(data.message || "अपडेट हो गया।");
+        await refreshClassState(false);
+    }
+
+    async function setRevealState(val) {
+        const res = await fetch(SCRIPT_URL, {
+            method: "POST",
+            body: JSON.stringify({
+                action: "forceRevealCodingClass",
+                password: adminPassword,
+                reveal: val
+            })
+        });
+        const data = await res.json();
+        showAdminNotice(data.message || "स्थिति बदली गई।");
+        await refreshClassState(true);
+    }
+
+    async function startNextRound() {
+        const title = prompt("नए Coding Round का शीर्षक लिखें:", "नया कोडिंग अभ्यास");
+        if (!title) return;
+        const res = await fetch(SCRIPT_URL, {
+            method: "POST",
+            body: JSON.stringify({
+                action: "startNextCodingRound",
+                password: adminPassword,
+                roundTitle: title.trim()
+            })
+        });
+        const data = await res.json();
+        showAdminNotice(data.message || "नया राउंड शुरू हुआ।");
+        document.getElementById("code-editor").value = "";
+        await refreshClassState(false);
+    }
+
+    updateUserLabel();
+    selectMobileBox(1);
+    refreshClassState(false);
+    setInterval(() => refreshClassState(true), 10000);
+</script>
+</body>
+</html>
