@@ -1,0 +1,1044 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Control Center | Logic Future Academy</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Noto+Serif+Devanagari:wght@600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --navy-dark: #071629;
+            --navy: #0f294a;
+            --navy-mid: #1e3a8a;
+            --gold: #d97706;
+            --gold-light: #fcd34d;
+            --bg: #f4f6f9;
+            --card: #ffffff;
+            --text: #1e293b;
+            --muted: #64748b;
+            --border: #cbd5e1;
+            --success: #15803d;
+            --danger: #b91c1c;
+            --warn: #b45309;
+        }
+
+        * {
+            box-sizing: border-box;
+            font-family: 'Noto Sans Devanagari', sans-serif;
+        }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.65;
+        }
+
+        .hidden { display: none !important; }
+
+        /* Top Header */
+        .admin-header {
+            background: var(--navy);
+            color: #ffffff;
+            padding: 16px 20px;
+            border-bottom: 4px solid var(--gold);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .header-inner {
+            max-width: 1180px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+        .brand-title {
+            margin: 0;
+            font-family: 'Noto Serif Devanagari', serif;
+            font-size: 21px;
+        }
+        .brand-sub {
+            margin: 2px 0 0 0;
+            font-size: 12.5px;
+            color: var(--gold-light);
+        }
+        .header-actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+        .nav-link-btn {
+            color: #e2e8f0;
+            text-decoration: none;
+            font-size: 13.5px;
+            padding: 7px 12px;
+            border-radius: 6px;
+            border: 1px solid rgba(255,255,255,0.2);
+            background: transparent;
+            cursor: pointer;
+        }
+        .nav-link-btn:hover {
+            background: rgba(255,255,255,0.1);
+            color: var(--gold-light);
+        }
+        .logout-btn {
+            background: #fee2e2;
+            color: var(--danger);
+            border: 1px solid #fca5a5;
+            font-weight: 600;
+        }
+
+        .container {
+            max-width: 1180px;
+            margin: 26px auto;
+            padding: 0 16px;
+        }
+
+        /* Lock Box */
+        .lock-card {
+            max-width: 440px;
+            margin: 50px auto;
+            background: var(--card);
+            border: 2px solid var(--navy);
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 10px 25px rgba(15, 41, 74, 0.08);
+        }
+
+        /* Stats Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 16px;
+            margin-bottom: 22px;
+        }
+        .stat-box {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-left: 4px solid var(--navy);
+            border-radius: 8px;
+            padding: 16px 18px;
+        }
+        .stat-val {
+            font-size: 26px;
+            font-weight: 700;
+            color: var(--navy);
+            display: block;
+        }
+        .stat-lbl {
+            font-size: 13px;
+            color: var(--muted);
+            font-weight: 600;
+        }
+
+        /* Tabs */
+        .tabs-bar {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+            background: var(--card);
+            padding: 10px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+        }
+        .tab-btn {
+            padding: 9px 15px;
+            border-radius: 6px;
+            border: 1px solid transparent;
+            background: transparent;
+            color: var(--text);
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+        }
+        .tab-btn.active {
+            background: var(--navy);
+            color: #ffffff;
+        }
+
+        .panel-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 24px;
+            margin-bottom: 22px;
+            box-shadow: 0 4px 12px rgba(15, 41, 74, 0.04);
+        }
+        .panel-title {
+            margin: 0 0 16px 0;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #e2e8f0;
+            font-family: 'Noto Serif Devanagari', serif;
+            color: var(--navy);
+            font-size: 20px;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 18px;
+        }
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 14px;
+        }
+
+        label {
+            display: block;
+            font-weight: 600;
+            font-size: 14px;
+            color: var(--navy);
+            margin-bottom: 4px;
+        }
+        input, select, textarea {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1.5px solid var(--border);
+            border-radius: 6px;
+            font-size: 14.5px;
+            margin-bottom: 14px;
+            background: #ffffff;
+        }
+        textarea { resize: vertical; }
+
+        .btn {
+            background: var(--navy);
+            color: #ffffff;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 6px;
+            font-size: 14.5px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .btn:hover:not(:disabled) { background: var(--navy-mid); }
+        .btn:disabled { background: #94a3b8; cursor: not-allowed; }
+        .btn-gold { background: var(--gold); color: #ffffff; }
+        .btn-gold:hover:not(:disabled) { background: #b45309; }
+        .btn-success { background: var(--success); color: #ffffff; }
+        .btn-danger { background: var(--danger); color: #ffffff; }
+        .btn-sm { padding: 6px 12px; font-size: 13px; }
+
+        /* Student Search Results */
+        .student-item {
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 14px 16px;
+            margin-bottom: 10px;
+            background: #f8fafc;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .badge {
+            display: inline-block;
+            padding: 2px 9px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+        .badge-active { background: #dcfce7; color: #166534; }
+        .badge-hold { background: #fef3c7; color: #92400e; }
+        .badge-blocked { background: #fee2e2; color: #991b1b; }
+
+        /* Progress Report Box */
+        .progress-box {
+            border: 2px solid var(--navy);
+            border-radius: 10px;
+            padding: 20px;
+            background: #fdfbf7;
+            margin-top: 18px;
+        }
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+            gap: 12px;
+            margin: 14px 0 18px 0;
+        }
+        .info-cell {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            padding: 10px 12px;
+            font-size: 13.5px;
+        }
+        .log-card {
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            padding: 12px 14px;
+            margin-bottom: 10px;
+            font-size: 14px;
+        }
+        .alert-msg {
+            padding: 12px 14px;
+            border-radius: 6px;
+            margin-bottom: 14px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+        .alert-ok { background: #f0fdf4; color: var(--success); border: 1px solid #86efac; }
+        .alert-err { background: #fef2f2; color: var(--danger); border: 1px solid #fca5a5; }
+    </style>
+</head>
+<body>
+
+<header class="admin-header">
+    <div class="header-inner">
+        <div>
+            <h1 class="brand-title">LOGIC FUTURE ACADEMY — ADMIN PANEL</h1>
+            <p class="brand-sub">केन्द्रीय नियंत्रण, छात्र प्रगति जाँच, ब्रॉडकास्ट और पोर्टल सेटिंग्स</p>
+        </div>
+        <div class="header-actions">
+            <a href="index.html" class="nav-link-btn">🏠 Main Page</a>
+            <a href="student.html" class="nav-link-btn">🎓 Student Portal</a>
+            <button type="button" id="admin-logout-btn" class="nav-link-btn logout-btn hidden" onclick="logoutAdmin()">🔒 लॉक करें</button>
+        </div>
+    </div>
+</header>
+
+<!-- ========================================================= -->
+<!-- 1. PASSWORD LOCK VIEW                                     -->
+<!-- ========================================================= -->
+<div id="admin-lock-view" class="lock-card">
+    <h2 style="margin-top: 0; color: var(--navy); font-family: 'Noto Serif Devanagari', serif;">🔐 एडमिन लॉगिन</h2>
+    <p style="font-size: 14px; color: var(--muted);">एडमिन पैनल खोलने के लिए अपना पासवर्ड डालें (Google Apps Script के माध्यम से सत्यापित होगा):</p>
+
+    <div id="lock-error-box" class="alert-msg alert-err hidden"></div>
+
+    <label for="admin-login-pass">एडमिन पासवर्ड:</label>
+    <input type="password" id="admin-login-pass" placeholder="पासवर्ड डालें" onkeydown="if(event.key==='Enter') loginAdmin()">
+
+    <button type="button" class="btn" id="admin-login-btn" style="width: 100%;" onclick="loginAdmin()">डैशबोर्ड खोलें ➔</button>
+</div>
+
+<!-- ========================================================= -->
+<!-- 2. MAIN ADMIN DASHBOARD                                   -->
+<!-- ========================================================= -->
+<div id="admin-dashboard-view" class="container hidden">
+
+    <div id="admin-global-alert" class="alert-msg alert-ok hidden"></div>
+
+    <!-- Top Summary Stats -->
+    <div class="stats-grid">
+        <div class="stat-box">
+            <span class="stat-val" id="stat-students">0</span>
+            <span class="stat-lbl">👨‍🎓 कुल पंजीकृत छात्र</span>
+        </div>
+        <div class="stat-box" style="border-left-color: var(--success);">
+            <span class="stat-val" id="stat-tasks">0</span>
+            <span class="stat-lbl">📝 कुल Daily Tasks</span>
+        </div>
+        <div class="stat-box" style="border-left-color: var(--gold);">
+            <span class="stat-val" id="stat-reviews">0</span>
+            <span class="stat-lbl">🔎 कुल Peer Reviews</span>
+        </div>
+        <div class="stat-box" style="border-left-color: var(--navy-mid);">
+            <span class="stat-val" id="stat-broadcasts">0</span>
+            <span class="stat-lbl">📢 कुल Broadcasts</span>
+        </div>
+    </div>
+
+    <!-- Navigation Tabs -->
+    <div class="tabs-bar">
+        <button type="button" class="tab-btn active" data-tab="students" onclick="switchAdminTab('students')">👨‍🎓 छात्र प्रगति व नियंत्रण</button>
+        <button type="button" class="tab-btn" data-tab="bypass" onclick="switchAdminTab('bypass')">⚡ डायरेक्ट छात्र जोड़ें</button>
+        <button type="button" class="tab-btn" data-tab="broadcast" onclick="switchAdminTab('broadcast')">📢 ब्रॉडकास्ट संदेश</button>
+        <button type="button" class="tab-btn" data-tab="lessons" onclick="switchAdminTab('lessons')">📚 कोर्स पाठ / मटेरियल</button>
+        <button type="button" class="tab-btn" data-tab="settings" onclick="switchAdminTab('settings')">⚙️ सेटिंग्स व पासवर्ड</button>
+        <button type="button" class="tab-btn" data-tab="feedback" onclick="switchAdminTab('feedback')">💬 फीडबैक</button>
+    </div>
+
+    <!-- TAB 1: STUDENT SEARCH & PROGRESS INSPECTOR -->
+    <div id="tab-students" class="panel-card">
+        <h2 class="panel-title">छात्र खोजें और पूरी प्रगति देखें (By Name or Roll Number)</h2>
+
+        <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 14px;">
+            <input type="text" id="student-search-input" placeholder="नाम या Roll No (जैसे LFA-1001) या मोबाइल लिखें..." style="margin: 0; flex: 1; min-width: 220px;" onkeydown="if(event.key==='Enter') searchStudents()">
+            <button type="button" class="btn" onclick="searchStudents()">🔍 खोजें</button>
+            <button type="button" class="btn btn-gold" onclick="document.getElementById('student-search-input').value=''; searchStudents();">सभी छात्र</button>
+        </div>
+
+        <div id="student-search-results"></div>
+
+        <!-- Detailed Student Progress Card -->
+        <div id="student-progress-panel" class="progress-box hidden">
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+                <h3 style="margin: 0; color: var(--navy);" id="prog-title">छात्र प्रगति रिपोर्ट</h3>
+                <button type="button" class="btn btn-sm btn-danger" onclick="document.getElementById('student-progress-panel').classList.add('hidden')">बंद करें ✕</button>
+            </div>
+
+            <div class="info-grid" id="prog-summary-grid"></div>
+
+            <h4 style="margin: 16px 0 8px 0; color: var(--navy);">एडमिन नियंत्रण (Status, Lock, Code Reset & Remark)</h4>
+            <div class="grid-3">
+                <div>
+                    <label>खाता स्थिति (Status):</label>
+                    <select id="ctrl-status">
+                        <option value="ACTIVE">ACTIVE</option>
+                        <option value="HOLD">HOLD</option>
+                        <option value="BLOCKED">BLOCKED</option>
+                    </select>
+                </div>
+                <div>
+                    <label>प्रोफ़ाइल लॉक (Profile Locked):</label>
+                    <select id="ctrl-locked">
+                        <option value="NO">NO (छात्र एडिट कर सके)</option>
+                        <option value="YES">YES (लॉक - छात्र एडिट न करे)</option>
+                    </select>
+                </div>
+                <div>
+                    <label>नया Secret Code (यदि बदलना हो):</label>
+                    <input type="text" id="ctrl-new-code" placeholder="खाली छोड़ें यदि न बदलना हो">
+                </div>
+            </div>
+            <label>एडमिन टिप्पणी (Admin Remark):</label>
+            <input type="text" id="ctrl-remark" placeholder="छात्र की प्रगति या निर्देश के लिए नोट...">
+            <button type="button" class="btn btn-success" id="save-student-ctrl-btn" onclick="saveStudentControl()">बदलाव सेव करें</button>
+
+            <div class="grid-2" style="margin-top: 20px;">
+                <div>
+                    <h4 style="margin: 0 0 8px 0; color: var(--navy);">📝 जमा किए गए Daily Tasks</h4>
+                    <div id="prog-tasks-list"></div>
+                </div>
+                <div>
+                    <h4 style="margin: 0 0 8px 0; color: var(--navy);">🔎 Peer Reviews (दिए गए व प्राप्त)</h4>
+                    <div id="prog-reviews-list"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- TAB 2: DIRECT BYPASS REGISTRATION -->
+    <div id="tab-bypass" class="panel-card hidden">
+        <h2 class="panel-title">बिना परीक्षा के सीधा छात्र पंजीकरण (Admin Bypass Entry)</h2>
+        <p style="font-size: 14px; color: var(--muted);">यहाँ से दर्ज छात्र को अपने आप <code>LFA-XXXX</code> Roll Number मिल जाएगा और वह सीधे <code>student.html</code> में लॉगिन कर सकेगा।</p>
+
+        <div class="grid-2">
+            <div>
+                <label>छात्र का पूरा नाम *:</label>
+                <input type="text" id="byp-name" placeholder="उदाहरण: अनन्या वर्मा">
+            </div>
+            <div>
+                <label>10-अंकों का मोबाइल नंबर *:</label>
+                <input type="tel" id="byp-phone" maxlength="10" placeholder="9876543210">
+            </div>
+            <div>
+                <label>गुप्त कोड (Secret Code, कम से कम 4 अक्षर) *:</label>
+                <div style="display: flex; gap: 8px;">
+                    <input type="text" id="byp-code" placeholder="जैसे LFA4521" style="margin: 0;">
+                    <button type="button" class="btn btn-sm" onclick="genBypassCode()">ऑटो कोड</button>
+                </div>
+            </div>
+            <div>
+                <label>कोर्स ट्रैक (Course Track):</label>
+                <select id="byp-course">
+                    <option value="Web Design">Web Design (वेब डिज़ाइनिंग)</option>
+                    <option value="AI Coding">AI से Coding Generate करना</option>
+                    <option value="Web Application">Web Application बनाना</option>
+                    <option value="Mobile Application">Mobile Application डेवलपमेंट</option>
+                    <option value="CCTV Installation">CCTV कैमरा इंस्टॉलेशन</option>
+                    <option value="Fire Alarm System">Fire Alarm सिस्टम</option>
+                    <option value="Biometrics System">Biometrics सिस्टम</option>
+                    <option value="LAN Network & Router">LAN Network और Router Configure</option>
+                </select>
+            </div>
+            <div>
+                <label>आयु (10–16 वर्ष):</label>
+                <input type="text" id="byp-age" placeholder="जैसे 14">
+            </div>
+            <div>
+                <label>शहर (City):</label>
+                <input type="text" id="byp-city" placeholder="जैसे Pune">
+            </div>
+        </div>
+
+        <button type="button" class="btn btn-success" id="byp-submit-btn" onclick="submitBypassStudent()">शीट में छात्र दर्ज करें</button>
+        <div id="byp-result-box" class="alert-msg alert-ok hidden" style="margin-top: 14px;"></div>
+    </div>
+
+    <!-- TAB 3: BROADCAST MESSAGE MANAGER -->
+    <div id="tab-broadcast" class="panel-card hidden">
+        <h2 class="panel-title">ब्रॉडकास्ट संदेश भेजें और प्रबंधित करें</h2>
+
+        <label>संदेश का शीर्षक (Title) *:</label>
+        <input type="text" id="brd-title" placeholder="उदाहरण: आज का विशेष लॉजिक सत्र">
+
+        <label>लक्ष्य समूह (Target Group):</label>
+        <select id="brd-target">
+            <option value="ALL">सभी छात्र (ALL)</option>
+            <option value="Web Design">Web Design</option>
+            <option value="AI Coding">AI Coding</option>
+            <option value="Web Application">Web Application</option>
+            <option value="Mobile Application">Mobile Application</option>
+            <option value="CCTV Installation">CCTV Installation</option>
+            <option value="Fire Alarm System">Fire Alarm System</option>
+            <option value="Biometrics System">Biometrics System</option>
+            <option value="LAN Network & Router">LAN Network & Router</option>
+        </select>
+
+        <label>ब्रॉडकास्ट संदेश (Message) *:</label>
+        <textarea id="brd-message" rows="3" placeholder="छात्रों के लिए महत्वपूर्ण सूचना या निर्देश लिखें..."></textarea>
+
+        <button type="button" class="btn btn-gold" id="brd-send-btn" onclick="sendAdminBroadcast()">📢 ब्रॉडकास्ट जारी करें</button>
+
+        <h3 style="margin: 24px 0 10px 0; color: var(--navy);">भेजे गए ब्रॉडकास्ट संदेश</h3>
+        <div id="broadcast-list-box"></div>
+    </div>
+
+    <!-- TAB 4: COURSE LESSONS MANAGER -->
+    <div id="tab-lessons" class="panel-card hidden">
+        <h2 class="panel-title">कोर्स पाठ और स्टडी मटेरियल जोड़ें</h2>
+
+        <div class="grid-2">
+            <div>
+                <label>कोर्स ट्रैक:</label>
+                <select id="lsn-track">
+                    <option value="ALL">सभी कोर्सेज (ALL)</option>
+                    <option value="Web Design">Web Design</option>
+                    <option value="AI Coding">AI Coding</option>
+                    <option value="Web Application">Web Application</option>
+                    <option value="Mobile Application">Mobile Application</option>
+                    <option value="CCTV Installation">CCTV Installation</option>
+                    <option value="Fire Alarm System">Fire Alarm System</option>
+                    <option value="Biometrics System">Biometrics System</option>
+                    <option value="LAN Network & Router">LAN Network & Router</option>
+                </select>
+            </div>
+            <div>
+                <label>संसाधन प्रकार (Type):</label>
+                <select id="lsn-type">
+                    <option value="YouTube">YouTube Video</option>
+                    <option value="PDF">PDF / Notes</option>
+                    <option value="Guide">Practical Guide</option>
+                </select>
+            </div>
+        </div>
+
+        <label>पाठ का शीर्षक *:</label>
+        <input type="text" id="lsn-title" placeholder="उदाहरण: HTML बेसिक संरचना और टैग्स">
+
+        <label>लिंक (URL - YouTube / Google Drive / Docs) *:</label>
+        <input type="text" id="lsn-url" placeholder="https://...">
+
+        <label>संक्षिप्त विवरण:</label>
+        <input type="text" id="lsn-desc" placeholder="छात्रों के लिए संक्षिप्त नोट...">
+
+        <button type="button" class="btn btn-success" onclick="addLessonItem()">+ पाठ जोड़ें</button>
+
+        <h3 style="margin: 24px 0 10px 0; color: var(--navy);">मौजूदा पाठ सूची</h3>
+        <div id="lessons-list-box"></div>
+    </div>
+
+    <!-- TAB 5: PORTAL SETTINGS & PASSWORD CHANGE -->
+    <div id="tab-settings" class="panel-card hidden">
+        <h2 class="panel-title">पोर्टल सेटिंग्स और Daily Task Prompt</h2>
+
+        <label>टॉप नोटिस बार संदेश (Academy Notice):</label>
+        <input type="text" id="cfg-notice">
+
+        <label>आज के Daily Task का शीर्षक:</label>
+        <input type="text" id="cfg-task-title">
+
+        <label>आज का Daily Task प्रश्न / निर्देश:</label>
+        <textarea id="cfg-task-prompt" rows="3"></textarea>
+
+        <div class="grid-3">
+            <div>
+                <label>परीक्षा प्रश्नों की संख्या:</label>
+                <input type="number" id="cfg-quiz-count" min="10" max="100">
+            </div>
+            <div>
+                <label>उत्तीर्णांक प्रतिशत (Pass %):</label>
+                <input type="number" id="cfg-pass-percent" min="50" max="100">
+            </div>
+            <div>
+                <label>प्रतीक्षा अवधि (Cooldown Days):</label>
+                <input type="number" id="cfg-cooldown-days" min="1" max="30">
+            </div>
+        </div>
+
+        <button type="button" class="btn" onclick="savePortalConfig()">सेटिंग्स सेव करें</button>
+
+        <hr style="border: 0; border-top: 1px solid #e2e8f0; margin: 26px 0;">
+
+        <h2 class="panel-title">एडमिन पासवर्ड बदलें (Google Sheet में सुरक्षित होगा)</h2>
+        <div class="grid-2">
+            <div>
+                <label>वर्तमान पासवर्ड:</label>
+                <input type="password" id="pwd-current" placeholder="मौजूदा पासवर्ड">
+            </div>
+            <div>
+                <label>नया पासवर्ड (कम से कम 4 अक्षर):</label>
+                <input type="password" id="pwd-new" placeholder="नया पासवर्ड">
+            </div>
+        </div>
+        <button type="button" class="btn btn-gold" onclick="changeAdminPwd()">पासवर्ड अपडेट करें</button>
+    </div>
+
+    <!-- TAB 6: FEEDBACK -->
+    <div id="tab-feedback" class="panel-card hidden">
+        <h2 class="panel-title">प्राप्त फीडबैक व सुझाव</h2>
+        <div id="feedback-list-box"></div>
+    </div>
+
+</div>
+
+<script>
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyewTrYSdFgqaZvCkFdwRLOotlEf4OPhfhI7_p30xcFpF9nb_Pd1SQeMshTlQTk7ftOrw/exec";
+    let adminPassword = sessionStorage.getItem("lfa_admin_pwd") || "";
+    let selectedStudentRollNo = "";
+
+    function showGlobalAlert(msg, isError) {
+        const el = document.getElementById("admin-global-alert");
+        el.className = "alert-msg " + (isError ? "alert-err" : "alert-ok");
+        el.innerText = msg;
+        el.classList.remove("hidden");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    async function postAdmin(payload) {
+        const res = await fetch(SCRIPT_URL, {
+            method: "POST",
+            body: JSON.stringify(Object.assign({ password: adminPassword }, payload))
+        });
+        return await res.json();
+    }
+
+    async function loginAdmin() {
+        const pwd = document.getElementById("admin-login-pass").value.trim();
+        const errBox = document.getElementById("lock-error-box");
+        errBox.classList.add("hidden");
+
+        if (!pwd) {
+            errBox.innerText = "कृपया एडमिन पासवर्ड डालें।";
+            errBox.classList.remove("hidden");
+            return;
+        }
+
+        const btn = document.getElementById("admin-login-btn");
+        btn.disabled = true;
+        btn.innerText = "सत्यापन हो रहा है...";
+
+        try {
+            const res = await fetch(SCRIPT_URL, {
+                method: "POST",
+                body: JSON.stringify({ action: "verifyAdminPassword", password: pwd })
+            });
+            const data = await res.json();
+
+            if (data.status === "success") {
+                adminPassword = pwd;
+                sessionStorage.setItem("lfa_admin_pwd", pwd);
+                document.getElementById("admin-login-pass").value = "";
+                document.getElementById("admin-lock-view").classList.add("hidden");
+                document.getElementById("admin-dashboard-view").classList.remove("hidden");
+                document.getElementById("admin-logout-btn").classList.remove("hidden");
+                await loadDashboardData();
+                await searchStudents();
+            } else {
+                errBox.innerText = data.message || "पासवर्ड गलत है।";
+                errBox.classList.remove("hidden");
+            }
+        } catch (e) {
+            errBox.innerText = "सर्वर से जुड़ने में समस्या आई।";
+            errBox.classList.remove("hidden");
+        }
+
+        btn.disabled = false;
+        btn.innerText = "डैशबोर्ड खोलें ➔";
+    }
+
+    function logoutAdmin() {
+        adminPassword = "";
+        sessionStorage.removeItem("lfa_admin_pwd");
+        document.getElementById("admin-dashboard-view").classList.add("hidden");
+        document.getElementById("admin-logout-btn").classList.add("hidden");
+        document.getElementById("admin-lock-view").classList.remove("hidden");
+    }
+
+    function switchAdminTab(tabName) {
+        document.querySelectorAll(".tab-btn").forEach(btn => {
+            btn.classList.toggle("active", btn.getAttribute("data-tab") === tabName);
+        });
+        ["students", "bypass", "broadcast", "lessons", "settings", "feedback"].forEach(name => {
+            document.getElementById("tab-" + name).classList.toggle("hidden", name !== tabName);
+        });
+    }
+
+    async function loadDashboardData() {
+        const data = await postAdmin({ action: "getAdminOverview" });
+        if (data.status !== "success") return;
+
+        document.getElementById("stat-students").innerText = data.stats.totalStudents;
+        document.getElementById("stat-tasks").innerText = data.stats.totalTasks;
+        document.getElementById("stat-reviews").innerText = data.stats.totalReviews;
+        document.getElementById("stat-broadcasts").innerText = data.stats.totalBroadcasts;
+
+        // Fill config fields
+        document.getElementById("cfg-notice").value = data.config.academyNotice || "";
+        document.getElementById("cfg-task-title").value = data.config.dailyTaskTitle || "";
+        document.getElementById("cfg-task-prompt").value = data.config.dailyTaskPrompt || "";
+        document.getElementById("cfg-quiz-count").value = data.config.quizCount || 50;
+        document.getElementById("cfg-pass-percent").value = data.config.passPercent || 85;
+        document.getElementById("cfg-cooldown-days").value = data.config.cooldownDays || 7;
+
+        renderBroadcasts(data.broadcasts || []);
+        renderLessons(data.lessons || []);
+        renderFeedbacks(data.feedbacks || []);
+    }
+
+    async function searchStudents() {
+        const q = document.getElementById("student-search-input").value.trim();
+        const box = document.getElementById("student-search-results");
+        box.innerHTML = "<p style='color:var(--muted);'>खोजा जा रहा है...</p>";
+
+        const data = await postAdmin({ action: "searchStudentsAdmin", query: q });
+        if (data.status !== "success") {
+            box.innerHTML = "<p style='color:var(--danger);'>डेटा लोड नहीं हो सका।</p>";
+            return;
+        }
+
+        const list = data.students || [];
+        if (list.length === 0) {
+            box.innerHTML = "<p style='color:var(--muted);'>कोई छात्र नहीं मिला।</p>";
+            return;
+        }
+
+        box.innerHTML = "";
+        list.forEach(stu => {
+            const badgeClass = stu.status === "ACTIVE" ? "badge-active" : (stu.status === "HOLD" ? "badge-hold" : "badge-blocked");
+            const div = document.createElement("div");
+            div.className = "student-item";
+            div.innerHTML = `
+                <div>
+                    <strong>${stu.rollNo}</strong> — <strong style="color:var(--navy);">${stu.fullName}</strong>
+                    <span class="badge ${badgeClass}" style="margin-left:6px;">${stu.status}</span>
+                    <div style="font-size:13px; color:var(--muted); margin-top:2px;">
+                        मोबाइल: ${stu.phone} | कोर्स: ${stu.courseTrack || "-"} | अंक: ${stu.examPercent}% | Points: ${stu.logicPoints}
+                    </div>
+                </div>
+                <button type="button" class="btn btn-sm" onclick="openStudentProgress('${stu.rollNo}')">प्रगति देखें ➔</button>
+            `;
+            box.appendChild(div);
+        });
+    }
+
+    async function openStudentProgress(rollNo) {
+        selectedStudentRollNo = rollNo;
+        const panel = document.getElementById("student-progress-panel");
+        panel.classList.remove("hidden");
+        document.getElementById("prog-title").innerText = `प्रगति रिपोर्ट — ${rollNo} (लोड हो रहा है...)`;
+
+        const data = await postAdmin({ action: "getStudentFullProgress", rollNo: rollNo });
+        if (data.status !== "success") {
+            alert(data.message || "रिपोर्ट नहीं मिल सकी।");
+            return;
+        }
+
+        const s = data.student;
+        document.getElementById("prog-title").innerText = `प्रगति रिपोर्ट — ${s.fullName} (${s.rollNo})`;
+
+        document.getElementById("prog-summary-grid").innerHTML = `
+            <div class="info-cell"><strong>Roll No:</strong> ${s.rollNo}</div>
+            <div class="info-cell"><strong>मोबाइल:</strong> ${s.phone}</div>
+            <div class="info-cell"><strong>Secret Code:</strong> <code>${data.secretCode}</code></div>
+            <div class="info-cell"><strong>परीक्षा स्कोर:</strong> ${s.examScore} (${s.examPercent}%)</div>
+            <div class="info-cell"><strong>Logic Points:</strong> ${s.logicPoints}</div>
+            <div class="info-cell"><strong>कोर्स ट्रैक:</strong> ${s.courseTrack || "-"}</div>
+            <div class="info-cell"><strong>आयु / कक्षा:</strong> ${s.age || "-"} / ${s.classSchool || "-"}</div>
+            <div class="info-cell"><strong>शहर / अभिभावक:</strong> ${s.city || "-"} / ${s.guardianName || "-"}</div>
+        `;
+
+        document.getElementById("ctrl-status").value = s.status || "ACTIVE";
+        document.getElementById("ctrl-locked").value = s.profileLocked || "NO";
+        document.getElementById("ctrl-new-code").value = "";
+        document.getElementById("ctrl-remark").value = s.adminRemark || "";
+
+        // Tasks
+        const tBox = document.getElementById("prog-tasks-list");
+        if (!data.tasks || data.tasks.length === 0) {
+            tBox.innerHTML = "<p style='color:var(--muted); font-size:13.5px;'>अभी तक कोई Task जमा नहीं हुआ।</p>";
+        } else {
+            tBox.innerHTML = data.tasks.map(t => `
+                <div class="log-card">
+                    <div style="font-size:12px; color:var(--muted);"><strong>${t.taskId}</strong> | ${t.timestamp}</div>
+                    <p style="margin:6px 0 0 0;">${t.taskAnswer}</p>
+                </div>
+            `).join("");
+        }
+
+        // Reviews
+        const rBox = document.getElementById("prog-reviews-list");
+        const given = data.reviewsGiven || [];
+        const recv = data.reviewsReceived || [];
+        if (given.length === 0 && recv.length === 0) {
+            rBox.innerHTML = "<p style='color:var(--muted); font-size:13.5px;'>कोई Peer Review रिकॉर्ड नहीं है।</p>";
+        } else {
+            let html = `<p style="font-size:13px; font-weight:600; margin:0 0 6px 0;">दिए गए Reviews (${given.length}):</p>`;
+            html += given.map(r => `
+                <div class="log-card">
+                    <div style="font-size:12px; color:var(--muted);">बनाम ${r.targetName} (${r.targetRollNo}) | ${r.timestamp}</div>
+                    <p style="margin:4px 0 0 0;">${r.reviewText}</p>
+                </div>
+            `).join("");
+            html += `<p style="font-size:13px; font-weight:600; margin:12px 0 6px 0;">प्राप्त Reviews (${recv.length}):</p>`;
+            html += recv.map(r => `
+                <div class="log-card">
+                    <div style="font-size:12px; color:var(--muted);">द्वारा ${r.reviewerName} (${r.reviewerRollNo}) | ${r.timestamp}</div>
+                    <p style="margin:4px 0 0 0;">${r.reviewText}</p>
+                </div>
+            `).join("");
+            rBox.innerHTML = html;
+        }
+    }
+
+    async function saveStudentControl() {
+        if (!selectedStudentRollNo) return;
+        const btn = document.getElementById("save-student-ctrl-btn");
+        btn.disabled = true;
+        btn.innerText = "सेव हो रहा है...";
+
+        const res = await postAdmin({
+            action: "updateStudentAdmin",
+            rollNo: selectedStudentRollNo,
+            status: document.getElementById("ctrl-status").value,
+            profileLocked: document.getElementById("ctrl-locked").value,
+            newSecretCode: document.getElementById("ctrl-new-code").value.trim(),
+            adminRemark: document.getElementById("ctrl-remark").value.trim()
+        });
+
+        showGlobalAlert(res.message || "अपडेट पूरा हुआ।", res.status !== "success");
+        await openStudentProgress(selectedStudentRollNo);
+        await searchStudents();
+        btn.disabled = false;
+        btn.innerText = "बदलाव सेव करें";
+    }
+
+    function genBypassCode() {
+        const n = Math.floor(1000 + Math.random() * 9000);
+        document.getElementById("byp-code").value = "LFA" + n;
+    }
+
+    async function submitBypassStudent() {
+        const name = document.getElementById("byp-name").value.trim();
+        const phone = document.getElementById("byp-phone").value.trim();
+        const code = document.getElementById("byp-code").value.trim();
+
+        if (!name || phone.length !== 10 || code.length < 4) {
+            alert("कृपया पूरा नाम, 10-अंकों का मोबाइल नंबर और कम से कम 4 अक्षरों का Secret Code भरें।");
+            return;
+        }
+
+        const btn = document.getElementById("byp-submit-btn");
+        btn.disabled = true;
+        btn.innerText = "दर्ज किया जा रहा है...";
+
+        const res = await postAdmin({
+            action: "registerStudent",
+            fullName: name,
+            phone: phone,
+            secretCode: code,
+            examScore: 50,
+            examPercent: 100,
+            age: document.getElementById("byp-age").value.trim(),
+            city: document.getElementById("byp-city").value.trim(),
+            courseTrack: document.getElementById("byp-course").value
+        });
+
+        const box = document.getElementById("byp-result-box");
+        box.classList.remove("hidden");
+        if (res.status === "success") {
+            box.className = "alert-msg alert-ok";
+            box.innerHTML = `✅ छात्र पंजीकृत! <strong>Roll No: ${res.rollNo}</strong> | नाम: ${res.fullName} | मोबाइल: ${res.phone} | Code: <code>${code}</code>`;
+            document.getElementById("byp-name").value = "";
+            document.getElementById("byp-phone").value = "";
+            document.getElementById("byp-code").value = "";
+            await loadDashboardData();
+            await searchStudents();
+        } else {
+            box.className = "alert-msg alert-err";
+            box.innerText = res.message || "पंजीकरण नहीं हो सका।";
+        }
+
+        btn.disabled = false;
+        btn.innerText = "शीट में छात्र दर्ज करें";
+    }
+
+    async function sendAdminBroadcast() {
+        const title = document.getElementById("brd-title").value.trim();
+        const targetGroup = document.getElementById("brd-target").value;
+        const message = document.getElementById("brd-message").value.trim();
+
+        if (!title || !message) {
+            alert("कृपया शीर्षक और संदेश दोनों लिखें।");
+            return;
+        }
+
+        const btn = document.getElementById("brd-send-btn");
+        btn.disabled = true;
+        btn.innerText = "जारी हो रहा है...";
+
+        const res = await postAdmin({
+            action: "sendBroadcast",
+            title: title,
+            targetGroup: targetGroup,
+            message: message
+        });
+
+        showGlobalAlert(res.message || "ब्रॉडकास्ट भेजा गया।", res.status !== "success");
+        if (res.status === "success") {
+            document.getElementById("brd-title").value = "";
+            document.getElementById("brd-message").value = "";
+            await loadDashboardData();
+        }
+
+        btn.disabled = false;
+        btn.innerText = "📢 ब्रॉडकास्ट जारी करें";
+    }
+
+    function renderBroadcasts(list) {
+        const box = document.getElementById("broadcast-list-box");
+        if (!list.length) {
+            box.innerHTML = "<p style='color:var(--muted);'>कोई ब्रॉडकास्ट संदेश नहीं है।</p>";
+            return;
+        }
+        box.innerHTML = list.map(b => `
+            <div class="log-card" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+                <div>
+                    <strong>${b.title}</strong> <span class="badge ${b.isActive === 'ON' ? 'badge-active' : 'badge-blocked'}">${b.isActive}</span>
+                    <div style="font-size:12px; color:var(--muted);">Target: ${b.targetGroup} | ${b.timestamp}</div>
+                    <p style="margin:6px 0 0 0;">${b.message}</p>
+                </div>
+                <button type="button" class="btn btn-sm ${b.isActive === 'ON' ? 'btn-danger' : 'btn-success'}" onclick="toggleBroadcastState('${b.broadcastId}', '${b.isActive === 'ON' ? 'OFF' : 'ON'}')">
+                    ${b.isActive === 'ON' ? 'बंद करें (OFF)' : 'चालू करें (ON)'}
+                </button>
+            </div>
+        `).join("");
+    }
+
+    async function toggleBroadcastState(id, newState) {
+        const res = await postAdmin({ action: "toggleBroadcast", broadcastId: id, isActive: newState });
+        showGlobalAlert(res.message || "स्थिति बदली गई।", res.status !== "success");
+        await loadDashboardData();
+    }
+
+    async function addLessonItem() {
+        const title = document.getElementById("lsn-title").value.trim();
+        const url = document.getElementById("lsn-url").value.trim();
+        if (!title || !url) {
+            alert("कृपया पाठ का शीर्षक और लिंक लिखें।");
+            return;
+        }
+        const res = await postAdmin({
+            action: "addCourseLesson",
+            courseTrack: document.getElementById("lsn-track").value,
+            resourceType: document.getElementById("lsn-type").value,
+            lessonTitle: title,
+            resourceUrl: url,
+            description: document.getElementById("lsn-desc").value.trim()
+        });
+        showGlobalAlert(res.message || "पाठ जुड़ा।", res.status !== "success");
+        if (res.status === "success") {
+            document.getElementById("lsn-title").value = "";
+            document.getElementById("lsn-url").value = "";
+            document.getElementById("lsn-desc").value = "";
+            await loadDashboardData();
+        }
+    }
+
+    function renderLessons(list) {
+        const box = document.getElementById("lessons-list-box");
+        if (!list.length) {
+            box.innerHTML = "<p style='color:var(--muted);'>अभी कोई पाठ नहीं जोड़ा गया।</p>";
+            return;
+        }
+        box.innerHTML = list.map(l => `
+            <div class="log-card" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+                <div>
+                    <strong>${l.lessonTitle}</strong> <span class="badge badge-active">${l.resourceType}</span> <span class="badge badge-hold">${l.courseTrack}</span>
+                    <div style="font-size:12.5px; color:var(--muted); margin-top:4px;"><a href="${l.resourceUrl}" target="_blank" rel="noopener">${l.resourceUrl}</a></div>
+                </div>
+                <button type="button" class="btn btn-sm btn-danger" onclick="deleteLessonItem('${l.lessonId}')">हटाएं</button>
+            </div>
+        `).join("");
+    }
+
+    async function deleteLessonItem(lessonId) {
+        const res = await postAdmin({ action: "deleteCourseLesson", lessonId: lessonId });
+        showGlobalAlert(res.message || "हटाया गया।", res.status !== "success");
+        await loadDashboardData();
+    }
+
+    async function savePortalConfig() {
+        const res = await postAdmin({
+            action: "updateAdminConfig",
+            academyNotice: document.getElementById("cfg-notice").value.trim(),
+            dailyTaskTitle: document.getElementById("cfg-task-title").value.trim(),
+            dailyTaskPrompt: document.getElementById("cfg-task-prompt").value.trim(),
+            quizCount: Number(document.getElementById("cfg-quiz-count").value) || 50,
+            passPercent: Number(document.getElementById("cfg-pass-percent").value) || 85,
+            cooldownDays: Number(document.getElementById("cfg-cooldown-days").value) || 7
+        });
+        showGlobalAlert(res.message || "सेटिंग्स सेव हुईं।", res.status !== "success");
+    }
+
+    async function changeAdminPwd() {
+        const cur = document.getElementById("pwd-current").value.trim();
+        const nxt = document.getElementById("pwd-new").value.trim();
+        if (!cur || nxt.length < 4) {
+            alert("वर्तमान पासवर्ड और कम से कम 4 अक्षरों का नया पासवर्ड डालें।");
+            return;
+        }
+        const res = await postAdmin({
+            action: "changeAdminPassword",
+            currentPassword: cur,
+            newPassword: nxt
+        });
+        showGlobalAlert(res.message || "पासवर्ड अपडेट हुआ।", res.status !== "success");
+        if (res.status === "success") {
+            adminPassword = nxt;
+            sessionStorage.setItem("lfa_admin_pwd", nxt);
+            document.getElementById("pwd-current").value = "";
+            document.getElementById("pwd-new").value = "";
+        }
+    }
+
+    function renderFeedbacks(list) {
+        const box = document.getElementById("feedback-list-box");
+        if (!list.length) {
+            box.innerHTML = "<p style='color:var(--muted);'>कोई फीडबैक उपलब्ध नहीं है।</p>";
+            return;
+        }
+        box.innerHTML = list.map(f => `
+            <div class="log-card">
+                <div style="font-size:12.5px; color:var(--muted);"><strong>${f.name}</strong> | विषय: ${f.topic} | ${f.timestamp}</div>
+                <p style="margin:6px 0 0 0;">${f.message}</p>
+            </div>
+        `).join("");
+    }
+
+    // Auto-restore session if already verified in sessionStorage
+    if (adminPassword) {
+        document.getElementById("admin-lock-view").classList.add("hidden");
+        document.getElementById("admin-dashboard-view").classList.remove("hidden");
+        document.getElementById("admin-logout-btn").classList.remove("hidden");
+        loadDashboardData();
+        searchStudents();
+    }
+</script>
+
+</body>
+</html>
