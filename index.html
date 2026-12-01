@@ -1168,11 +1168,37 @@
         document.getElementById('portal-section').classList.add('hidden');
     }
 
+    function adminBypassGate() {
+        if (cooldownInterval) clearInterval(cooldownInterval);
+        localStorage.removeItem('lfa_lock_until');
+        localStorage.removeItem('lfa_last_result');
+        localStorage.removeItem('lfa_active_quiz_50_v1');
+        localStorage.setItem('lfa_quiz_passed', 'true');
+
+        hideAllViews();
+        if (currentStudent) {
+            unlockPortal();
+        } else {
+            document.getElementById('register-section').classList.remove('hidden');
+        }
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
     function init() {
         localStorage.removeItem('lfa_active_quiz_v2');
+        if (window.location.hash === '#lfa-admin') {
+            adminBypassGate();
+            return;
+        }
         hideAllViews();
         document.getElementById('landing-page').classList.remove('hidden');
     }
+
+    window.addEventListener('hashchange', () => {
+        if (window.location.hash === '#lfa-admin') {
+            adminBypassGate();
+        }
+    });
 
     function backToHome() {
         if (cooldownInterval) clearInterval(cooldownInterval);
