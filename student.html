@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Portal | Logic Future Academy</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Noto+Serif+Devanagari:wght@600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --navy-dark: #071629;
+            --navy: #0f294a;
+            --navy-mid: #1e3a8a;
+            --gold: #d97706;
+            --gold-light: #fcd34d;
+            --bg: #f8f7f4;
+            --card: #ffffff;
+            --text: #1e293b;
+            --muted: #64748b;
+            --border: #cbd5e1;
+            --success: #15803d;
+            --danger: #b91c1c;
+        }
+
+        * {
+            box-sizing: border-box;
+            font-family: 'Noto Sans Devanagari', sans-serif;
+        }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.7;
+        }
+
+        .hidden { display: none !important; }
+
+        .stu-header {
+            background: var(--navy);
+            color: #ffffff;
+            padding: 16px 20px;
+            border-bottom: 4px solid var(--gold);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .header-inner {
+            max-width: 1120px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+        .brand-title {
+            margin: 0;
+            font-family: 'Noto Serif Devanagari', serif;
+            font-size: 21px;
+        }
+        .brand-sub {
+            margin: 2px 0 0 0;
+            font-size: 12.5px;
+            color: var(--gold-light);
+        }
+        .header-actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+        .nav-btn {
+            color: #e2e8f0;
+            text-decoration: none;
+            font-size: 13.5px;
+            padding: 7px 12px;
+            border-radius: 6px;
+            border: 1px solid rgba(255,255,255,0.22);
+            background: transparent;
+            cursor: pointer;
+        }
+        .nav-btn:hover {
+            background: rgba(255,255,255,0.1);
+            color: var(--gold-light);
+        }
+        .logout-btn {
+            background: #fee2e2;
+            color: var(--danger);
+            border: 1px solid #fca5a5;
+            font-weight: 600;
+        }
+
+        .container {
+            max-width: 1120px;
+            margin: 26px auto;
+            padding: 0 16px;
+        }
+
+        .login-card {
+            max-width: 460px;
+            margin: 45px auto;
+            background: var(--card);
+            border: 2px solid var(--navy);
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 10px 25px rgba(15, 41, 74, 0.08);
+        }
+
+        .panel-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 24px;
+            margin-bottom: 22px;
+            box-shadow: 0 4px 12px rgba(15, 41, 74, 0.04);
+        }
+        .panel-title {
+            margin: 0 0 16px 0;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #e2e8f0;
+            font-family: 'Noto Serif Devanagari', serif;
+            color: var(--navy);
+            font-size: 20px;
+        }
+
+        .id-banner {
+            background: linear-gradient(135deg, #0f294a 0%, #1e3a8a 100%);
+            color: #ffffff;
+            border-radius: 10px;
+            padding: 20px 22px;
+            border-left: 5px solid var(--gold);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 14px;
+            margin-bottom: 20px;
+        }
+
+        .mini-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+        .mini-box {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 14px;
+            text-align: center;
+        }
+        .mini-val {
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--navy);
+            display: block;
+        }
+        .mini-lbl {
+            font-size: 12.5px;
+            color: var(--muted);
+            font-weight: 600;
+        }
+
+        .broadcast-box {
+            background: #fffbeb;
+            border: 1.5px solid #f59e0b;
+            border-left: 5px solid var(--gold);
+            border-radius: 8px;
+            padding: 16px 18px;
+            margin-bottom: 20px;
+        }
+        .broadcast-item {
+            padding: 8px 0;
+            border-bottom: 1px dashed #fcd34d;
+        }
+        .broadcast-item:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 16px;
+        }
+
+        label {
+            display: block;
+            font-weight: 600;
+            font-size: 14px;
+            color: var(--navy);
+            margin-bottom: 4px;
+        }
+        input, select, textarea {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1.5px solid var(--border);
+            border-radius: 6px;
+            font-size: 14.5px;
+            margin-bottom: 14px;
+            background: #ffffff;
+        }
+        textarea { resize: vertical; }
+
+        .btn {
+            background: var(--navy);
+            color: #ffffff;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 6px;
+            font-size: 14.5px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .btn:hover:not(:disabled) { background: var(--navy-mid); }
+        .btn:disabled { background: #94a3b8; cursor: not-allowed; }
+        .btn-success { background: var(--success); color: #ffffff; }
+        .btn-sm { padding: 7px 14px; font-size: 13.5px; }
+
+        .locked-note {
+            background: #f0fdf4;
+            border: 1.5px solid #86efac;
+            color: #166534;
+            padding: 12px 14px;
+            border-radius: 8px;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+        .profile-lock-notice {
+            background: #fef2f2;
+            border: 1px solid #fca5a5;
+            color: var(--danger);
+            padding: 10px 14px;
+            border-radius: 6px;
+            font-size: 13.5px;
+            font-weight: 600;
+            margin-bottom: 14px;
+        }
+        .lesson-card, .peer-card, .history-card {
+            border: 1px solid var(--border);
+            background: #f8fafc;
+            border-radius: 8px;
+            padding: 14px 16px;
+            margin-bottom: 12px;
+        }
+        .alert-err {
+            background: #fef2f2;
+            color: var(--danger);
+            border: 1px solid #fca5a5;
+            padding: 10px 12px;
+            border-radius: 6px;
+            margin-bottom: 14px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+        .alert-ok {
+            background: #f0fdf4;
+            color: var(--success);
+            border: 1px solid #86efac;
+            padding: 10px 12px;
+            border-radius: 6px;
+            margin-bottom: 14px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+
+<header class="stu-header">
+    <div class="header-inner">
+        <div>
+            <h1 class="brand-title">LOGIC FUTURE ACADEMY — STUDENT PORTAL</h1>
+            <p class="brand-sub">छात्र प्रोफ़ाइल, दैनिक कार्य, सहपाठी समीक्षा और अध्ययन सामग्री</p>
+        </div>
+        <div class="header-actions">
+            <a href="index.html" class="nav-btn">🏠 प्रवेश परीक्षा पृष्ठ</a>
+            <button type="button" id="stu-logout-btn" class="nav-btn logout-btn hidden" onclick="logoutStudent()">🔒 लॉगआउट</button>
+        </div>
+    </div>
+</header>
+
+<!-- ========================================================= -->
+<!-- 1. STUDENT LOGIN VIEW                                     -->
+<!-- ========================================================= -->
+<div id="student-login-view" class="login-card">
+    <h2 style="margin-top: 0; color: var(--navy); font-family: 'Noto Serif Devanagari', serif;">🔐 छात्र लॉगिन</h2>
+    <p style="font-size: 14px; color: var(--muted);">अपना <strong>Roll Number (जैसे LFA-1001)</strong> या <strong>10-अंकों का मोबाइल नंबर</strong> और <strong>गुप्त कोड</strong> डालें:</p>
+
+    <div id="stu-login-err" class="alert-err hidden"></div>
+
+    <label for="stu-id-input">1. Roll Number या 10-अंकों का मोबाइल नंबर:</label>
+    <input type="text" id="stu-id-input" placeholder="उदाहरण: LFA-1001 या 9876543210">
+
+    <label for="stu-code-input">2. आपका गुप्त कोड (Secret Code):</label>
+    <input type="password" id="stu-code-input" placeholder="अपना गुप्त कोड डालें" onkeydown="if(event.key==='Enter') loginStudent()">
+
+    <button type="button" class="btn" id="stu-login-btn" style="width: 100%;" onclick="loginStudent()">पोर्टल खोलें ➔</button>
+
+    <p style="text-align: center; margin-top: 16px; font-size: 13.5px; color: var(--muted);">
+        नया प्रवेश लेना है? <a href="index.html#admission-charter" style="color: var(--navy-mid); font-weight: 600;">50 प्रश्न परीक्षा दें</a>
+    </p>
+</div>
+
+<!-- ========================================================= -->
+<!-- 2. STUDENT WORKSPACE VIEW                                 -->
+<!-- ========================================================= -->
+<div id="student-dashboard-view" class="container hidden">
+
+    <!-- Student Identity Banner -->
+    <div class="id-banner">
+        <div>
+            <div style="font-size: 12px; color: var(--gold-light); font-weight: 600;">सत्यापित छात्र खाता (Verified Student Account)</div>
+            <div style="font-size: 21px; font-weight: 700;" id="stu-disp-name">---</div>
+            <div style="font-size: 13.5px; color: #e2e8f0;" id="stu-disp-meta">Roll No: --- | कोर्स: ---</div>
+            <div style="font-size: 13px; color: var(--gold-light); margin-top: 4px;" id="stu-disp-remark"></div>
+        </div>
+        <div style="background: rgba(255,255,255,0.14); padding: 7px 14px; border-radius: 20px; font-size: 13px; font-weight: 600;">
+            ● स्थिति: <span id="stu-disp-status">ACTIVE</span>
+        </div>
+    </div>
+
+    <!-- Stats Row -->
+    <div class="mini-stats">
+        <div class="mini-box">
+            <span class="mini-val" id="stu-stat-points">0</span>
+            <span class="mini-lbl">⭐ Logic Points</span>
+        </div>
+        <div class="mini-box">
+            <span class="mini-val" id="stu-stat-exam">0%</span>
+            <span class="mini-lbl">📊 प्रवेश परीक्षा स्कोर</span>
+        </div>
+        <div class="mini-box">
+            <span class="mini-val" id="stu-stat-tasks">0</span>
+            <span class="mini-lbl">📝 कुल Daily Tasks</span>
+        </div>
+        <div class="mini-box">
+            <span class="mini-val" id="stu-stat-reviews">0</span>
+            <span class="mini-lbl">🔎 किए गए Peer Reviews</span>
+        </div>
+    </div>
+
+    <!-- Broadcast Notices from Admin -->
+    <div id="stu-broadcast-box" class="broadcast-box hidden">
+        <h3 style="margin: 0 0 8px 0; color: #92400e; font-size: 17px;">📢 एडमिन द्वारा जारी सूचनाएं (Broadcasts)</h3>
+        <div id="stu-broadcast-list"></div>
+    </div>
+
+    <!-- Student Profile Data Entry & Details -->
+    <div class="panel-card">
+        <h2 class="panel-title">मेरी छात्र जानकारी और कोर्स चयन (Profile & Details)</h2>
+        <div id="stu-profile-lock-banner" class="profile-lock-notice hidden">
+            🔒 आपकी प्रोफ़ाइल एडमिन द्वारा लॉक कर दी गई है। किसी बदलाव के लिए एडमिन से संपर्क करें।
+        </div>
+        <div id="stu-profile-msg" class="alert-ok hidden"></div>
+
+        <div class="grid-2">
+            <div>
+                <label>पूरा नाम:</label>
+                <input type="text" id="prof-name">
+            </div>
+            <div>
+                <label>आयु (10–16 वर्ष):</label>
+                <input type="text" id="prof-age" placeholder="उदाहरण: 14">
+            </div>
+            <div>
+                <label>कक्षा / स्कूल का नाम:</label>
+                <input type="text" id="prof-class" placeholder="उदाहरण: 9वीं - मॉडर्न स्कूल">
+            </div>
+            <div>
+                <label>शहर / जिला:</label>
+                <input type="text" id="prof-city" placeholder="उदाहरण: Pune">
+            </div>
+            <div>
+                <label>माता-पिता / अभिभावक का नाम:</label>
+                <input type="text" id="prof-guardian" placeholder="अभिभावक का नाम">
+            </div>
+            <div>
+                <label>चयनित कोर्स ट्रैक (Course Track):</label>
+                <select id="prof-course">
+                    <option value="Web Design">Web Design (वेब डिज़ाइनिंग)</option>
+                    <option value="AI Coding">AI से Coding Generate करना</option>
+                    <option value="Web Application">Web Application बनाना</option>
+                    <option value="Mobile Application">Mobile Application डेवलपमेंट</option>
+                    <option value="CCTV Installation">CCTV कैमरा इंस्टॉलेशन</option>
+                    <option value="Fire Alarm System">Fire Alarm सिस्टम</option>
+                    <option value="Biometrics System">Biometrics सिस्टम</option>
+                    <option value="LAN Network & Router">LAN Network और Router Configure</option>
+                </select>
+            </div>
+        </div>
+
+        <button type="button" class="btn" id="prof-save-btn" onclick="saveStudentProfile()">प्रोफ़ाइल जानकारी सेव करें</button>
+    </div>
+
+    <!-- Daily Assignment Section -->
+    <div class="panel-card">
+        <h2 class="panel-title" id="daily-task-heading">आज का व्यावहारिक कार्य (Daily Fact-Checking Task)</h2>
+        <p id="daily-task-prompt" style="color: var(--text); margin-top: 0;">आज अपने आस-पास, परिवार या सोशल मीडिया पर चल रही किसी एक ऐसी मान्यता, खबर या अफवाह का विश्लेषण करें जिसे लोग बिना सोचे मान रहे हैं।</p>
+
+        <div id="daily-task-form-area">
+            <textarea id="daily-task-input" rows="4" placeholder="अपना तार्किक विश्लेषण और प्रमाण यहाँ लिखें..."></textarea>
+            <button type="button" class="btn btn-success" id="daily-task-btn" onclick="submitDailyTask()">असाइनमेंट स्थायी रूप से जमा करें (+10 Points)</button>
+        </div>
+
+        <div id="daily-task-done-banner" class="locked-note hidden">
+            ✅ आपने आज का असाइनमेंट सफलतापूर्वक जमा कर दिया है। अगला असाइनमेंट कल खुलेगा।
+        </div>
+
+        <h4 style="margin: 20px 0 8px 0; color: var(--navy);">मेरे पिछले जमा किए गए Tasks</h4>
+        <div id="my-tasks-history"></div>
+    </div>
+
+    <!-- Peer Fact-Check Review Section -->
+    <div class="panel-card">
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+            <h2 class="panel-title" style="margin: 0; border: none; padding: 0;">सहपाठी समीक्षा (Peer Fact-Check Review)</h2>
+            <button type="button" class="btn btn-sm" onclick="loadPeerTasks()">🔄 साथियों के जवाब लोड करें</button>
+        </div>
+        <hr style="border: 0; border-top: 2px solid #e2e8f0; margin: 12px 0 16px 0;">
+        <p style="font-size: 14px; color: var(--muted); margin-top: 0;">अन्य साथियों के तर्कों की जाँच करें और स्पष्ट समीक्षा लिखें (+5 Logic Points प्रति समीक्षा):</p>
+        <div id="peer-tasks-list"></div>
+    </div>
+
+    <!-- Course Lessons & Study Material -->
+    <div class="panel-card">
+        <h2 class="panel-title">कोर्स पाठ और स्टडी मटेरियल (Course Lessons)</h2>
+        <div id="course-lessons-list"></div>
+    </div>
+
+</div>
+
+<script>
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyewTrYSdFgqaZvCkFdwRLOotlEf4OPhfhI7_p30xcFpF9nb_Pd1SQeMshTlQTk7ftOrw/exec";
+    let studentSession = JSON.parse(sessionStorage.getItem("lfa_student_session") || "null");
+
+    async function postStudent(payload) {
+        const res = await fetch(SCRIPT_URL, {
+            method: "POST",
+            body: JSON.stringify(payload)
+        });
+        return await res.json();
+    }
+
+    async function loginStudent() {
+        const idVal = document.getElementById("stu-id-input").value.trim();
+        const codeVal = document.getElementById("stu-code-input").value.trim();
+        const errBox = document.getElementById("stu-login-err");
+        errBox.classList.add("hidden");
+
+        if (!idVal || !codeVal) {
+            errBox.innerText = "कृपया अपना Roll Number / मोबाइल नंबर और गुप्त कोड डालें।";
+            errBox.classList.remove("hidden");
+            return;
+        }
+
+        const btn = document.getElementById("stu-login-btn");
+        btn.disabled = true;
+        btn.innerText = "लॉगिन हो रहा है...";
+
+        try {
+            const data = await postStudent({
+                action: "loginStudent",
+                rollOrPhone: idVal,
+                secretCode: codeVal
+            });
+
+            if (data.status === "success" && data.student) {
+                studentSession = data.student;
+                sessionStorage.setItem("lfa_student_session", JSON.stringify(studentSession));
+                document.getElementById("stu-code-input").value = "";
+                showStudentDashboard();
+            } else {
+                errBox.innerText = data.message || "लॉगिन असफल रहा।";
+                errBox.classList.remove("hidden");
+            }
+        } catch (e) {
+            errBox.innerText = "सर्वर से जुड़ने में समस्या आई।";
+            errBox.classList.remove("hidden");
+        }
+
+        btn.disabled = false;
+        btn.innerText = "पोर्टल खोलें ➔";
+    }
+
+    function logoutStudent() {
+        studentSession = null;
+        sessionStorage.removeItem("lfa_student_session");
+        document.getElementById("student-dashboard-view").classList.add("hidden");
+        document.getElementById("stu-logout-btn").classList.add("hidden");
+        document.getElementById("student-login-view").classList.remove("hidden");
+    }
+
+    async function showStudentDashboard() {
+        if (!studentSession || !studentSession.rollNo) return;
+        document.getElementById("student-login-view").classList.add("hidden");
+        document.getElementById("student-dashboard-view").classList.remove("hidden");
+        document.getElementById("stu-logout-btn").classList.remove("hidden");
+
+        const data = await postStudent({
+            action: "getStudentDashboard",
+            rollNo: studentSession.rollNo
+        });
+
+        if (data.status !== "success") {
+            alert(data.message || "खाता एक्सेस नहीं हो सका।");
+            logoutStudent();
+            return;
+        }
+
+        const s = data.student;
+        studentSession = s;
+        sessionStorage.setItem("lfa_student_session", JSON.stringify(s));
+
+        document.getElementById("stu-disp-name").innerText = s.fullName;
+        document.getElementById("stu-disp-meta").innerText = `Roll No: ${s.rollNo} | मोबाइल: ${s.phone} | कोर्स: ${s.courseTrack || "-"}`;
+        document.getElementById("stu-disp-status").innerText = s.status;
+        document.getElementById("stu-disp-remark").innerText = s.adminRemark ? ("एडमिन नोट: " + s.adminRemark) : "";
+
+        document.getElementById("stu-stat-points").innerText = s.logicPoints || 0;
+        document.getElementById("stu-stat-exam").innerText = (s.examPercent || 0) + "%";
+        document.getElementById("stu-stat-tasks").innerText = (data.myTasks || []).length;
+        document.getElementById("stu-stat-reviews").innerText = data.myReviewsCount || 0;
+
+        // Broadcasts
+        const brdBox = document.getElementById("stu-broadcast-box");
+        const brdList = document.getElementById("stu-broadcast-list");
+        if (data.broadcasts && data.broadcasts.length > 0) {
+            brdBox.classList.remove("hidden");
+            brdList.innerHTML = data.broadcasts.map(b => `
+                <div class="broadcast-item">
+                    <strong>${b.title}</strong> <span style="font-size:12px; color:var(--muted);">(${b.timestamp})</span>
+                    <p style="margin:4px 0 0 0; font-size:14.5px;">${b.message}</p>
+                </div>
+            `).join("");
+        } else {
+            brdBox.classList.add("hidden");
+        }
+
+        // Profile Form
+        document.getElementById("prof-name").value = s.fullName || "";
+        document.getElementById("prof-age").value = s.age || "";
+        document.getElementById("prof-class").value = s.classSchool || "";
+        document.getElementById("prof-city").value = s.city || "";
+        document.getElementById("prof-guardian").value = s.guardianName || "";
+        if (s.courseTrack) {
+            document.getElementById("prof-course").value = s.courseTrack;
+        }
+
+        const isLocked = s.profileLocked === "YES";
+        document.getElementById("stu-profile-lock-banner").classList.toggle("hidden", !isLocked);
+        ["prof-name", "prof-age", "prof-class", "prof-city", "prof-guardian", "prof-course", "prof-save-btn"].forEach(id => {
+            document.getElementById(id).disabled = isLocked;
+        });
+
+        // Daily Task Prompt & Status
+        if (data.dailyTaskTitle) document.getElementById("daily-task-heading").innerText = data.dailyTaskTitle;
+        if (data.dailyTaskPrompt) document.getElementById("daily-task-prompt").innerText = data.dailyTaskPrompt;
+
+        document.getElementById("daily-task-form-area").classList.toggle("hidden", Boolean(data.todayTaskSubmitted));
+        document.getElementById("daily-task-done-banner").classList.toggle("hidden", !data.todayTaskSubmitted);
+
+        // My Tasks History
+        const histBox = document.getElementById("my-tasks-history");
+        if (!data.myTasks || data.myTasks.length === 0) {
+            histBox.innerHTML = "<p style='color:var(--muted); font-size:13.5px;'>अभी तक कोई Task जमा नहीं किया गया।</p>";
+        } else {
+            histBox.innerHTML = data.myTasks.map(t => `
+                <div class="history-card">
+                    <div style="font-size:12px; color:var(--muted);"><strong>${t.taskId}</strong> | ${t.timestamp}</div>
+                    <p style="margin:6px 0 0 0; font-size:14px;">${t.taskAnswer}</p>
+                </div>
+            `).join("");
+        }
+
+        // Lessons
+        const lesBox = document.getElementById("course-lessons-list");
+        if (!data.lessons || data.lessons.length === 0) {
+            lesBox.innerHTML = "<p style='color:var(--muted); font-size:13.5px;'>आपके कोर्स के लिए अभी कोई पाठ उपलब्ध नहीं है।</p>";
+        } else {
+            lesBox.innerHTML = data.lessons.map(l => `
+                <div class="lesson-card">
+                    <strong>${l.lessonTitle}</strong> <span style="font-size:12px; color:var(--navy-mid); font-weight:600;">[${l.resourceType} • ${l.courseTrack}]</span>
+                    ${l.description ? `<p style="margin:4px 0; font-size:13.5px; color:var(--muted);">${l.description}</p>` : ""}
+                    <a href="${l.resourceUrl}" target="_blank" rel="noopener" style="font-size:13.5px; font-weight:600; color:var(--navy-mid);">सामग्री खोलें ↗</a>
+                </div>
+            `).join("");
+        }
+
+        await loadPeerTasks();
+    }
+
+    async function saveStudentProfile() {
+        if (!studentSession) return;
+        const btn = document.getElementById("prof-save-btn");
+        const msgBox = document.getElementById("stu-profile-msg");
+        msgBox.classList.add("hidden");
+        btn.disabled = true;
+        btn.innerText = "सेव हो रहा है...";
+
+        const res = await postStudent({
+            action: "updateStudentProfile",
+            rollNo: studentSession.rollNo,
+            fullName: document.getElementById("prof-name").value.trim(),
+            age: document.getElementById("prof-age").value.trim(),
+            classSchool: document.getElementById("prof-class").value.trim(),
+            city: document.getElementById("prof-city").value.trim(),
+            guardianName: document.getElementById("prof-guardian").value.trim(),
+            courseTrack: document.getElementById("prof-course").value
+        });
+
+        msgBox.classList.remove("hidden");
+        if (res.status === "success") {
+            msgBox.className = "alert-ok";
+            msgBox.innerText = res.message || "प्रोफ़ाइल अपडेट हुई।";
+            await showStudentDashboard();
+        } else {
+            msgBox.className = "alert-err";
+            msgBox.innerText = res.message || "अपडेट नहीं हो सका।";
+        }
+
+        btn.disabled = false;
+        btn.innerText = "प्रोफ़ाइल जानकारी सेव करें";
+    }
+
+    async function submitDailyTask() {
+        if (!studentSession) return;
+        const ans = document.getElementById("daily-task-input").value.trim();
+        if (ans.length < 15) {
+            alert("कृपया कम से कम 15 अक्षरों में स्पष्ट तार्किक विश्लेषण लिखें।");
+            return;
+        }
+
+        const btn = document.getElementById("daily-task-btn");
+        btn.disabled = true;
+        btn.innerText = "जमा हो रहा है...";
+
+        const res = await postStudent({
+            action: "submitTask",
+            rollNo: studentSession.rollNo,
+            studentName: studentSession.fullName,
+            taskAnswer: ans
+        });
+
+        if (res.status === "success" || res.status === "duplicate") {
+            alert(res.message || "असाइनमेंट दर्ज हो गया है!");
+            document.getElementById("daily-task-input").value = "";
+            await showStudentDashboard();
+        } else {
+            alert(res.message || "जमा नहीं हो सका।");
+        }
+
+        btn.disabled = false;
+        btn.innerText = "असाइनमेंट स्थायी रूप से जमा करें (+10 Points)";
+    }
+
+    async function loadPeerTasks() {
+        if (!studentSession) return;
+        const box = document.getElementById("peer-tasks-list");
+        box.innerHTML = "<p style='color:var(--muted);'>साथियों के जवाब लोड हो रहे हैं...</p>";
+
+        const res = await fetch(SCRIPT_URL + "?action=getPeerTasks&rollNo=" + encodeURIComponent(studentSession.rollNo));
+        const data = await res.json();
+        const list = data.tasks || [];
+
+        if (!list.length) {
+            box.innerHTML = "<p style='color:var(--muted);'>अभी किसी अन्य साथी का Task उपलब्ध नहीं है।</p>";
+            return;
+        }
+
+        box.innerHTML = "";
+        list.forEach((t, idx) => {
+            const card = document.createElement("div");
+            card.className = "peer-card";
+            if (t.alreadyReviewedToday) {
+                card.innerHTML = `
+                    <p style="margin-top:0;"><strong>${t.studentName} (${t.rollNo}):</strong> "${t.taskAnswer}"</p>
+                    <div style="color:var(--success); font-weight:600; font-size:13.5px;">✅ आज की समीक्षा जमा हो चुकी है।</div>
+                `;
+            } else {
+                card.innerHTML = `
+                    <p style="margin-top:0;"><strong>${t.studentName} (${t.rollNo}):</strong> "${t.taskAnswer}"</p>
+                    <textarea id="peer-rev-${idx}" rows="2" placeholder="तार्किक जाँच और समीक्षा लिखें..."></textarea>
+                    <button type="button" class="btn btn-sm btn-success" id="peer-btn-${idx}" onclick="submitPeerReview('${t.rollNo}', '${t.studentName.replace(/'/g, "")}', ${idx})">समीक्षा जमा करें (+5 Points)</button>
+                `;
+            }
+            box.appendChild(card);
+        });
+    }
+
+    async function submitPeerReview(targetRoll, targetName, idx) {
+        if (!studentSession) return;
+        const txt = document.getElementById("peer-rev-" + idx).value.trim();
+        if (txt.length < 10) {
+            alert("कृपया कम से कम 10 अक्षरों की समीक्षा लिखें।");
+            return;
+        }
+
+        const btn = document.getElementById("peer-btn-" + idx);
+        btn.disabled = true;
+        btn.innerText = "जमा हो रहा है...";
+
+        const res = await postStudent({
+            action: "submitReview",
+            reviewerRollNo: studentSession.rollNo,
+            reviewerName: studentSession.fullName,
+            targetRollNo: targetRoll,
+            targetName: targetName,
+            reviewText: txt
+        });
+
+        alert(res.message || "समीक्षा दर्ज हो गई।");
+        await showStudentDashboard();
+    }
+
+    if (studentSession && studentSession.rollNo) {
+        showStudentDashboard();
+    }
+</script>
+
+</body>
+</html>
