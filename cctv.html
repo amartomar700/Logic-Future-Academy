@@ -46,6 +46,10 @@
       grid-template-rows: 46px 1fr 165px;
       height: 100vh;
       width: 100vw;
+      transition: grid-template-rows 0.18s ease;
+    }
+    .app-shell.bottom-minimized {
+      grid-template-rows: 46px 1fr 34px;
     }
 
     /* TOP TOOLBAR */
@@ -88,6 +92,17 @@
     .t-btn:hover { border-color: var(--accent-2); background: var(--bg-3); }
     .t-btn.active { background: #075985; border-color: var(--accent-2); color: #fff; font-weight: 600; }
     .t-btn.danger:hover { border-color: var(--err); color: #fca5a5; }
+    .min-btn {
+      background: var(--bg-3);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 1px 7px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      line-height: 1.4;
+    }
+    .min-btn:hover { border-color: var(--accent-2); color: var(--accent-2); }
     .zoom-readout { font-family: var(--font-mono); font-size: 11.5px; color: var(--muted); min-width: 42px; text-align: center; }
 
     /* MAIN WORKBENCH */
@@ -96,7 +111,11 @@
       grid-template-columns: 245px 1fr 310px;
       min-height: 0;
       overflow: hidden;
+      transition: grid-template-columns 0.18s ease;
     }
+    .main-area.left-min { grid-template-columns: 40px 1fr 310px; }
+    .main-area.right-min { grid-template-columns: 245px 1fr 40px; }
+    .main-area.left-min.right-min { grid-template-columns: 40px 1fr 40px; }
 
     .panel {
       background: var(--bg-1);
@@ -122,11 +141,28 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 6px;
+      min-height: 34px;
     }
     .panel-body {
       padding: 8px;
       overflow-y: auto;
       flex: 1;
+    }
+
+    /* Minimized vertical rail for Left / Right panels */
+    .panel.minimized .panel-body,
+    .panel.minimized .right-tabs,
+    .panel.minimized .panel-title-text {
+      display: none !important;
+    }
+    .panel.minimized .panel-header {
+      writing-mode: vertical-rl;
+      transform: rotate(180deg);
+      height: 100%;
+      justify-content: flex-start;
+      padding: 10px 6px;
+      border-bottom: none;
     }
 
     /* LEFT PALETTE */
@@ -362,6 +398,12 @@
       min-height: 0;
       overflow: hidden;
     }
+    .app-shell.bottom-minimized .bottom-dock {
+      grid-template-columns: 1fr;
+    }
+    .app-shell.bottom-minimized .dock-col.dock-collapsible {
+      display: none !important;
+    }
     .dock-col {
       border-right: 1px solid var(--border);
       display: flex;
@@ -473,9 +515,13 @@
     .mobile-nav { display: none; }
     @media (max-width: 860px) {
       .app-shell { grid-template-rows: 46px 1fr 50px; }
-      .main-area { grid-template-columns: 1fr; }
+      .main-area { grid-template-columns: 1fr !important; }
       .bottom-dock { display: none; }
       .panel, .canvas-wrap, .mobile-stage { display: none !important; width: 100%; height: 100%; }
+      .panel.minimized .panel-body,
+      .panel.minimized .right-tabs,
+      .panel.minimized .panel-title-text { display: block !important; }
+      .panel.minimized .panel-header { writing-mode: horizontal-tb; transform: none; height: auto; }
       .mobile-active { display: flex !important; flex-direction: column; }
       .mobile-nav {
         display: flex;
@@ -498,7 +544,7 @@
   </style>
 </head>
 <body>
-<div class="app-shell">
+<div class="app-shell" id="appShell">
   <!-- TOP TOOLBAR -->
   <header class="top-toolbar" role="toolbar" aria-label="CCTV Packet Lab Toolbar">
     <span class="brand-tag">LFA • CCTV PACKET LAB</span>
@@ -530,12 +576,12 @@
   </header>
 
   <!-- MAIN WORKBENCH -->
-  <main class="main-area">
+  <main class="main-area" id="mainArea">
     <!-- LEFT SIDEBAR -->
     <aside class="panel" id="leftPanel" data-mview="devices">
       <div class="panel-header">
-        <span>Devices &amp; Cables</span>
-        <span style="font-size:10.5px;color:var(--muted)">Drag / Tap</span>
+        <span class="panel-title-text">Devices &amp; Cables</span>
+        <button type="button" class="min-btn" id="btnMinLeft" title="Minimise/Restore Devices Box">—</button>
       </div>
       <div class="panel-body">
         <div class="cat-block">
@@ -562,6 +608,7 @@
         <span class="hud-chip" id="hudSelection">Selected: 0</span>
         <span class="hud-chip" id="hudSimState">Sim: Ready</span>
         <button class="t-btn" id="btnPanMode" style="padding:2px 7px;font-size:11px;">✋ Pan Mode</button>
+        <button class="t-btn" id="btnFocusWorkArea" style="padding:2px 7px;font-size:11px;" title="Baaki sab boxes minimise karke Work Area bada karein">⛶ Full Work Area</button>
       </div>
       <div class="viewport" id="viewport">
         <svg class="cables-layer" id="cablesSvg"></svg>
@@ -572,8 +619,9 @@
     <!-- RIGHT INSPECTOR -->
     <aside class="panel panel-right" id="rightPanel" data-mview="config">
       <div class="panel-header">
-        <span>Inspector &amp; Config</span>
-        <span id="inspStatusBadge" style="font-size:11px;color:var(--muted)">--</span>
+        <span class="panel-title-text">Inspector &amp; Config</span>
+        <span class="panel-title-text" id="inspStatusBadge" style="font-size:11px;color:var(--muted)">--</span>
+        <button type="button" class="min-btn" id="btnMinRight" title="Minimise/Restore Inspector Box">—</button>
       </div>
       <div class="right-tabs">
         <button class="r-tab active" data-rtab="props">Properties</button>
@@ -601,19 +649,22 @@
   </main>
 
   <!-- BOTTOM DOCK -->
-  <footer class="bottom-dock">
+  <footer class="bottom-dock" id="bottomDock">
     <div class="dock-col">
       <div class="panel-header">
-        <span>Event Log &amp; Diagnostics</span>
-        <button class="t-btn" id="btnClearLog" style="padding:1px 6px;font-size:10.5px;">Clear</button>
+        <span class="panel-title-text">Event Log &amp; Diagnostics</span>
+        <div style="display:flex;gap:4px">
+          <button class="t-btn" id="btnClearLog" style="padding:1px 6px;font-size:10.5px;">Clear</button>
+          <button type="button" class="min-btn" id="btnMinBottom" title="Minimise/Restore Bottom Dock">—</button>
+        </div>
       </div>
-      <div class="log-list" id="eventLogList"></div>
+      <div class="log-list dock-collapsible" id="eventLogList"></div>
     </div>
-    <div class="dock-col">
+    <div class="dock-col dock-collapsible">
       <div class="panel-header"><span>Simulation Timeline &amp; Health</span></div>
       <div class="log-list" id="simSummaryList"></div>
     </div>
-    <div class="dock-col">
+    <div class="dock-col dock-collapsible">
       <div class="panel-header"><span>Quick Controls</span></div>
       <div class="panel-body" style="display:flex;flex-direction:column;gap:6px;">
         <button class="t-btn" id="btnStepSim">⚡ Run / Refresh Simulation</button>
@@ -643,7 +694,10 @@
   <div class="modal-card">
     <div class="modal-head">
       <span id="modalTitle">Modal</span>
-      <button class="t-btn danger" id="btnCloseModal">✕ Close</button>
+      <div style="display:flex;gap:6px;align-items:center">
+        <button type="button" class="min-btn" id="btnMinModal" title="Minimise/Expand Modal Body">—</button>
+        <button class="t-btn danger" id="btnCloseModal">✕ Close</button>
+      </div>
     </div>
     <div class="modal-body" id="modalBody"></div>
   </div>
@@ -983,13 +1037,13 @@
     cables: [],
     selectedNodeIds: new Set(),
     selectedCableId: null,
-    toolMode: "select", // select | cable | delete
+    toolMode: "select",
     panMode: false,
     simMode: false,
     zoom: 1,
     panX: 0,
     panY: 0,
-    pendingPort: null, // { nodeId, portId }
+    pendingPort: null,
     undoStack: [],
     redoStack: [],
     logs: [],
@@ -1066,7 +1120,6 @@
       return { ok: false, reason: "One of the selected ports is already in use." };
     }
 
-    // Specific CCTV/Network rules
     if (cableType === "BNC") {
       const aIsCam = nA.type.startsWith("hd_") || nA.type === "ptz_cam";
       const bIsCam = nB.type.startsWith("hd_") || nB.type === "ptz_cam";
@@ -1107,7 +1160,6 @@
     if (cableType === "AC_PWR") {
       const aSrc = Boolean(pA.powerSource);
       const bSrc = Boolean(pB.powerSource);
-      // Allow direct mains or UPS AC_OUT -> AC_IN
       if (aSrc && bSrc) return { ok: false, reason: "Cannot link two AC power sources." };
     }
 
@@ -1120,7 +1172,6 @@
     const cableSim = {};
 
     for (const n of state.nodes) {
-      const def = DEVICE_TYPES[n.type];
       nodeSim[n.id] = {
         powered: false,
         powerSource: "NONE",
@@ -1135,13 +1186,12 @@
       };
     }
 
-    // Step 1: Base AC / DC Power distribution
-    // SMPS/PSU/UPS devices have AC or DC outputs; if SMPS has AC_IN connected or mains assumed in lab mode
     for (const n of state.nodes) {
       if (n.type === "smps_12v" || n.type === "psu_5a" || n.type === "psu_10a" || n.type === "ups_dev") {
-        const acInCable = state.cables.find(c => (c.fromNode === n.id && c.fromPort === "AC_IN" || c.toNode === n.id && c.toPort === "AC_IN") ||
-          (c.fromNode === n.id && c.fromPort === "MAINS_IN" || c.toNode === n.id && c.toPort === "MAINS_IN"));
-        // In lab simulator, SMPS/UPS can run on lab power if AC_IN is connected OR if user enabled lab mains (default true for ease, warning if AC cable missing)
+        const acInCable = state.cables.find(c =>
+          (c.fromNode === n.id && (c.fromPort === "AC_IN" || c.fromPort === "MAINS_IN")) ||
+          (c.toNode === n.id && (c.toPort === "AC_IN" || c.toPort === "MAINS_IN"))
+        );
         nodeSim[n.id].powered = true;
         nodeSim[n.id].powerSource = acInCable ? "AC Cable" : "Lab Mains (Unwired AC)";
         if (!acInCable) {
@@ -1150,7 +1200,6 @@
       }
     }
 
-    // Propagate 12V DC power to connected loads
     for (const c of state.cables) {
       if (c.cableType === "DC_12V") {
         const nA = state.nodes.find(x => x.id === c.fromNode);
@@ -1178,7 +1227,6 @@
       }
     }
 
-    // AC power cables (e.g., UPS -> DVR/Switch/Monitor)
     for (const c of state.cables) {
       if (c.cableType === "AC_PWR") {
         const nA = state.nodes.find(x => x.id === c.fromNode);
@@ -1196,13 +1244,11 @@
       }
     }
 
-    // Switches / Recorders / Monitors base power in logical lab if not explicitly DC-cut
     for (const n of state.nodes) {
       const def = DEVICE_TYPES[n.type];
       if (!nodeSim[n.id].powered) {
         const hasDcIn = def.ports.some(p => p.media === "DC_12V");
         if (!hasDcIn || n.type.startsWith("poe_") || n.type === "net_switch" || n.type === "nvr_dev" || def.isMonitor) {
-          // If device has DC_12V port and a DC cable is attached without power, keep unpowered
           const hasAnyDcCable = state.cables.some(c => c.cableType === "DC_12V" && (c.fromNode === n.id || c.toNode === n.id));
           if (!hasAnyDcCable) {
             nodeSim[n.id].powered = true;
@@ -1212,7 +1258,6 @@
       }
     }
 
-    // Step 2: PoE Switch & NVR PoE power negotiation over RJ45
     let poeLinks = 0;
     for (const c of state.cables) {
       if (c.cableType === "RJ45") {
@@ -1251,7 +1296,6 @@
       }
     }
 
-    // Step 3: HDD & Monitor links
     let recordingEnabled = false;
     for (const c of state.cables) {
       const nA = state.nodes.find(x => x.id === c.fromNode);
@@ -1281,7 +1325,6 @@
       }
     }
 
-    // Step 4: Camera -> Recorder -> Monitor video paths
     const liveFeeds = [];
     const recorders = state.nodes.filter(n => n.type.startsWith("dvr_") || n.type === "nvr_dev" || n.type === "xvr_dev");
     const cameras = state.nodes.filter(n => DEVICE_TYPES[n.type]?.category === "CCTV Cameras");
@@ -1293,11 +1336,9 @@
         continue;
       }
 
-      // Check direct or switched path to a recorder
       let reachedRec = null;
       for (const rec of recorders) {
         if (!nodeSim[rec.id].powered) continue;
-        // Direct BNC or RJ45
         const direct = state.cables.some(c =>
           (c.cableType === "BNC" || c.cableType === "RJ45") &&
           ((c.fromNode === cam.id && c.toNode === rec.id) || (c.toNode === cam.id && c.fromNode === rec.id)) &&
@@ -1305,7 +1346,6 @@
         );
         if (direct) { reachedRec = rec; break; }
 
-        // Camera -> Switch -> Recorder (via RJ45)
         if (cam.type.startsWith("ip_") || cam.type === "wifi_cam" || cam.type === "ptz_cam") {
           const camToSw = state.cables.filter(c => c.cableType === "RJ45" && (c.fromNode === cam.id || c.toNode === cam.id) && cableSim[c.id]?.active);
           for (const l1 of camToSw) {
@@ -1325,7 +1365,6 @@
       }
 
       if (cam.type.startsWith("ip_") && reachedRec.type === "nvr_dev") {
-        // Verify IP subnet compatibility
         const camSub = (cam.cfg.subnet || "255.255.255.0").trim();
         const nvrSub = (reachedRec.cfg.subnet || "255.255.255.0").trim();
         if (camSub !== nvrSub) {
@@ -1352,7 +1391,6 @@
       }
     }
 
-    // Assign final status badges
     for (const n of state.nodes) {
       const ns = nodeSim[n.id];
       if (!ns.powered) {
@@ -1512,7 +1550,6 @@
         <div class="node-ports">${portsHtml}</div>
       `;
 
-      // Dragging node
       card.addEventListener("mousedown", (e) => {
         if (e.target.classList.contains("port-pin")) return;
         e.stopPropagation();
@@ -1531,7 +1568,6 @@
         renderAll();
       });
 
-      // Touch drag node
       card.addEventListener("touchstart", (e) => {
         if (e.target.classList.contains("port-pin")) return;
         if (state.toolMode === "delete") {
@@ -1548,12 +1584,15 @@
       card.addEventListener("dblclick", (e) => {
         e.stopPropagation();
         state.selectedNodeIds = new Set([n.id]);
+        const rightPanel = document.getElementById("rightPanel");
+        if (rightPanel.classList.contains("minimized")) {
+          toggleRightMinimize(false);
+        }
         activeRightTab = "config";
         syncRightTabs();
         renderAll();
       });
 
-      // Port clicks
       card.querySelectorAll(".port-pin").forEach(pin => {
         pin.addEventListener("click", (e) => {
           e.stopPropagation();
@@ -1670,7 +1709,6 @@
     const startY = e.clientY;
     const origCoords = new Map();
     const moveSet = new Set(state.selectedNodeIds);
-    // Include grouped members
     const anchor = state.nodes.find(x => x.id === anchorId);
     if (anchor?.groupId) {
       state.nodes.forEach(x => { if (x.groupId === anchor.groupId) moveSet.add(x.id); });
@@ -1847,6 +1885,56 @@
     const vp = document.getElementById("viewport");
     vp.style.transform = `translate(${state.panX}px, ${state.panY}px) scale(${state.zoom})`;
   }
+
+  /* ---------------- INDIVIDUAL MINIMISE CONTROLS ---------------- */
+  function toggleLeftMinimize(forceState) {
+    const panel = document.getElementById("leftPanel");
+    const mainArea = document.getElementById("mainArea");
+    const btn = document.getElementById("btnMinLeft");
+    const nextMin = typeof forceState === "boolean" ? forceState : !panel.classList.contains("minimized");
+    panel.classList.toggle("minimized", nextMin);
+    mainArea.classList.toggle("left-min", nextMin);
+    btn.textContent = nextMin ? "+" : "—";
+    btn.title = nextMin ? "Restore Devices Box" : "Minimise Devices Box";
+    renderCables(runSimulation());
+  }
+
+  function toggleRightMinimize(forceState) {
+    const panel = document.getElementById("rightPanel");
+    const mainArea = document.getElementById("mainArea");
+    const btn = document.getElementById("btnMinRight");
+    const nextMin = typeof forceState === "boolean" ? forceState : !panel.classList.contains("minimized");
+    panel.classList.toggle("minimized", nextMin);
+    mainArea.classList.toggle("right-min", nextMin);
+    btn.textContent = nextMin ? "+" : "—";
+    btn.title = nextMin ? "Restore Inspector Box" : "Minimise Inspector Box";
+    renderCables(runSimulation());
+  }
+
+  function toggleBottomMinimize(forceState) {
+    const shell = document.getElementById("appShell");
+    const btn = document.getElementById("btnMinBottom");
+    const nextMin = typeof forceState === "boolean" ? forceState : !shell.classList.contains("bottom-minimized");
+    shell.classList.toggle("bottom-minimized", nextMin);
+    btn.textContent = nextMin ? "+" : "—";
+    btn.title = nextMin ? "Restore Bottom Dock" : "Minimise Bottom Dock";
+    renderCables(runSimulation());
+  }
+
+  document.getElementById("btnMinLeft").addEventListener("click", () => toggleLeftMinimize());
+  document.getElementById("btnMinRight").addEventListener("click", () => toggleRightMinimize());
+  document.getElementById("btnMinBottom").addEventListener("click", () => toggleBottomMinimize());
+
+  document.getElementById("btnFocusWorkArea").addEventListener("click", () => {
+    const leftMin = document.getElementById("leftPanel").classList.contains("minimized");
+    const rightMin = document.getElementById("rightPanel").classList.contains("minimized");
+    const botMin = document.getElementById("appShell").classList.contains("bottom-minimized");
+    const allMin = leftMin && rightMin && botMin;
+    toggleLeftMinimize(!allMin);
+    toggleRightMinimize(!allMin);
+    toggleBottomMinimize(!allMin);
+    addLog(allMin ? "All panels restored." : "Focused Work Area (other boxes minimised).", "info");
+  });
 
   /* ---------------- 8. LIVE SIMULATED MONITOR ---------------- */
   function openMonitorModal() {
@@ -2138,9 +2226,17 @@
   function openModal(title, renderFn) {
     document.getElementById("modalTitle").textContent = title;
     const body = document.getElementById("modalBody");
+    body.style.display = "block";
+    document.getElementById("btnMinModal").textContent = "—";
     renderFn(body);
     document.getElementById("modalBackdrop").classList.add("open");
   }
+  document.getElementById("btnMinModal").addEventListener("click", (e) => {
+    const body = document.getElementById("modalBody");
+    const isHidden = body.style.display === "none";
+    body.style.display = isHidden ? "block" : "none";
+    e.target.textContent = isHidden ? "—" : "+";
+  });
   document.getElementById("btnCloseModal").addEventListener("click", () => {
     document.getElementById("modalBackdrop").classList.remove("open");
   });
@@ -2251,7 +2347,6 @@
   document.getElementById("btnStepSim").addEventListener("click", () => { addLog("Simulation evaluated.", "info"); renderAll(); });
   document.getElementById("btnClearLog").addEventListener("click", () => { state.logs = []; renderLogs(); });
 
-  // Drop onto canvas
   const centerCanvas = document.getElementById("centerCanvas");
   centerCanvas.addEventListener("dragover", (e) => e.preventDefault());
   centerCanvas.addEventListener("drop", (e) => {
@@ -2264,7 +2359,6 @@
     createNode(dtype, x - 74, y - 35);
   });
 
-  // Pan workspace
   let isPanning = false, panStart = { x: 0, y: 0 };
   document.getElementById("btnPanMode").addEventListener("click", (e) => {
     state.panMode = !state.panMode;
@@ -2290,7 +2384,6 @@
   });
   window.addEventListener("mouseup", () => { isPanning = false; });
 
-  // Mobile nav
   document.getElementById("mViewSelect").addEventListener("change", (e) => applyMobileView(e.target.value));
   document.getElementById("mPrevBtn").addEventListener("click", () => {
     const idx = MOBILE_ORDER.indexOf(currentMobileView);
@@ -2301,7 +2394,6 @@
     applyMobileView(MOBILE_ORDER[(idx + 1) % MOBILE_ORDER.length]);
   });
 
-  // Sample Starter Topology
   function loadStarterDemo() {
     state.nodes = [];
     state.cables = [];
@@ -2327,7 +2419,6 @@
     renderAll();
   });
 
-  // Init
   buildPalette();
   try {
     const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
