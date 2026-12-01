@@ -4,15 +4,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Logic Future Academy | तर्क, तकनीकी कौशल और सत्य-अन्वेषण संस्थान</title>
-    
-    <!-- Favicon & App Icons -->
+
     <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
     <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
     <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
     <link rel="shortcut icon" href="favicon.ico">
     <link rel="manifest" href="site.webmanifest">
 
-    <!-- Academic Typography -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Noto+Serif+Devanagari:wght@600;700&display=swap" rel="stylesheet">
@@ -47,7 +45,9 @@
             line-height: 1.75;
         }
 
-        /* 1. Top Notice Bar */
+        .hidden { display: none !important; }
+
+        /* Top Notice Bar */
         .top-notice-bar {
             background: var(--navy-dark);
             color: #e2e8f0;
@@ -74,7 +74,7 @@
             font-size: 12px;
         }
 
-        /* 2. Main Institutional Header */
+        /* Header */
         .academic-header {
             background: var(--navy);
             color: #ffffff;
@@ -101,8 +101,8 @@
             cursor: pointer;
         }
         .brand-logo-img {
-            width: 56px;
-            height: 56px;
+            width: 54px;
+            height: 54px;
             border-radius: 10px;
             border: 2px solid var(--gold-light);
             background: var(--navy-dark);
@@ -110,55 +110,51 @@
         }
         .brand-title {
             font-family: 'Noto Serif Devanagari', serif;
-            font-size: 23px;
+            font-size: 22px;
             font-weight: 700;
-            letter-spacing: 0.5px;
             margin: 0;
             color: #ffffff;
         }
         .brand-subtitle {
-            font-size: 13px;
+            font-size: 12.5px;
             color: var(--gold-light);
             margin: 2px 0 0 0;
-            font-weight: 500;
         }
         .nav-links {
             display: flex;
-            gap: 14px;
+            gap: 12px;
             flex-wrap: wrap;
             font-size: 14px;
             align-items: center;
         }
-        .nav-links a, .nav-login-btn {
+        .nav-links a {
             color: #e2e8f0;
             text-decoration: none;
             font-weight: 500;
             padding: 6px 10px;
             border-radius: 5px;
-            transition: 0.2s;
-            cursor: pointer;
         }
         .nav-links a:hover {
             color: var(--gold-light);
             background: rgba(255,255,255,0.08);
         }
-        .nav-login-btn {
+        .nav-portal-link {
             background: var(--gold);
-            color: #ffffff;
-            border: none;
-            font-weight: 600;
+            color: #ffffff !important;
+            font-weight: 600 !important;
+            padding: 7px 13px !important;
+            border-radius: 6px;
         }
-        .nav-login-btn:hover {
-            background: #b45309;
+        .nav-portal-link:hover {
+            background: #b45309 !important;
         }
 
-        /* 3. Hero Banner */
+        /* Hero */
         .hero-section {
             background: linear-gradient(135deg, #0f294a 0%, #1e3a8a 100%);
             color: #ffffff;
             padding: 45px 20px;
             text-align: center;
-            border-bottom: 1px solid #cbd5e1;
         }
         .hero-inner {
             max-width: 840px;
@@ -172,13 +168,11 @@
             font-weight: 700;
             padding: 5px 15px;
             border-radius: 4px;
-            letter-spacing: 0.5px;
             margin-bottom: 14px;
         }
         .hero-inner h2 {
             font-family: 'Noto Serif Devanagari', serif;
-            font-size: 29px;
-            color: #ffffff;
+            font-size: 28px;
             margin: 0 0 14px 0;
             line-height: 1.4;
         }
@@ -189,7 +183,6 @@
             max-width: 720px;
         }
 
-        /* 4. Main Content Wrapper */
         .main-wrapper {
             max-width: 1040px;
             margin: 35px auto;
@@ -206,14 +199,12 @@
         .section-heading {
             font-family: 'Noto Serif Devanagari', serif;
             color: var(--navy);
-            font-size: 23px;
-            margin-top: 0;
-            margin-bottom: 20px;
+            font-size: 22px;
+            margin: 0 0 20px 0;
             padding-bottom: 10px;
             border-bottom: 2px solid #e2e8f0;
         }
 
-        /* Pillars Grid */
         .pillars-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
@@ -226,7 +217,6 @@
             border-top: 4px solid var(--navy);
             padding: 22px;
             border-radius: 8px;
-            box-shadow: 0 4px 12px rgba(15, 41, 74, 0.04);
         }
         .pillar-card h3 {
             font-family: 'Noto Serif Devanagari', serif;
@@ -240,7 +230,6 @@
             color: var(--text-muted);
         }
 
-        /* Courses Grid */
         .course-category-title {
             background: #eff6ff;
             color: var(--navy);
@@ -264,12 +253,6 @@
             display: flex;
             flex-direction: column;
             justify-content: space-between;
-            transition: 0.2s;
-        }
-        .course-card:hover {
-            border-color: var(--navy);
-            transform: translateY(-2px);
-            box-shadow: 0 6px 15px rgba(15, 41, 74, 0.08);
         }
         .course-tag {
             display: inline-block;
@@ -299,7 +282,6 @@
             text-decoration: none;
         }
 
-        /* Curriculum Roadmap */
         .step-row {
             display: flex;
             gap: 16px;
@@ -320,14 +302,12 @@
             margin-top: 3px;
         }
 
-        /* Admission Charter Box */
         .charter-card {
             background: var(--paper);
             border: 2px solid var(--navy);
             padding: 32px;
             border-radius: 10px;
             margin-bottom: 35px;
-            box-shadow: 0 10px 30px rgba(15, 41, 74, 0.08);
         }
         .warning-strip {
             background: #fef2f2;
@@ -392,7 +372,6 @@
             cursor: pointer;
         }
 
-        /* Buttons */
         .btn-group {
             display: flex;
             gap: 15px;
@@ -402,12 +381,13 @@
             background: var(--navy);
             color: #ffffff;
             border: 2px solid var(--navy);
-            padding: 13px 26px;
+            padding: 12px 24px;
             border-radius: 6px;
-            font-size: 15.5px;
+            font-size: 15px;
             font-weight: 600;
             cursor: pointer;
-            transition: 0.2s;
+            text-decoration: none;
+            display: inline-block;
         }
         .btn-primary:hover:not(:disabled) {
             background: var(--navy-mid);
@@ -422,18 +402,13 @@
             background: transparent;
             color: var(--danger);
             border: 2px solid #fca5a5;
-            padding: 13px 22px;
+            padding: 12px 20px;
             border-radius: 6px;
             font-size: 15px;
             font-weight: 600;
             cursor: pointer;
         }
-        .btn-outline:hover {
-            background: #fef2f2;
-            border-color: var(--danger);
-        }
 
-        /* Two Column Layout */
         .two-col-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
@@ -456,15 +431,12 @@
             color: var(--navy);
             font-weight: 600;
             background: #f8fafc;
-            transition: 0.2s;
         }
         .social-btn:hover {
             background: var(--navy);
             color: #ffffff;
-            border-color: var(--navy);
         }
 
-        /* Form Inputs */
         input[type="text"], input[type="tel"], input[type="password"], select, textarea {
             width: 100%;
             padding: 12px 14px;
@@ -476,45 +448,21 @@
             resize: vertical;
             background: #ffffff;
         }
-        input:read-only, textarea:read-only {
-            background: #e2e8f0;
-            color: #334155;
-            font-weight: 600;
-            cursor: not-allowed;
-        }
-        input:focus:not(:read-only), select:focus, textarea:focus:not(:read-only) {
-            outline: none;
-            border-color: var(--navy);
-        }
 
-        /* Containers */
-        .assessment-container {
-            max-width: 840px;
+        .assessment-container, .auth-box {
+            max-width: 820px;
             margin: 30px auto;
             background: var(--paper);
-            padding: 35px;
+            padding: 32px;
             border-radius: 10px;
             border: 1px solid #cbd5e1;
             box-shadow: 0 8px 25px rgba(15, 41, 74, 0.08);
         }
         .auth-box {
-            max-width: 540px;
-            margin: 40px auto;
-            background: var(--paper);
-            padding: 32px;
-            border-radius: 10px;
+            max-width: 500px;
             border: 2px solid var(--navy);
-            box-shadow: 0 10px 30px rgba(15, 41, 74, 0.1);
         }
-        .admin-created-card {
-            background: #f0fdf4;
-            border: 1.5px solid #86efac;
-            color: #14532d;
-            padding: 14px 16px;
-            border-radius: 8px;
-            margin-top: 14px;
-            font-size: 14.5px;
-        }
+
         .quiz-parent-reminder {
             background: #fffbeb;
             border: 1px solid #fcd34d;
@@ -523,7 +471,6 @@
             border-radius: 6px;
             font-size: 13.5px;
             margin-bottom: 15px;
-            font-weight: 500;
         }
         .progress-bar {
             width: 100%;
@@ -541,9 +488,8 @@
         }
         .case-study-box {
             background: #f8fafc;
-            border-left: 4px solid var(--navy);
             border: 1px solid #e2e8f0;
-            border-left-width: 4px;
+            border-left: 4px solid var(--navy);
             padding: 18px;
             border-radius: 6px;
             margin-bottom: 20px;
@@ -570,7 +516,6 @@
             cursor: pointer;
             font-size: 16px;
             color: var(--text-main);
-            transition: 0.2s;
         }
         .option-btn:hover:not(:disabled) {
             border-color: var(--navy);
@@ -606,7 +551,6 @@
             border: 1px solid #fca5a5;
         }
 
-        /* Result & Cooldown Cards */
         .score-summary-grid {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
@@ -623,7 +567,6 @@
             font-size: 28px;
             font-weight: 700;
             display: block;
-            line-height: 1.2;
         }
         .score-box .lbl {
             font-size: 13px;
@@ -640,7 +583,7 @@
             margin: 15px 0;
         }
         .countdown-timer {
-            font-size: 22px;
+            font-size: 20px;
             font-weight: 700;
             background: #ffffff;
             color: var(--navy);
@@ -651,38 +594,6 @@
             margin-top: 10px;
         }
 
-        .student-id-card {
-            background: linear-gradient(135deg, #0f294a 0%, #1e3a8a 100%);
-            color: #ffffff;
-            padding: 18px 22px;
-            border-radius: 8px;
-            margin-bottom: 22px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 12px;
-            border-left: 5px solid var(--gold);
-        }
-        .locked-banner {
-            background: #f0fdf4;
-            border: 1.5px solid #86efac;
-            color: #166534;
-            padding: 14px;
-            border-radius: 8px;
-            margin-top: 10px;
-            font-weight: 600;
-        }
-        .peer-card {
-            border: 1px solid #cbd5e1;
-            padding: 18px;
-            border-radius: 8px;
-            margin-top: 16px;
-            background: #f8fafc;
-        }
-        .hidden { display: none !important; }
-
-        /* Institutional Footer */
         .academic-footer {
             background: var(--navy-dark);
             color: #cbd5e1;
@@ -701,7 +612,7 @@
         }
         @media (max-width: 720px) {
             .hero-inner h2 { font-size: 23px; }
-            .brand-title { font-size: 20px; }
+            .brand-title { font-size: 19px; }
             .charter-card, .section-block, .assessment-container, .auth-box { padding: 20px; }
             .score-summary-grid { grid-template-columns: 1fr; }
         }
@@ -712,12 +623,12 @@
 <!-- Top Academic Strip -->
 <div class="top-notice-bar">
     <div class="top-notice-inner">
-        <span>📜 सत्यमेव जयते | केवल 10 से 16 वर्ष के बच्चों के लिए तार्किक एवं तकनीकी कौशल केंद्र</span>
-        <span class="status-pill">● आयु सीमा: 10–16 वर्ष | 50 प्रश्न | उत्तीर्णांक: 85%</span>
+        <span id="live-academy-notice">📜 सत्यमेव जयते | केवल 10 से 16 वर्ष के बच्चों के लिए तार्किक एवं तकनीकी कौशल केंद्र</span>
+        <span class="status-pill" id="live-exam-pill">● आयु सीमा: 10–16 वर्ष | 50 प्रश्न | उत्तीर्णांक: 85%</span>
     </div>
 </div>
 
-<!-- Main Institutional Header -->
+<!-- Header -->
 <header class="academic-header">
     <div class="header-inner">
         <div class="brand-box" onclick="backToHome()">
@@ -727,37 +638,31 @@
                 <p class="brand-subtitle">तर्क, विवेक और आधुनिक तकनीकी प्रशिक्षण संस्थान</p>
             </div>
         </div>
-        <nav class="nav-links" id="main-nav">
+        <nav class="nav-links">
             <a href="#about-academy">परिचय</a>
             <a href="#courses-section">कोर्सेज</a>
             <a href="#admission-charter">प्रवेश परीक्षा</a>
-            <a href="#feedback-contact">फीडबैक व संपर्क</a>
-            <button class="nav-login-btn" onclick="openLoginView()">🔐 छात्र लॉगिन</button>
+            <a href="#feedback-contact">फीडबैक</a>
+            <a href="student.html" class="nav-portal-link">🎓 छात्र पोर्टल</a>
         </nav>
     </div>
 </header>
 
-<!-- ========================================================= -->
-<!-- VIEW 1: FULL ACADEMIC MAIN PAGE                           -->
-<!-- ========================================================= -->
+<!-- VIEW 1: LANDING PAGE -->
 <div id="landing-page">
-    
-    <!-- Hero Section -->
     <section class="hero-section">
         <div class="hero-inner">
-            <span class="hero-tag">👦👧 केवल 10 से 16 वर्ष के बच्चों के लिए विशेष प्रवेश परीक्षा (50 प्रश्न)</span>
+            <span class="hero-tag">👦👧 केवल 10 से 16 वर्ष के बच्चों के लिए विशेष प्रवेश परीक्षा</span>
             <h2>अंधविश्वास और भीड़ की सोच से बाहर निकलकर, तर्क और आधुनिक कौशल से अपना भविष्य बनाएं</h2>
-            <p>Logic Future Academy में हम पहले 10–16 वर्ष के बच्चों की स्वतंत्र तार्किक सोच (Logical Thinking) की 50 प्रश्नों की परीक्षा लेते हैं, और 85% से अधिक अंक लाने पर उन्हें IT, AI कोडिंग, नेटवर्किंग और सिक्योरिटी सिस्टम्स जैसे वास्तविक कौशल सिखाते हैं।</p>
+            <p>Logic Future Academy में हम पहले 10–16 वर्ष के बच्चों की स्वतंत्र तार्किक सोच की परीक्षा लेते हैं, और 85% से अधिक अंक लाने पर उन्हें IT, AI कोडिंग, वेब/ऐप डेवलपमेंट, नेटवर्किंग और सिक्योरिटी सिस्टम्स सिखाते हैं।</p>
             <div style="display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;">
-                <a href="#admission-charter" class="btn-primary" style="background: var(--gold); border-color: var(--gold); text-decoration: none;">नया प्रवेश (50 प्रश्न परीक्षा) ↓</a>
-                <button onclick="openLoginView()" class="btn-primary" style="background: rgba(255,255,255,0.12); border-color: #ffffff;">पहले से पंजीकृत छात्र लॉगिन ➔</button>
+                <a href="#admission-charter" class="btn-primary" style="background: var(--gold); border-color: var(--gold);">नया प्रवेश (प्रवेश परीक्षा दें) ↓</a>
+                <a href="student.html" class="btn-primary" style="background: rgba(255,255,255,0.12); border-color: #ffffff;">पंजीकृत छात्र पोर्टल ➔</a>
             </div>
         </div>
     </section>
 
     <div class="main-wrapper">
-        
-        <!-- 3 Academic Pillars -->
         <div id="about-academy" class="pillars-grid">
             <div class="pillar-card">
                 <h3>1. तार्किक विश्लेषण (Logical Inquiry)</h3>
@@ -773,10 +678,10 @@
             </div>
         </div>
 
-        <!-- COURSES & SKILL TRAINING CATALOG -->
+        <!-- COURSES CATALOG -->
         <section id="courses-section" class="section-block">
             <h2 class="section-heading">अकादमी के प्रमुख पाठ्यक्रम (Courses & Technical Modules)</h2>
-            <p style="color: var(--text-muted); margin-top: 0;">सभी तकनीकी कोर्सेज में प्रवेश पाने के लिए पहले 50 प्रश्नों की तार्किक योग्यता परीक्षा में कम से कम <strong>85% अंक</strong> लाना अनिवार्य है।</p>
+            <p style="color: var(--text-muted); margin-top: 0;">सभी तकनीकी कोर्सेज में प्रवेश पाने के लिए पहले तार्किक योग्यता परीक्षा में कम से कम <strong>85% अंक</strong> लाना अनिवार्य है।</p>
 
             <div class="course-category-title">💻 विभाग 1: IT, AI कोडिंग और सॉफ्टवेयर डेवलपमेंट</div>
             <div class="courses-grid">
@@ -788,7 +693,6 @@
                     </div>
                     <a href="#admission-charter" class="course-link">प्रवेश परीक्षा दें ➔</a>
                 </div>
-
                 <div class="course-card">
                     <div>
                         <span class="course-tag">AI Coding</span>
@@ -797,7 +701,6 @@
                     </div>
                     <a href="#admission-charter" class="course-link">प्रवेश परीक्षा दें ➔</a>
                 </div>
-
                 <div class="course-card">
                     <div>
                         <span class="course-tag">Web Apps</span>
@@ -806,7 +709,6 @@
                     </div>
                     <a href="#admission-charter" class="course-link">प्रवेश परीक्षा दें ➔</a>
                 </div>
-
                 <div class="course-card">
                     <div>
                         <span class="course-tag">App Dev</span>
@@ -827,7 +729,6 @@
                     </div>
                     <a href="#admission-charter" class="course-link">प्रवेश परीक्षा दें ➔</a>
                 </div>
-
                 <div class="course-card">
                     <div>
                         <span class="course-tag">Safety System</span>
@@ -836,7 +737,6 @@
                     </div>
                     <a href="#admission-charter" class="course-link">प्रवेश परीक्षा दें ➔</a>
                 </div>
-
                 <div class="course-card">
                     <div>
                         <span class="course-tag">Access Control</span>
@@ -845,7 +745,6 @@
                     </div>
                     <a href="#admission-charter" class="course-link">प्रवेश परीक्षा दें ➔</a>
                 </div>
-
                 <div class="course-card">
                     <div>
                         <span class="course-tag">Networking</span>
@@ -857,72 +756,68 @@
             </div>
         </section>
 
-        <!-- Curriculum Structure -->
+        <!-- 3 STEPS -->
         <section id="curriculum" class="section-block">
             <h2 class="section-heading">प्रशिक्षण एवं चयन प्रक्रिया (3 चरण)</h2>
             <div class="step-row">
                 <div class="step-badge">01</div>
                 <div>
-                    <strong>चरण 1: प्रवेश योग्यता मूल्यांकन (केवल 10–16 वर्ष के बच्चों के लिए | 50 प्रश्न | 85% अनिवार्य)</strong>
-                    <p style="margin: 2px 0 0 0; color: var(--text-muted); font-size: 15px;">प्रश्न बैंक से हर बच्चे को अलग-अलग 50 रैंडम प्रश्न मिलेंगे। माता-पिता केवल प्रश्न समझा सकते हैं, उत्तर बच्चा खुद अपनी समझ से देगा। 85% से कम अंक आने पर 7 दिनों के बाद ही पुनः परीक्षा दी जा सकेगी।</p>
+                    <strong>चरण 1: प्रवेश योग्यता मूल्यांकन (10–16 वर्ष | 85% अनिवार्य)</strong>
+                    <p style="margin: 2px 0 0 0; color: var(--text-muted); font-size: 15px;">माता-पिता केवल प्रश्न समझा सकते हैं, उत्तर बच्चा खुद अपनी समझ से देगा। 85% से कम अंक आने पर प्रतीक्षा अवधि (7 दिन) लागू होगी।</p>
                 </div>
             </div>
             <div class="step-row">
                 <div class="step-badge">02</div>
                 <div>
-                    <strong>चरण 2: एकल छात्र ID एवं सुरक्षित पंजीकरण (1 Phone = 1 Account)</strong>
-                    <p style="margin: 2px 0 0 0; color: var(--text-muted); font-size: 15px;">85% या अधिक अंक लाने पर छात्र अपने मोबाइल नंबर और गुप्त कोड से अपनी स्थायी छात्र ID बनाएगा, ताकि कोई फेक अकाउंट न बन सके।</p>
+                    <strong>चरण 2: छात्र Roll Number एवं सुरक्षित पंजीकरण</strong>
+                    <p style="margin: 2px 0 0 0; color: var(--text-muted); font-size: 15px;">85% या अधिक अंक लाने पर छात्र का Roll No (जैसे LFA-1001) और गुप्त कोड बनेगा, जिससे वह छात्र पोर्टल में प्रवेश करेगा।</p>
                 </div>
             </div>
             <div class="step-row" style="margin-bottom: 0;">
                 <div class="step-badge">03</div>
                 <div>
-                    <strong>चरण 3: दैनिक असाइनमेंट और सहपाठी समीक्षा (Daily Task & Peer Fact-Check)</strong>
-                    <p style="margin: 2px 0 0 0; color: var(--text-muted); font-size: 15px;">प्रत्येक छात्र दिन में केवल एक बार अपना असाइनमेंट जमा करेगा और अपने बाकी साथियों के तर्कों की निष्पक्ष जांच करेगा।</p>
+                    <strong>चरण 3: दैनिक कार्य, सहपाठी समीक्षा और कोर्स प्रशिक्षण</strong>
+                    <p style="margin: 2px 0 0 0; color: var(--text-muted); font-size: 15px;">छात्र पोर्टल पर दैनिक Fact-Checking कार्य, Peer Review और चयनित कोर्स के पाठ पूरे किए जाएंगे।</p>
                 </div>
             </div>
         </section>
 
-        <!-- STRICT ADMISSION CHARTER (ENTRY GATE) -->
+        <!-- ADMISSION CHARTER -->
         <section id="admission-charter" class="charter-card">
             <h2 class="section-heading">प्रवेश घोषणापत्र एवं अनिवार्य शर्तें (Admission Charter)</h2>
-            
-            <!-- Special Age & Parent Instruction Box -->
+
             <div class="age-parent-notice">
                 <h4>👨‍👩‍👧‍👦 माता-पिता और विद्यार्थियों के लिए विशेष निर्देश (आयु: 10 से 16 वर्ष)</h4>
-                <p><strong>यह परीक्षा केवल 10 से 16 साल के बच्चों के लिए है।</strong> माता-पिता या अभिभावक बच्चों को केवल प्रश्न की भाषा या परिस्थिति समझा सकते हैं—<strong>उत्तर देना पूरी तरह बच्चे का अपना काम है।</strong> कृपया उनकी अपनी समझ और स्वतंत्र सोच से ही उत्तर देने दें, उनकी जगह खुद उत्तर न चुनें।</p>
+                <p><strong>यह परीक्षा केवल 10 से 16 साल के बच्चों के लिए है।</strong> माता-पिता या अभिभावक बच्चों को केवल प्रश्न समझा सकते हैं—<strong>उत्तर देना पूरी तरह बच्चे का अपना काम है।</strong></p>
             </div>
 
             <div class="warning-strip">
                 <h3>⚠️ प्रवेश करने से पहले खुद को तैयार कर लें</h3>
-                <p style="margin: 0; font-size: 15px;">यह कोई सामान्य वेबसाइट या टाइमपास प्लेटफॉर्म नहीं है। आगे बढ़ने से पहले नीचे लिखी हर शर्त को ध्यान से पढ़ें:</p>
+                <p style="margin: 0; font-size: 15px;">आगे बढ़ने से पहले नीचे लिखी हर शर्त को ध्यान से पढ़ें:</p>
             </div>
 
             <ol class="manifesto-list">
-                <li><strong>केवल 10–16 वर्ष के बच्चों की स्वतंत्र सोच के लिए:</strong> यह मूल्यांकन केवल 10 से 16 वर्ष की आयु के बच्चों के लिए बनाया गया है। माता-पिता केवल प्रश्न समझाएं; सही या गलत विकल्प का चुनाव बच्चे को स्वयं अपनी बुद्धि से करने दें।</li>
-                <li><strong>85% उत्तीर्णांक एवं 7-दिन का नियम:</strong> 50 रैंडम प्रश्नों की परीक्षा में कम से कम <strong>85% (43 सही उत्तर)</strong> देना अनिवार्य है। यदि स्कोर 85% से कम रहता है, तो पोर्टल <strong>7 दिनों के लिए लॉक</strong> हो जाएगा ताकि बच्चा अपनी सोच और अध्ययन पर काम कर सके।</li>
-                <li><strong>पाखंड और अंधविश्वास से दूरी:</strong> यह पोर्टल सिर्फ उनके लिए है जो सही फैसले लेना जानते हैं और अपना भविष्य बनाना चाहते हैं। समाज में चल रहे पाखंड और अंधविश्वास को छोड़कर ही यहाँ आएं।</li>
-                <li><strong>पहले परीक्षा, फिर मार्गदर्शन:</strong> पहले हम यह जांचेंगे कि बच्चे की अपनी सोच कैसी है। इस पड़ाव को पार करने के बाद ही हम उन्हें सिखाएंगे और बताएंगे कि वे अपना भविष्य कैसे बना सकते हैं।</li>
-                <li><strong>आत्म-निर्भर समझ:</strong> इस प्रक्रिया से गुजरने के बाद बच्चा खुद इस सच के करीब होगा कि उसे अपने जीवन में क्या करना है—किसी के सहारे की जरूरत नहीं पड़ेगी।</li>
+                <li><strong>केवल 10–16 वर्ष के बच्चों की स्वतंत्र सोच के लिए:</strong> विकल्प का चुनाव बच्चे को स्वयं अपनी समझ से करने दें।</li>
+                <li><strong>85% उत्तीर्णांक एवं प्रतीक्षा नियम:</strong> उत्तीर्ण होने के लिए कम से कम <strong>85%</strong> अंक आवश्यक हैं; कम अंक आने पर पोर्टल निर्धारित दिनों के लिए लॉक रहेगा।</li>
+                <li><strong>पाखंड और अंधविश्वास से दूरी:</strong> तर्क और प्रमाण को प्राथमिकता दें।</li>
+                <li><strong>पहले परीक्षा, फिर मार्गदर्शन:</strong> योग्यता पूरी होने के बाद ही छात्र पोर्टल और कोर्स मार्ग खुलेंगे।</li>
             </ol>
 
             <label class="consent-check">
                 <input type="checkbox" id="agree-checkbox">
-                <span>मैं प्रमाणित करता/करती हूँ कि परीक्षार्थी की आयु 10 से 16 वर्ष के बीच है। माता-पिता केवल प्रश्न समझाएंगे और उत्तर बच्चा स्वयं अपनी समझ व सोच से ही देगा।</span>
+                <span>मैं प्रमाणित करता/करती हूँ कि परीक्षार्थी की आयु 10 से 16 वर्ष के बीच है और वह उत्तर स्वयं अपनी समझ से देगा।</span>
             </label>
 
             <div class="btn-group">
-                <button class="btn-primary" onclick="acceptAndStart()">मैं सहमत हूँ और तैयार हूँ — 50 प्रश्न परीक्षा शुरू करें ➔</button>
+                <button class="btn-primary" onclick="acceptAndStart()">मैं सहमत हूँ — प्रवेश परीक्षा शुरू करें ➔</button>
                 <button class="btn-outline" onclick="exitPortal()">मैं सहमत नहीं हूँ — बाहर जाएं</button>
             </div>
         </section>
 
-        <!-- FEEDBACK & CONTACT SECTION -->
+        <!-- FEEDBACK & CONTACT -->
         <div id="feedback-contact" class="two-col-grid">
             <section class="section-block" style="margin-bottom: 0;">
                 <h2 class="section-heading">छात्र फीडबैक एवं सुझाव (Feedback)</h2>
-                <p style="color: var(--text-muted); font-size: 14.5px; margin-top: 0;">पोर्टल, प्रश्नों या किसी नए तकनीकी कोर्स के बारे में अपना विचार और सुझाव भेजें:</p>
-                
                 <label><strong>आपका नाम:</strong></label>
                 <input type="text" id="fb-name" placeholder="अपना नाम लिखें">
 
@@ -943,78 +838,42 @@
 
             <section class="section-block" style="margin-bottom: 0;">
                 <h2 class="section-heading">संपर्क एवं सोशल मीडिया (Contact)</h2>
-                <p style="color: var(--text-muted); font-size: 14.5px; margin-top: 0;">प्रशिक्षण, तकनीकी मार्गदर्शन या संस्थान से जुड़ने के लिए आधिकारिक माध्यमों का उपयोग करें:</p>
-                
                 <div style="background: #f8fafc; padding: 15px; border-radius: 8px; border: 1px solid #e2e8f0; margin-bottom: 18px;">
-                    <p style="margin: 0 0 8px 0;"><strong>📧 आधिकारिक ईमेल (Email):</strong><br>
-                    <a href="mailto:logicfutureacademy@gmail.com" style="color: var(--navy-mid); font-weight: 600; text-decoration: none;">logicfutureacademy@gmail.com</a></p>
-                    <p style="margin: 0;"><strong>📍 केंद्र स्थान:</strong><br>
-                    <span style="color: var(--text-muted);">ऑनलाइन एवं व्यावहारिक प्रशिक्षण</span></p>
+                    <p style="margin: 0 0 8px 0;"><strong>📧 ईमेल:</strong> <a href="mailto:logicfutureacademy@gmail.com" style="color: var(--navy-mid); font-weight: 600;">logicfutureacademy@gmail.com</a></p>
+                    <p style="margin: 0;"><strong>📍 केंद्र स्थान:</strong> <span style="color: var(--text-muted);">ऑनलाइन एवं व्यावहारिक प्रशिक्षण</span></p>
                 </div>
 
-                <strong>🌐 सोशल मीडिया पेज (Official Social Links):</strong>
+                <strong>🌐 सोशल मीडिया:</strong>
                 <div class="social-links-list">
                     <a href="https://www.youtube.com/@LogicFutureAcademy" target="_blank" rel="noopener" class="social-btn">
-                        <span>▶️ YouTube Channel (@Logic Future Academy)</span>
+                        <span>▶️ YouTube (@Logic Future Academy)</span>
                         <span>विज़िट करें ↗</span>
                     </a>
                     <a href="https://www.instagram.com/logicfutureacademy" target="_blank" rel="noopener" class="social-btn">
-                        <span>📸 Instagram Page (@Logic Future Academy)</span>
+                        <span>📸 Instagram (@Logic Future Academy)</span>
                         <span>विज़िट करें ↗</span>
                     </a>
                 </div>
             </section>
         </div>
-
     </div>
 </div>
 
-<!-- ========================================================= -->
-<!-- VIEW 1A: ADMIN BYPASS & STUDENT ENTRY SECTION (#lfa-admin)  -->
-<!-- ========================================================= -->
-<div id="admin-section" class="auth-box hidden">
-    <h2 style="color: var(--navy); font-family: 'Noto Serif Devanagari', serif; margin-top: 0;">🛠️ एडमिन पैनल — परीक्षा बायपास व छात्र प्रवेश</h2>
-    <p style="font-size: 14px; color: var(--text-muted); margin-top: 0;">यहाँ से आप 50 प्रश्नों की परीक्षा और 7-दिन लॉक को बायपास करके सीधे शीट में छात्र जोड़ सकते हैं या पोर्टल खोल सकते हैं।</p>
-
-    <label><strong>1. छात्र का पूरा नाम:</strong></label>
-    <input type="text" id="admin-stu-name" placeholder="उदाहरण: आरव शर्मा">
-
-    <label><strong>2. 10-अंकों का मोबाइल नंबर:</strong></label>
-    <input type="tel" id="admin-stu-phone" maxlength="10" placeholder="उदाहरण: 9876543210">
-
-    <label><strong>3. गुप्त कोड (Secret Code):</strong></label>
-    <div style="display: flex; gap: 8px; align-items: center; margin-bottom: 14px;">
-        <input type="text" id="admin-stu-code" maxlength="10" placeholder="4-10 अक्षर/अंक" style="margin: 0;">
-        <button type="button" class="btn-primary" style="padding: 11px 14px; font-size: 13.5px; white-space: nowrap;" onclick="generateAdminCode()">नया कोड बनाएं</button>
-    </div>
-
-    <button type="button" class="btn-primary" id="admin-create-btn" style="width: 100%; background: var(--success); border-color: var(--success);" onclick="adminCreateStudentEntry()">शीट में छात्र दर्ज करें (Register in Sheet) ➔</button>
-
-    <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px;">
-        <button type="button" class="btn-primary" style="flex: 1; padding: 10px 14px; font-size: 14px;" onclick="adminOpenPortalDirect()">सीधे छात्र पोर्टल खोलें</button>
-        <button type="button" class="btn-outline" style="padding: 10px 14px; font-size: 14px;" onclick="backToHome()">मुख्य पृष्ठ</button>
-    </div>
-
-    <div id="admin-created-box" class="admin-created-card hidden"></div>
-</div>
-
-<!-- ========================================================= -->
-<!-- VIEW 2: 50 RANDOM QUESTIONS ASSESSMENT                    -->
-<!-- ========================================================= -->
+<!-- VIEW 2: QUIZ -->
 <div id="quiz-section" class="assessment-container hidden">
     <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
-        <h2 style="margin: 0; font-family: 'Noto Serif Devanagari', serif; color: var(--navy);">चरण 1: तार्किक सोच मूल्यांकन (आयु: 10–16 वर्ष)</h2>
+        <h2 style="margin: 0; font-family: 'Noto Serif Devanagari', serif; color: var(--navy);">चरण 1: तार्किक सोच मूल्यांकन</h2>
         <span id="q-counter" style="font-weight: 700; color: var(--navy); background: #e2e8f0; padding: 5px 14px; border-radius: 15px; font-size: 14px;">प्रश्न 1 / 50</span>
     </div>
-    
+
     <div class="progress-bar"><div class="progress-fill" id="progress"></div></div>
 
     <div class="quiz-parent-reminder">
-        📌 <strong>अभिभावक ध्यान दें:</strong> यह 50 प्रश्नों की परीक्षा केवल 10–16 साल के बच्चों के लिए है। आप केवल प्रश्न समझा सकते हैं; उत्तर बच्चे को स्वयं अपनी समझ और सोच से ही देने दें।
+        📌 <strong>अभिभावक ध्यान दें:</strong> केवल प्रश्न समझाएं; उत्तर बच्चे को स्वयं अपनी समझ से देने दें।
     </div>
 
     <div class="case-study-box">
-        <span class="case-label">प्रकरण / परिस्थिति (Case Study)</span>
+        <span class="case-label">प्रकरण / परिस्थिति</span>
         <p id="story-text" style="margin: 4px 0 0 0; font-size: 16px;"></p>
     </div>
 
@@ -1027,140 +886,85 @@
     </div>
 </div>
 
-<!-- ========================================================= -->
-<!-- VIEW 2A: FINAL SCOREBOARD & 7-DAY LOCKOUT SCREEN          -->
-<!-- ========================================================= -->
+<!-- VIEW 3: RESULT / COOLDOWN -->
 <div id="result-section" class="assessment-container hidden">
-    <h2 id="result-heading" style="font-family: 'Noto Serif Devanagari', serif; margin-top: 0; text-align: center;">📊 परीक्षा परिणाम (Final Assessment Report)</h2>
-    
+    <h2 style="font-family: 'Noto Serif Devanagari', serif; margin-top: 0; text-align: center;">📊 परीक्षा परिणाम</h2>
+
     <div class="score-summary-grid">
         <div class="score-box" style="background: #f0fdf4; border-color: #86efac;">
             <span class="num" style="color: var(--success);" id="res-correct">0</span>
-            <span class="lbl">✅ कुल सही जवाब (50 में से)</span>
+            <span class="lbl">✅ कुल सही जवाब</span>
         </div>
         <div class="score-box" style="background: #fef2f2; border-color: #fca5a5;">
             <span class="num" style="color: var(--danger);" id="res-wrong">0</span>
-            <span class="lbl">❌ कुल गलत जवाब (50 में से)</span>
+            <span class="lbl">❌ कुल गलत जवाब</span>
         </div>
         <div class="score-box" style="background: #eff6ff; border-color: #93c5fd;">
             <span class="num" style="color: var(--navy);" id="res-percent">0%</span>
-            <span class="lbl">📈 प्राप्त प्रतिशत (लक्ष्य: 85%)</span>
+            <span class="lbl">📈 प्राप्त प्रतिशत</span>
         </div>
     </div>
 
-    <!-- Pass State -->
     <div id="result-pass-box" class="hidden" style="background: #f0fdf4; border: 2px solid var(--success); padding: 22px; border-radius: 8px; text-align: center;">
-        <h3 style="color: var(--success); margin-top: 0;">🎉 बधाई हो! आपने तार्किक योग्यता परीक्षा उत्तीर्ण कर ली है</h3>
-        <p style="margin-bottom: 18px; color: var(--text-main);">आपका स्कोर 85% या अधिक है। अब आप अपनी स्थायी छात्र ID बनाकर पोर्टल में प्रवेश कर सकते हैं।</p>
-        <button class="btn-primary" style="background: var(--success); border-color: var(--success);" onclick="proceedToRegistration()">आगे बढ़ें: स्थायी छात्र ID बनाएं ➔</button>
+        <h3 style="color: var(--success); margin-top: 0;">🎉 बधाई हो! आपने प्रवेश परीक्षा उत्तीर्ण कर ली है</h3>
+        <p style="margin-bottom: 18px;">अब आप अपना Roll Number और Secret Code बनाकर छात्र पोर्टल में प्रवेश कर सकते हैं।</p>
+        <button class="btn-primary" style="background: var(--success); border-color: var(--success);" onclick="openRegisterView()">आगे बढ़ें: छात्र पंजीकरण करें ➔</button>
     </div>
 
-    <!-- Fail / 7-Day Cooldown Lock State -->
     <div id="result-fail-box" class="cooldown-banner hidden">
-        <h3 style="margin-top: 0;">🔒 प्रवेश अस्वीकृत — 7 दिनों का प्रतीक्षा समय (Cooldown Lock)</h3>
-        <p style="margin-bottom: 8px; color: var(--text-main);">पोर्टल अनलॉक करने के लिए कम से कम <strong>85% (50 में से 43 सही जवाब)</strong> आवश्यक हैं। तार्किक सोच और तथ्यों की समझ को और मजबूत करने के लिए आपको <strong>7 दिनों</strong> का समय दिया जा रहा है।</p>
-        <div class="countdown-timer" id="cooldown-timer-text">शेष समय: 7 दिन 00 घंटे 00 मिनट</div>
+        <h3 style="margin-top: 0;">🔒 प्रवेश अस्वीकृत — प्रतीक्षा समय (Cooldown Lock)</h3>
+        <p style="margin-bottom: 8px; color: var(--text-main);">उत्तीर्ण होने के लिए कम से कम <strong id="fail-req-pct">85%</strong> अंक आवश्यक हैं।</p>
+        <div class="countdown-timer" id="cooldown-timer-text">शेष समय...</div>
         <div style="margin-top: 18px;">
             <button onclick="backToHome()" class="btn-primary">मुख्य पृष्ठ पर वापस जाएं</button>
         </div>
     </div>
 </div>
 
-<!-- ========================================================= -->
-<!-- VIEW 2B: FIRST-TIME STUDENT REGISTRATION (85%+ PASSED)    -->
-<!-- ========================================================= -->
+<!-- VIEW 4: STUDENT REGISTRATION -->
 <div id="register-section" class="auth-box hidden">
-    <h2 style="color: var(--success); font-family: 'Noto Serif Devanagari', serif; margin-top: 0;">🎉 परीक्षा उत्तीर्ण! अपनी छात्र ID बनाएं</h2>
-    <p style="font-size: 14.5px; color: var(--text-muted);">सुरक्षा और प्राइवेसी के लिए आपका मोबाइल नंबर और सीक्रेट कोड आपकी स्थायी पहचान होगी। एक मोबाइल नंबर से केवल एक ही अकाउंट बनेगा।</p>
-    
-    <label><strong>1. छात्र का पूरा नाम (स्थायी - आयु 10–16 वर्ष):</strong></label>
+    <h2 style="color: var(--success); font-family: 'Noto Serif Devanagari', serif; margin-top: 0;">🎓 छात्र पंजीकरण (Create Student Account)</h2>
+    <p style="font-size: 14px; color: var(--text-muted);">पंजीकरण के बाद आपको Roll Number (जैसे LFA-1001) मिलेगा, जिससे आप <code>student.html</code> में लॉगिन कर सकेंगे।</p>
+
+    <label><strong>1. छात्र का पूरा नाम * (आयु 10–16 वर्ष):</strong></label>
     <input type="text" id="reg-name" placeholder="उदाहरण: आरव शर्मा">
 
-    <label><strong>2. पंजीकृत 10-अंकों का मोबाइल नंबर (लॉगिन ID):</strong></label>
-    <input type="tel" id="reg-phone" maxlength="10" placeholder="उदाहरण: 9876543210">
+    <label><strong>2. 10-अंकों का मोबाइल नंबर *:</strong></label>
+    <input type="tel" id="reg-phone" maxlength="10" placeholder="9876543210">
 
-    <label><strong>3. अपना गुप्त कोड बनाएं (Secret PIN - किसी को न बताएं):</strong></label>
-    <input type="password" id="reg-code" maxlength="8" placeholder="4 से 8 अंकों का गुप्त कोड">
+    <label><strong>3. अपना गुप्त कोड (Secret Code, कम से कम 4 अक्षर) *:</strong></label>
+    <input type="password" id="reg-code" maxlength="12" placeholder="गुप्त कोड बनाएं">
 
-    <button class="btn-primary" id="reg-btn" style="width: 100%; margin-top: 5px;" onclick="registerStudent()">स्थायी छात्र ID बनाएं और पोर्टल खोलें ➔</button>
-    
+    <label><strong>4. कोर्स ट्रैक चुनें:</strong></label>
+    <select id="reg-course">
+        <option value="Web Design">Web Design (वेब डिज़ाइनिंग)</option>
+        <option value="AI Coding">AI से Coding Generate करना</option>
+        <option value="Web Application">Web Application बनाना</option>
+        <option value="Mobile Application">Mobile Application डेवलपमेंट</option>
+        <option value="CCTV Installation">CCTV कैमरा इंस्टॉलेशन</option>
+        <option value="Fire Alarm System">Fire Alarm सिस्टम</option>
+        <option value="Biometrics System">Biometrics सिस्टम</option>
+        <option value="LAN Network & Router">LAN Network और Router Configure</option>
+    </select>
+
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+        <div>
+            <label><strong>5. आयु (10–16):</strong></label>
+            <input type="text" id="reg-age" placeholder="जैसे 13">
+        </div>
+        <div>
+            <label><strong>6. शहर:</strong></label>
+            <input type="text" id="reg-city" placeholder="जैसे Pune">
+        </div>
+    </div>
+
+    <button class="btn-primary" id="reg-btn" style="width: 100%; background: var(--success); border-color: var(--success);" onclick="registerStudent()">Roll Number बनाएं और छात्र पोर्टल खोलें ➔</button>
+
     <p style="text-align: center; margin-top: 15px; font-size: 14px;">
-        पहले से ID बनी हुई है? <a href="#" onclick="openLoginView(); return false;" style="color: var(--navy-mid); font-weight: 600;">यहाँ लॉगिन करें</a>
+        पहले से Roll No बना हुआ है? <a href="student.html" style="color: var(--navy-mid); font-weight: 600;">छात्र पोर्टल में लॉगिन करें</a>
     </p>
 </div>
 
-<!-- ========================================================= -->
-<!-- VIEW 2C: SECURE STUDENT LOGIN (CODE FIRST, THEN PHONE)    -->
-<!-- ========================================================= -->
-<div id="login-section" class="auth-box hidden">
-    <h2 style="color: var(--navy); font-family: 'Noto Serif Devanagari', serif; margin-top: 0;">🔐 सुरक्षित छात्र लॉगिन</h2>
-    <p style="font-size: 14.5px; color: var(--text-muted);">पोर्टल अनलॉक करने के लिए पहले अपना गुप्त कोड (Secret Code) और फिर अपना पंजीकृत मोबाइल नंबर डालें:</p>
-
-    <label><strong>1. आपका गुप्त कोड (Secret Code):</strong></label>
-    <input type="password" id="login-code" placeholder="अपना गुप्त कोड डालें">
-
-    <label><strong>2. आपका पंजीकृत मोबाइल नंबर:</strong></label>
-    <input type="tel" id="login-phone" maxlength="10" placeholder="10-अंकों का मोबाइल नंबर">
-
-    <button class="btn-primary" id="login-btn" style="width: 100%; margin-top: 5px;" onclick="loginStudent()">पोर्टल अनलॉक करें ➔</button>
-
-    <div style="display: flex; justify-content: space-between; margin-top: 16px; font-size: 13.5px;">
-        <a href="#" onclick="backToHome(); return false;" style="color: var(--text-muted);">← मुख्य पृष्ठ</a>
-        <a href="#admission-charter" onclick="backToHome()" style="color: var(--navy-mid); font-weight: 600;">नया प्रवेश लें</a>
-    </div>
-</div>
-
-<!-- ========================================================= -->
-<!-- VIEW 3: UNLOCKED & LOCKED-IDENTITY DAILY PORTAL           -->
-<!-- ========================================================= -->
-<div id="portal-section" class="assessment-container hidden">
-    <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 15px;">
-        <h2 style="color: var(--success); font-family: 'Noto Serif Devanagari', serif; margin: 0;">🎓 मुख्य प्रशिक्षण एवं कार्य पोर्टल</h2>
-        <button onclick="logoutStudent()" style="background: #fee2e2; color: #b91c1c; border: 1px solid #fca5a5; padding: 6px 14px; border-radius: 6px; cursor: pointer; font-size: 13px; font-weight: 600;">🔒 लॉगआउट करें</button>
-    </div>
-
-    <!-- Verified Locked Student ID Card -->
-    <div class="student-id-card">
-        <div>
-            <div style="font-size: 12px; color: var(--gold-light); text-transform: uppercase; letter-spacing: 0.5px;">सत्यापित छात्र प्रोफ़ाइल (Verified & Locked)</div>
-            <div style="font-size: 19px; font-weight: 700;" id="display-student-name">---</div>
-            <div style="font-size: 13.5px; color: #cbd5e1;" id="display-student-meta">ID: --- | मोबाइल: ---</div>
-        </div>
-        <div style="background: rgba(255,255,255,0.15); padding: 6px 14px; border-radius: 20px; font-size: 13px; font-weight: 600;">
-            ✅ एकल खाता सक्रिय
-        </div>
-    </div>
-
-    <!-- Daily Assignment Box (Locks after 1 submission per day) -->
-    <div class="case-study-box">
-        <span class="case-label">आज का व्यावहारिक कार्य (Daily Assignment)</span>
-        <h3 style="margin: 6px 0; color: var(--navy);">सत्य की जाँच (Fact-Checking Exercise)</h3>
-        <p style="margin-top: 0;">आज अपने आस-पास, परिवार या सोशल मीडिया पर चल रही किसी एक ऐसी मान्यता, खबर या अफवाह का विश्लेषण करें जिसे लोग बिना सोचे मान रहे हैं। तर्क और प्रमाण के साथ उसका वास्तविक सच नीचे लिखें (यह दिन में केवल एक बार ही जमा होगा):</p>
-        
-        <div id="task-input-area">
-            <textarea id="task-answer" rows="4" placeholder="अपना तार्किक विश्लेषण यहाँ विस्तार से लिखें..."></textarea>
-            <button class="btn-primary" id="submit-task-btn" onclick="submitDailyTask()">असाइनमेंट स्थायी रूप से जमा करें</button>
-        </div>
-
-        <div id="task-locked-area" class="locked-banner hidden">
-            ✅ आपने आज का असाइनमेंट सफलतापूर्वक जमा कर दिया है। सुरक्षा नियमों के तहत आज इसे दोबारा बदला या भेजा नहीं जा सकता। अगला असाइनमेंट कल खुलेगा।
-        </div>
-    </div>
-
-    <hr style="border: 0; border-top: 1px solid #e2e8f0; margin: 28px 0;">
-
-    <!-- Peer Review Section -->
-    <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
-        <h3 style="margin: 0; color: var(--navy);">सहपाठी समीक्षा (Peer Fact-Check Review)</h3>
-        <button class="btn-primary" style="padding: 8px 16px; font-size: 14px;" onclick="loadPeerTasks()">🔄 साथियों के जवाब लोड करें</button>
-    </div>
-    <p style="font-size: 14px; color: var(--text-muted); margin-top: 5px;">नीचे केवल आपके अन्य साथियों के जवाब दिखेंगे (आपका अपना जवाब छिपा रहेगा)। प्रत्येक साथी के उत्तर पर आप केवल एक बार समीक्षा दे सकते हैं।</p>
-    <div id="peer-reviews-container">
-        <p style="color: var(--text-muted);">साथियों के जवाब लोड हो रहे हैं...</p>
-    </div>
-</div>
-
-<!-- Institutional Footer -->
 <footer class="academic-footer">
     <div class="footer-inner">
         <div>
@@ -1175,637 +979,332 @@
 </footer>
 
 <script src="questions.js"></script>
-
 <script>
     const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyewTrYSdFgqaZvCkFdwRLOotlEf4OPhfhI7_p30xcFpF9nb_Pd1SQeMshTlQTk7ftOrw/exec";
-    const QUIZ_SIZE = 50; // हर छात्र को प्रश्न बैंक से 50 रैंडम सवाल मिलेंगे
-    const PASS_PERCENTAGE = 85;
-    const LOCK_DURATION_MS = 7 * 24 * 60 * 60 * 1000; // 7 दिन
 
-    let currentStudent = JSON.parse(localStorage.getItem('lfa_verified_student')) || null;
-    let activeQuiz = JSON.parse(localStorage.getItem('lfa_active_quiz_50_v1')) || null;
+    let quizSize = 50;
+    let passPercentage = 85;
+    let cooldownDays = 7;
+
+    let activeQuiz = JSON.parse(localStorage.getItem("lfa_active_quiz_v3")) || null;
+    let lastExamScore = JSON.parse(localStorage.getItem("lfa_last_exam_score")) || { correct: 0, percent: 0 };
     let currentShuffledOptions = [];
-    let currentCorrectOptionIndex = -1;
+    let currentCorrectIndex = -1;
     let cooldownInterval = null;
 
-    function shuffleArray(array) {
-        const arr = [...array];
-        for (let i = arr.length - 1; i > 0; i--) {
-            const j = Math.floor(Math.random() * (i + 1));
-            [arr[i], arr[j]] = [arr[j], arr[i]];
-        }
-        return arr;
-    }
-
     function hideAllViews() {
-        document.getElementById('landing-page').classList.add('hidden');
-        document.getElementById('admin-section').classList.add('hidden');
-        document.getElementById('quiz-section').classList.add('hidden');
-        document.getElementById('result-section').classList.add('hidden');
-        document.getElementById('register-section').classList.add('hidden');
-        document.getElementById('login-section').classList.add('hidden');
-        document.getElementById('portal-section').classList.add('hidden');
+        ["landing-page", "quiz-section", "result-section", "register-section"].forEach(id => {
+            document.getElementById(id).classList.add("hidden");
+        });
     }
-
-    function generateAdminCode() {
-        const randNum = Math.floor(100000 + Math.random() * 900000);
-        document.getElementById('admin-stu-code').value = "LFA" + randNum;
-    }
-
-    function adminBypassGate() {
-        if (cooldownInterval) clearInterval(cooldownInterval);
-        localStorage.removeItem('lfa_lock_until');
-        localStorage.removeItem('lfa_last_result');
-        localStorage.removeItem('lfa_active_quiz_50_v1');
-        localStorage.setItem('lfa_quiz_passed', 'true');
-
-        if (!document.getElementById('admin-stu-code').value.trim()) {
-            generateAdminCode();
-        }
-
-        hideAllViews();
-        document.getElementById('admin-section').classList.remove('hidden');
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    async function adminCreateStudentEntry() {
-        const name = document.getElementById('admin-stu-name').value.trim();
-        const phone = document.getElementById('admin-stu-phone').value.trim().replace(/\D/g, "").slice(-10);
-        const code = document.getElementById('admin-stu-code').value.trim();
-
-        if (!name || phone.length !== 10 || code.length < 4) {
-            alert("कृपया छात्र का पूरा नाम, 10-अंकों का मोबाइल नंबर और कम से कम 4 अक्षरों का गुप्त कोड डालें।");
-            return;
-        }
-
-        const btn = document.getElementById('admin-create-btn');
-        const infoBox = document.getElementById('admin-created-box');
-        btn.disabled = true;
-        btn.innerText = "शीट में दर्ज किया जा रहा है...";
-
-        try {
-            const res = await fetch(SCRIPT_URL, {
-                method: "POST",
-                body: JSON.stringify({ action: "registerStudent", fullName: name, phone: phone, secretCode: code })
-            });
-            const result = await res.json();
-
-            infoBox.classList.remove('hidden');
-            if (result.status === "success") {
-                currentStudent = {
-                    studentId: result.studentId,
-                    fullName: result.fullName,
-                    phone: result.phone
-                };
-                localStorage.setItem('lfa_verified_student', JSON.stringify(currentStudent));
-                infoBox.innerHTML = `
-                    <strong>✅ शीट में सफलतापूर्वक दर्ज!</strong><br>
-                    <strong>Student ID:</strong> ${result.studentId}<br>
-                    <strong>Name:</strong> ${result.fullName}<br>
-                    <strong>Phone:</strong> ${result.phone}<br>
-                    <strong>Secret Code:</strong> ${code}
-                `;
-            } else {
-                infoBox.innerHTML = `<strong>ℹ️ सूचना:</strong> ${result.message || "रिकॉर्ड दर्ज नहीं हो सका।"}`;
-            }
-        } catch (err) {
-            alert("सर्वर से जुड़ने में समस्या आई। कृपया पुनः प्रयास करें।");
-        }
-
-        btn.disabled = false;
-        btn.innerText = "शीट में छात्र दर्ज करें (Register in Sheet) ➔";
-    }
-
-    function adminOpenPortalDirect() {
-        if (!currentStudent) {
-            const name = document.getElementById('admin-stu-name').value.trim() || "Admin Student";
-            const phone = document.getElementById('admin-stu-phone').value.trim().replace(/\D/g, "").slice(-10) || "9999999999";
-            currentStudent = {
-                studentId: "LFA-ADMIN",
-                fullName: name,
-                phone: phone
-            };
-            localStorage.setItem('lfa_verified_student', JSON.stringify(currentStudent));
-        }
-        unlockPortal();
-    }
-
-    function init() {
-        localStorage.removeItem('lfa_active_quiz_v2');
-        if (window.location.hash === '#lfa-admin') {
-            adminBypassGate();
-            return;
-        }
-        hideAllViews();
-        document.getElementById('landing-page').classList.remove('hidden');
-    }
-
-    window.addEventListener('hashchange', () => {
-        if (window.location.hash === '#lfa-admin') {
-            adminBypassGate();
-        }
-    });
 
     function backToHome() {
         if (cooldownInterval) clearInterval(cooldownInterval);
         hideAllViews();
-        document.getElementById('landing-page').classList.remove('hidden');
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+        document.getElementById("landing-page").classList.remove("hidden");
+        window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
-    function openLoginView() {
+    function openRegisterView() {
         hideAllViews();
-        if (currentStudent) {
-            unlockPortal();
-        } else {
-            document.getElementById('login-section').classList.remove('hidden');
-        }
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+        document.getElementById("register-section").classList.remove("hidden");
+        window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
-    function checkCooldownLock() {
-        const lockUntil = parseInt(localStorage.getItem('lfa_lock_until')) || 0;
-        const now = Date.now();
-        if (lockUntil > now) {
-            return lockUntil - now;
+    function shuffleArray(arr) {
+        const copy = [...arr];
+        for (let i = copy.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [copy[i], copy[j]] = [copy[j], copy[i]];
         }
+        return copy;
+    }
+
+    async function syncPublicConfig() {
+        try {
+            const res = await fetch(SCRIPT_URL + "?action=getPublicData");
+            const data = await res.json();
+            if (data && data.status === "success") {
+                if (data.academyNotice) {
+                    document.getElementById("live-academy-notice").innerText = data.academyNotice;
+                }
+                quizSize = Number(data.quizCount) || 50;
+                passPercentage = Number(data.passPercent) || 85;
+                cooldownDays = Number(data.cooldownDays) || 7;
+                document.getElementById("live-exam-pill").innerText = `● आयु सीमा: 10–16 वर्ष | ${quizSize} प्रश्न | उत्तीर्णांक: ${passPercentage}%`;
+                document.getElementById("fail-req-pct").innerText = `${passPercentage}%`;
+            }
+        } catch (e) {
+            // Keep default values on offline/network error
+        }
+    }
+
+    function checkCooldownRemaining() {
+        const lockUntil = parseInt(localStorage.getItem("lfa_lock_until") || "0", 10);
+        const now = Date.now();
+        if (lockUntil > now) return lockUntil - now;
         if (lockUntil > 0 && lockUntil <= now) {
-            localStorage.removeItem('lfa_lock_until');
-            localStorage.removeItem('lfa_last_result');
+            localStorage.removeItem("lfa_lock_until");
+            localStorage.removeItem("lfa_last_result");
         }
         return 0;
     }
 
-    function showCooldownScreen() {
+    function showCooldownView() {
         hideAllViews();
-        document.getElementById('result-section').classList.remove('hidden');
-        document.getElementById('result-pass-box').classList.add('hidden');
-        document.getElementById('result-fail-box').classList.remove('hidden');
+        document.getElementById("result-section").classList.remove("hidden");
+        document.getElementById("result-pass-box").classList.add("hidden");
+        document.getElementById("result-fail-box").classList.remove("hidden");
 
-        const lastRes = JSON.parse(localStorage.getItem('lfa_last_result')) || { correct: 0, wrong: QUIZ_SIZE, percent: 0 };
-        document.getElementById('res-correct').innerText = lastRes.correct;
-        document.getElementById('res-wrong').innerText = lastRes.wrong;
-        document.getElementById('res-percent').innerText = `${lastRes.percent}%`;
+        const saved = JSON.parse(localStorage.getItem("lfa_last_result") || "null") || { correct: 0, wrong: quizSize, percent: 0 };
+        document.getElementById("res-correct").innerText = saved.correct;
+        document.getElementById("res-wrong").innerText = saved.wrong;
+        document.getElementById("res-percent").innerText = `${saved.percent}%`;
 
         if (cooldownInterval) clearInterval(cooldownInterval);
-        const updateTimer = () => {
-            const remaining = checkCooldownLock();
-            if (remaining <= 0) {
+        const tick = () => {
+            const rem = checkCooldownRemaining();
+            if (rem <= 0) {
                 clearInterval(cooldownInterval);
-                document.getElementById('cooldown-timer-text').innerText = "✅ प्रतीक्षा समय पूरा हुआ! अब आप पुनः 50 प्रश्नों की परीक्षा दे सकते हैं।";
+                document.getElementById("cooldown-timer-text").innerText = "✅ प्रतीक्षा समय समाप्त! अब आप पुनः परीक्षा दे सकते हैं।";
                 return;
             }
-            const days = Math.floor(remaining / (1000 * 60 * 60 * 24));
-            const hours = Math.floor((remaining % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-            const mins = Math.floor((remaining % (1000 * 60 * 60)) / (1000 * 60));
-            const secs = Math.floor((remaining % (1000 * 60)) / 1000);
-            document.getElementById('cooldown-timer-text').innerText = `शेष समय: ${days} दिन ${hours} घंटे ${mins} मिनट ${secs} सेकंड`;
+            const d = Math.floor(rem / (1000 * 60 * 60 * 24));
+            const h = Math.floor((rem % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const m = Math.floor((rem % (1000 * 60 * 60)) / (1000 * 60));
+            const s = Math.floor((rem % (1000 * 60)) / 1000);
+            document.getElementById("cooldown-timer-text").innerText = `शेष समय: ${d} दिन ${h} घंटे ${m} मिनट ${s} सेकंड`;
         };
-        updateTimer();
-        cooldownInterval = setInterval(updateTimer, 1000);
+        tick();
+        cooldownInterval = setInterval(tick, 1000);
     }
 
     function acceptAndStart() {
-        const isChecked = document.getElementById('agree-checkbox').checked;
-        if (!isChecked) {
-            alert("कृपया पहले सहमति बॉक्स पर टिक करें कि परीक्षार्थी 10–16 वर्ष का है और वह स्वयं अपनी समझ से उत्तर देगा।");
+        if (!document.getElementById("agree-checkbox").checked) {
+            alert("कृपया पहले सहमति बॉक्स पर टिक करें।");
             return;
         }
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-
-        if (currentStudent) {
-            unlockPortal();
+        if (checkCooldownRemaining() > 0) {
+            showCooldownView();
             return;
         }
-
-        if (checkCooldownLock() > 0) {
-            showCooldownScreen();
+        if (localStorage.getItem("lfa_quiz_passed") === "true") {
+            openRegisterView();
             return;
         }
-
-        if (localStorage.getItem('lfa_quiz_passed') === 'true') {
-            hideAllViews();
-            document.getElementById('register-section').classList.remove('hidden');
-            return;
-        }
-
         startQuiz();
     }
 
     function exitPortal() {
-        document.getElementById('landing-page').innerHTML = `
-            <div class="assessment-container" style="text-align:center; padding:50px 25px;">
+        document.getElementById("landing-page").innerHTML = `
+            <div class="assessment-container" style="text-align:center; padding:45px 25px;">
                 <h2 style="color:#b91c1c; font-family:'Noto Serif Devanagari', serif;">आपने बाहर जाने का विकल्प चुना है</h2>
-                <p style="color:#475569; font-size:16px; max-width:550px; margin:0 auto 25px auto;">Logic Future Academy केवल उन्हीं 10–16 वर्ष के विद्यार्थियों के लिए है जो पाखंड और अंधविश्वास को छोड़कर अपनी स्वतंत्र तार्किक सोच से आगे बढ़ने के लिए तैयार हैं।</p>
-                <button onclick="location.reload()" class="btn-primary">प्रवेश पृष्ठ पर वापस जाएं</button>
+                <p style="color:#475569; max-width:540px; margin:0 auto 22px auto;">Logic Future Academy केवल 10–16 वर्ष के उन विद्यार्थियों के लिए है जो स्वतंत्र तर्क और प्रमाण के साथ आगे बढ़ना चाहते हैं।</p>
+                <button onclick="location.reload()" class="btn-primary">पुनः मुख्य पृष्ठ खोलें</button>
             </div>
         `;
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    function createNewRandomQuizSession() {
-        if (typeof questionsData === 'undefined' || !Array.isArray(questionsData) || questionsData.length === 0) {
-            alert("प्रश्न बैंक लोड नहीं हो सका। कृपया पेज रिफ्रेश करें।");
-            return null;
-        }
-        const totalPool = questionsData.length;
-        const indices = Array.from({ length: totalPool }, (_, i) => i);
-        const selectedIndices = shuffleArray(indices).slice(0, Math.min(QUIZ_SIZE, totalPool));
-
-        const session = {
-            questionIndices: selectedIndices,
-            currentIndex: 0,
-            correctCount: 0,
-            wrongCount: 0
-        };
-        localStorage.setItem('lfa_active_quiz_50_v1', JSON.stringify(session));
-        return session;
     }
 
     function startQuiz() {
-        if (!activeQuiz || !activeQuiz.questionIndices || activeQuiz.questionIndices.length !== QUIZ_SIZE || activeQuiz.currentIndex >= activeQuiz.questionIndices.length) {
-            activeQuiz = createNewRandomQuizSession();
+        if (typeof questionsData === "undefined" || !Array.isArray(questionsData) || questionsData.length === 0) {
+            alert("प्रश्न बैंक (questions.js) लोड नहीं हो सका।");
+            return;
         }
-        if (!activeQuiz) return;
+        if (!activeQuiz || !Array.isArray(activeQuiz.indices) || activeQuiz.indices.length === 0 || activeQuiz.current >= activeQuiz.indices.length) {
+            const allIdx = Array.from({ length: questionsData.length }, (_, i) => i);
+            const chosen = shuffleArray(allIdx).slice(0, Math.min(quizSize, allIdx.length));
+            activeQuiz = { indices: chosen, current: 0, correct: 0, wrong: 0 };
+            localStorage.setItem("lfa_active_quiz_v3", JSON.stringify(activeQuiz));
+        }
 
         hideAllViews();
-        document.getElementById('quiz-section').classList.remove('hidden');
-        loadQuestion();
+        document.getElementById("quiz-section").classList.remove("hidden");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        renderQuestion();
     }
 
-    function loadQuestion() {
-        const totalQ = activeQuiz.questionIndices.length;
-        const actualQuestionIndex = activeQuiz.questionIndices[activeQuiz.currentIndex];
-        const q = questionsData[actualQuestionIndex];
+    function renderQuestion() {
+        const total = activeQuiz.indices.length;
+        const q = questionsData[activeQuiz.indices[activeQuiz.current]];
 
-        document.getElementById('q-counter').innerText = `प्रश्न ${activeQuiz.currentIndex + 1} / ${totalQ}`;
-        document.getElementById('progress').style.width = `${(activeQuiz.currentIndex / totalQ) * 100}%`;
-        document.getElementById('story-text').innerText = q.story;
-        document.getElementById('question-text').innerText = q.question;
-        
-        const optionsDiv = document.getElementById('options-container');
-        optionsDiv.innerHTML = '';
-        document.getElementById('feedback-box').style.display = 'none';
-        document.getElementById('next-btn').classList.add('hidden');
+        document.getElementById("q-counter").innerText = `प्रश्न ${activeQuiz.current + 1} / ${total}`;
+        document.getElementById("progress").style.width = `${(activeQuiz.current / total) * 100}%`;
+        document.getElementById("story-text").innerText = q.story;
+        document.getElementById("question-text").innerText = q.question;
 
-        const mappedOptions = q.options.map((text, origIdx) => ({
-            text: text,
-            isCorrect: origIdx === q.correct
-        }));
-        currentShuffledOptions = shuffleArray(mappedOptions);
-        currentCorrectOptionIndex = currentShuffledOptions.findIndex(o => o.isCorrect);
+        const optsBox = document.getElementById("options-container");
+        optsBox.innerHTML = "";
+        document.getElementById("feedback-box").style.display = "none";
+        document.getElementById("next-btn").classList.add("hidden");
+
+        const mapped = q.options.map((txt, idx) => ({ text: txt, isCorrect: idx === q.correct }));
+        currentShuffledOptions = shuffleArray(mapped);
+        currentCorrectIndex = currentShuffledOptions.findIndex(o => o.isCorrect);
 
         const labels = ["A", "B", "C", "D"];
-        currentShuffledOptions.forEach((optObj, idx) => {
-            const btn = document.createElement('button');
-            btn.className = 'option-btn';
-            btn.innerText = `${labels[idx] || (idx + 1)}. ${optObj.text}`;
-            btn.onclick = () => handleAnswer(idx);
-            optionsDiv.appendChild(btn);
+        currentShuffledOptions.forEach((opt, idx) => {
+            const btn = document.createElement("button");
+            btn.className = "option-btn";
+            btn.innerText = `${labels[idx] || (idx + 1)}. ${opt.text}`;
+            btn.onclick = () => selectAnswer(idx, q);
+            optsBox.appendChild(btn);
         });
     }
 
-    function handleAnswer(selectedIndex) {
-        const actualQuestionIndex = activeQuiz.questionIndices[activeQuiz.currentIndex];
-        const q = questionsData[actualQuestionIndex];
-        const feedbackBox = document.getElementById('feedback-box');
-        const allButtons = document.querySelectorAll('.option-btn');
-
-        allButtons.forEach((b, idx) => {
+    function selectAnswer(idx, q) {
+        const btns = document.querySelectorAll(".option-btn");
+        btns.forEach((b, i) => {
             b.disabled = true;
-            if (idx === currentCorrectOptionIndex) {
-                b.classList.add('selected-correct');
-            }
+            if (i === currentCorrectIndex) b.classList.add("selected-correct");
         });
 
-        feedbackBox.style.display = 'block';
-
-        if (selectedIndex === currentCorrectOptionIndex) {
-            activeQuiz.correctCount++;
-            feedbackBox.className = 'feedback correct';
-            feedbackBox.innerText = `✅ सही तर्क! ${q.hint}`;
+        const fb = document.getElementById("feedback-box");
+        fb.style.display = "block";
+        if (idx === currentCorrectIndex) {
+            activeQuiz.correct++;
+            fb.className = "feedback correct";
+            fb.innerText = `✅ सही तर्क! ${q.hint}`;
         } else {
-            activeQuiz.wrongCount++;
-            allButtons[selectedIndex].classList.add('selected-wrong');
-            feedbackBox.className = 'feedback wrong';
-            feedbackBox.innerText = `❌ यह उत्तर तार्किक नहीं है। सही समझ: ${q.hint}`;
+            activeQuiz.wrong++;
+            btns[idx].classList.add("selected-wrong");
+            fb.className = "feedback wrong";
+            fb.innerText = `❌ यह उत्तर तार्किक नहीं है। सही समझ: ${q.hint}`;
         }
 
-        localStorage.setItem('lfa_active_quiz_50_v1', JSON.stringify(activeQuiz));
-        const nextBtn = document.getElementById('next-btn');
-        nextBtn.innerText = (activeQuiz.currentIndex + 1 >= activeQuiz.questionIndices.length)
-            ? "अंतिम परिणाम देखें (View Final Score) ➔"
-            : "अगला प्रश्न ➔";
-        nextBtn.classList.remove('hidden');
+        localStorage.setItem("lfa_active_quiz_v3", JSON.stringify(activeQuiz));
+        const nextBtn = document.getElementById("next-btn");
+        nextBtn.innerText = (activeQuiz.current + 1 >= activeQuiz.indices.length) ? "अंतिम परिणाम देखें ➔" : "अगला प्रश्न ➔";
+        nextBtn.classList.remove("hidden");
     }
 
     function nextQuestion() {
-        activeQuiz.currentIndex++;
-        const totalQ = activeQuiz.questionIndices.length;
-
-        if (activeQuiz.currentIndex >= totalQ) {
+        activeQuiz.current++;
+        if (activeQuiz.current >= activeQuiz.indices.length) {
             finishQuiz();
         } else {
-            localStorage.setItem('lfa_active_quiz_50_v1', JSON.stringify(activeQuiz));
-            loadQuestion();
+            localStorage.setItem("lfa_active_quiz_v3", JSON.stringify(activeQuiz));
+            renderQuestion();
         }
     }
 
     function finishQuiz() {
-        const totalQ = activeQuiz.questionIndices.length;
-        const correct = activeQuiz.correctCount;
-        const wrong = activeQuiz.wrongCount;
-        const percent = Math.round((correct / totalQ) * 100);
+        const total = activeQuiz.indices.length;
+        const correct = activeQuiz.correct;
+        const wrong = activeQuiz.wrong;
+        const percent = Math.round((correct / total) * 100);
 
-        localStorage.removeItem('lfa_active_quiz_50_v1');
+        localStorage.removeItem("lfa_active_quiz_v3");
         activeQuiz = null;
+        lastExamScore = { correct, percent };
+        localStorage.setItem("lfa_last_exam_score", JSON.stringify(lastExamScore));
 
         hideAllViews();
-        document.getElementById('result-section').classList.remove('hidden');
-        document.getElementById('res-correct').innerText = correct;
-        document.getElementById('res-wrong').innerText = wrong;
-        document.getElementById('res-percent').innerText = `${percent}%`;
+        document.getElementById("result-section").classList.remove("hidden");
+        document.getElementById("res-correct").innerText = correct;
+        document.getElementById("res-wrong").innerText = wrong;
+        document.getElementById("res-percent").innerText = `${percent}%`;
 
-        if (percent >= PASS_PERCENTAGE) {
-            localStorage.setItem('lfa_quiz_passed', 'true');
-            document.getElementById('result-pass-box').classList.remove('hidden');
-            document.getElementById('result-fail-box').classList.add('hidden');
+        if (percent >= passPercentage) {
+            localStorage.setItem("lfa_quiz_passed", "true");
+            document.getElementById("result-pass-box").classList.remove("hidden");
+            document.getElementById("result-fail-box").classList.add("hidden");
         } else {
-            const lockUntil = Date.now() + LOCK_DURATION_MS;
-            localStorage.setItem('lfa_lock_until', String(lockUntil));
-            localStorage.setItem('lfa_last_result', JSON.stringify({ correct, wrong, percent }));
-            showCooldownScreen();
+            const lockMs = cooldownDays * 24 * 60 * 60 * 1000;
+            localStorage.setItem("lfa_lock_until", String(Date.now() + lockMs));
+            localStorage.setItem("lfa_last_result", JSON.stringify({ correct, wrong, percent }));
+            showCooldownView();
         }
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    function proceedToRegistration() {
-        hideAllViews();
-        if (currentStudent) {
-            unlockPortal();
-        } else {
-            document.getElementById('register-section').classList.remove('hidden');
-        }
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+        window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
     async function registerStudent() {
-        const name = document.getElementById('reg-name').value.trim();
-        const phone = document.getElementById('reg-phone').value.trim();
-        const code = document.getElementById('reg-code').value.trim();
+        const fullName = document.getElementById("reg-name").value.trim();
+        const phone = document.getElementById("reg-phone").value.trim();
+        const secretCode = document.getElementById("reg-code").value.trim();
+        const courseTrack = document.getElementById("reg-course").value;
+        const age = document.getElementById("reg-age").value.trim();
+        const city = document.getElementById("reg-city").value.trim();
 
-        if (!name || phone.length !== 10 || isNaN(phone) || code.length < 4) {
-            alert("कृपया सही पूरा नाम, 10-अंकों का मोबाइल नंबर और कम से कम 4 अंकों का गुप्त कोड डालें।");
+        if (!fullName || phone.length !== 10 || isNaN(phone) || secretCode.length < 4) {
+            alert("कृपया पूरा नाम, 10-अंकों का मोबाइल नंबर और कम से कम 4 अक्षरों का गुप्त कोड भरें।");
             return;
         }
 
-        const btn = document.getElementById('reg-btn');
-        btn.disabled = true; btn.innerText = "छात्र ID बनाई जा रही है...";
-
-        try {
-            const res = await fetch(SCRIPT_URL, {
-                method: "POST",
-                body: JSON.stringify({ action: "registerStudent", fullName: name, phone: phone, secretCode: code })
-            });
-            const result = await res.json();
-
-            if (result.status === "exists") {
-                alert(result.message);
-                openLoginView();
-            } else if (result.status === "success") {
-                currentStudent = {
-                    studentId: result.studentId,
-                    fullName: result.fullName,
-                    phone: result.phone
-                };
-                localStorage.setItem('lfa_verified_student', JSON.stringify(currentStudent));
-                alert(`बधाई हो ${result.fullName}! आपकी स्थायी छात्र ID (${result.studentId}) बन गई है। अपना कोड और नंबर सुरक्षित रखें।`);
-                unlockPortal();
-            }
-        } catch (err) {
-            alert("सर्वर से जुड़ने में समस्या आई। कृपया पुनः प्रयास करें।");
-        }
-        btn.disabled = false; btn.innerText = "स्थायी छात्र ID बनाएं और पोर्टल खोलें ➔";
-    }
-
-    async function loginStudent() {
-        const code = document.getElementById('login-code').value.trim();
-        const phone = document.getElementById('login-phone').value.trim();
-
-        if (!code || phone.length !== 10) {
-            alert("कृपया पहले अपना गुप्त कोड और फिर 10-अंकों का मोबाइल नंबर डालें।");
-            return;
-        }
-
-        const btn = document.getElementById('login-btn');
-        btn.disabled = true; btn.innerText = "जाँच की जा रही है...";
-
-        try {
-            const res = await fetch(SCRIPT_URL, {
-                method: "POST",
-                body: JSON.stringify({ action: "loginStudent", secretCode: code, phone: phone })
-            });
-            const result = await res.json();
-
-            if (result.status === "success") {
-                currentStudent = {
-                    studentId: result.studentId,
-                    fullName: result.fullName,
-                    phone: result.phone
-                };
-                localStorage.setItem('lfa_verified_student', JSON.stringify(currentStudent));
-                document.getElementById('login-code').value = '';
-                document.getElementById('login-phone').value = '';
-                unlockPortal();
-            } else {
-                alert(result.message);
-            }
-        } catch (err) {
-            alert("लॉगिन करने में समस्या आई। कृपया इंटरनेट कनेक्शन जांचें।");
-        }
-        btn.disabled = false; btn.innerText = "पोर्टल अनलॉक करें ➔";
-    }
-
-    function logoutStudent() {
-        localStorage.removeItem('lfa_verified_student');
-        currentStudent = null;
-        openLoginView();
-    }
-
-    function unlockPortal() {
-        if (!currentStudent) {
-            openLoginView();
-            return;
-        }
-        hideAllViews();
-        document.getElementById('portal-section').classList.remove('hidden');
-
-        const maskedPhone = currentStudent.phone.slice(0, 2) + "******" + currentStudent.phone.slice(-2);
-        document.getElementById('display-student-name').innerText = currentStudent.fullName;
-        document.getElementById('display-student-meta').innerText = `छात्र ID: ${currentStudent.studentId} | मोबाइल: ${maskedPhone}`;
-
-        const todayKey = `task_done_${currentStudent.studentId}_${new Date().toDateString()}`;
-        if (localStorage.getItem(todayKey) === 'true') {
-            document.getElementById('task-input-area').classList.add('hidden');
-            document.getElementById('task-locked-area').classList.remove('hidden');
-        } else {
-            document.getElementById('task-input-area').classList.remove('hidden');
-            document.getElementById('task-locked-area').classList.add('hidden');
-        }
-
-        loadPeerTasks();
-    }
-
-    async function submitDailyTask() {
-        if (!currentStudent) return;
-        const ans = document.getElementById('task-answer').value.trim();
-        if (ans.length < 15) {
-            alert("कृपया अपना तार्किक विश्लेषण कम से कम 2-3 वाक्यों में स्पष्ट रूप से लिखें।");
-            return;
-        }
-
-        const btn = document.getElementById('submit-task-btn');
-        btn.disabled = true; btn.innerText = "स्थायी रूप से जमा हो रहा है...";
+        const btn = document.getElementById("reg-btn");
+        btn.disabled = true;
+        btn.innerText = "Roll Number बनाया जा रहा है...";
 
         try {
             const res = await fetch(SCRIPT_URL, {
                 method: "POST",
                 body: JSON.stringify({
-                    action: "submitTask",
-                    studentId: currentStudent.studentId,
-                    studentName: currentStudent.fullName,
-                    taskAnswer: ans
+                    action: "registerStudent",
+                    fullName,
+                    phone,
+                    secretCode,
+                    examScore: lastExamScore.correct || 0,
+                    examPercent: lastExamScore.percent || 0,
+                    age,
+                    city,
+                    courseTrack
                 })
             });
-            const result = await res.json();
+            const data = await res.json();
 
-            const todayKey = `task_done_${currentStudent.studentId}_${new Date().toDateString()}`;
-            if (result.status === "duplicate") {
-                alert(result.message);
-                localStorage.setItem(todayKey, 'true');
-                unlockPortal();
-            } else if (result.status === "success") {
-                localStorage.setItem(todayKey, 'true');
-                alert("आपका आज का असाइनमेंट स्थायी रूप से दर्ज कर लिया गया है!");
-                document.getElementById('task-answer').value = '';
-                unlockPortal();
-            }
-        } catch (err) {
-            alert("डेटा भेजने में त्रुटि हुई। कृपया इंटरनेट कनेक्शन जांचें।");
-        }
-        btn.disabled = false; btn.innerText = "असाइनमेंट स्थायी रूप से जमा करें";
-    }
-
-    async function loadPeerTasks() {
-        if (!currentStudent) return;
-        const container = document.getElementById('peer-reviews-container');
-        container.innerHTML = "<p>साथियों के जवाब लोड हो रहे हैं...</p>";
-
-        try {
-            const res = await fetch(SCRIPT_URL);
-            const tasks = await res.json();
-
-            const peerTasks = tasks.filter(t => t.studentId && String(t.studentId).trim() !== currentStudent.studentId);
-
-            if (peerTasks.length === 0) {
-                container.innerHTML = "<p style='color:#64748b;'>अभी तक किसी अन्य साथी ने असाइनमेंट जमा नहीं किया है।</p>";
-                return;
-            }
-
-            container.innerHTML = "";
-            peerTasks.forEach((t, idx) => {
-                const reviewKey = `rev_done_${currentStudent.studentId}_${t.studentId}_${new Date().toDateString()}`;
-                const alreadyReviewed = localStorage.getItem(reviewKey) === 'true';
-
-                const card = document.createElement('div');
-                card.className = 'peer-card';
-                if (alreadyReviewed) {
-                    card.innerHTML = `
-                        <p style="margin-top:0;"><strong>सहपाठी #${idx + 1} (${t.studentName} - ${t.studentId}):</strong> "${t.taskAnswer}"</p>
-                        <div style="color: var(--success); font-weight: 600; font-size: 14px;">✅ आपने इस साथी के उत्तर की समीक्षा जमा कर दी है।</div>
-                    `;
-                } else {
-                    card.innerHTML = `
-                        <p style="margin-top:0;"><strong>सहपाठी #${idx + 1} (${t.studentName} - ${t.studentId}):</strong> "${t.taskAnswer}"</p>
-                        <textarea id="rev-${idx}" rows="2" placeholder="इस उत्तर का तार्किक परीक्षण (Fact-Check) और समीक्षा लिखें..."></textarea>
-                        <button class="btn-primary" id="rev-btn-${idx}" style="background: var(--success); border-color: var(--success); padding: 8px 16px; font-size: 14px; margin-top: 8px;" onclick="submitReview('${t.studentId}', '${t.studentName}', ${idx})">समीक्षा जमा करें</button>
-                    `;
+            if (data.status === "success") {
+                sessionStorage.setItem("lfa_student_session", JSON.stringify({
+                    rollNo: data.rollNo,
+                    fullName: data.fullName,
+                    phone: data.phone,
+                    courseTrack: data.courseTrack
+                }));
+                alert(`बधाई हो ${data.fullName}! आपका Roll Number (${data.rollNo}) बन गया है। अब छात्र पोर्टल खुल रहा है।`);
+                window.location.href = "student.html";
+            } else {
+                alert(data.message || "पंजीकरण नहीं हो सका।");
+                if (data.status === "exists") {
+                    window.location.href = "student.html";
                 }
-                container.appendChild(card);
-            });
-        } catch (err) {
-            container.innerHTML = "<p style='color:#b91c1c;'>जवाब लोड नहीं हो सके। कृपया पेज रिफ्रेश करें।</p>";
-        }
-    }
-
-    async function submitReview(targetId, targetStudent, idx) {
-        if (!currentStudent) return;
-        const revText = document.getElementById(`rev-${idx}`).value.trim();
-        if (revText.length < 10) {
-            alert("कृपया स्पष्ट और तार्किक समीक्षा लिखें (कम से कम 10 अक्षर)।");
-            return;
-        }
-
-        const btn = document.getElementById(`rev-btn-${idx}`);
-        btn.disabled = true; btn.innerText = "जमा हो रहा है...";
-
-        try {
-            const res = await fetch(SCRIPT_URL, {
-                method: "POST",
-                body: JSON.stringify({
-                    action: "submitReview",
-                    reviewerId: currentStudent.studentId,
-                    targetId: targetId,
-                    reviewerName: currentStudent.fullName,
-                    targetStudent: targetStudent,
-                    reviewText: revText
-                })
-            });
-            const result = await res.json();
-            const reviewKey = `rev_done_${currentStudent.studentId}_${targetId}_${new Date().toDateString()}`;
-
-            if (result.status === "duplicate") {
-                alert(result.message);
-            } else {
-                alert("आपकी समीक्षा स्थायी रूप से दर्ज कर ली गई है!");
             }
-            localStorage.setItem(reviewKey, 'true');
-            loadPeerTasks();
-        } catch (err) {
-            alert("समीक्षा सेव करने में समस्या आई।");
-            btn.disabled = false; btn.innerText = "समीक्षा जमा करें";
+        } catch (e) {
+            alert("सर्वर से जुड़ने में समस्या आई।");
         }
+
+        btn.disabled = false;
+        btn.innerText = "Roll Number बनाएं और छात्र पोर्टल खोलें ➔";
     }
 
     async function submitFeedback() {
-        const name = document.getElementById('fb-name').value.trim();
-        const topic = document.getElementById('fb-topic').value;
-        const message = document.getElementById('fb-message').value.trim();
+        const name = document.getElementById("fb-name").value.trim();
+        const topic = document.getElementById("fb-topic").value;
+        const message = document.getElementById("fb-message").value.trim();
+
         if (!name || !message) {
-            alert("कृपया अपना नाम और संदेश दोनों लिखें।");
+            alert("कृपया अपना नाम और संदेश लिखें।");
             return;
         }
-        const btn = document.getElementById('fb-submit-btn');
+
+        const btn = document.getElementById("fb-submit-btn");
         btn.disabled = true;
         btn.innerText = "भेजा जा रहा है...";
 
         try {
             await fetch(SCRIPT_URL, {
                 method: "POST",
-                body: JSON.stringify({ action: "submitFeedback", name: name, topic: topic, message: message })
+                body: JSON.stringify({ action: "submitFeedback", name, topic, message })
             });
-            alert("आपका फीडबैक सफलतापूर्वक दर्ज कर लिया गया है। धन्यवाद!");
-            document.getElementById('fb-name').value = '';
-            document.getElementById('fb-message').value = '';
-        } catch (err) {
-            alert("फीडबैक भेजने में समस्या आई। कृपया पुनः प्रयास करें।");
+            alert("आपका फीडबैक सफलतापूर्वक दर्ज कर लिया गया है।");
+            document.getElementById("fb-name").value = "";
+            document.getElementById("fb-message").value = "";
+        } catch (e) {
+            alert("फीडबैक भेजने में समस्या आई।");
         }
+
         btn.disabled = false;
         btn.innerText = "फीडबैक भेजें";
     }
 
-    init();
+    syncPublicConfig();
 </script>
-
 </body>
 </html>
