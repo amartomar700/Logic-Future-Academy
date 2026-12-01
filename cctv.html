@@ -1,0 +1,935 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CCTV Animated Connection & Practical Lab | Logic Future Academy</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Noto+Serif+Devanagari:wght@600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --navy-dark: #071629;
+            --navy: #0f294a;
+            --navy-mid: #1e3a8a;
+            --gold: #d97706;
+            --gold-light: #fcd34d;
+            --bg: #f1f5f9;
+            --card: #ffffff;
+            --text: #1e293b;
+            --muted: #64748b;
+            --border: #cbd5e1;
+            --success: #15803d;
+            --danger: #b91c1c;
+        }
+
+        * {
+            box-sizing: border-box;
+            font-family: 'Noto Sans Devanagari', sans-serif;
+        }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.65;
+        }
+
+        .hidden { display: none !important; }
+
+        .top-hdr {
+            background: var(--navy);
+            color: #ffffff;
+            padding: 14px 18px;
+            border-bottom: 4px solid var(--gold);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .hdr-inner {
+            max-width: 1240px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .hdr-title {
+            margin: 0;
+            font-family: 'Noto Serif Devanagari', serif;
+            font-size: 20px;
+        }
+        .hdr-sub {
+            margin: 2px 0 0 0;
+            font-size: 12.5px;
+            color: var(--gold-light);
+        }
+        .hdr-btns {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        .hdr-btn, .hdr-link {
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 13px;
+            padding: 6px 12px;
+            border-radius: 6px;
+            border: 1px solid rgba(255,255,255,0.25);
+            background: transparent;
+            cursor: pointer;
+            font-weight: 600;
+        }
+        .hdr-btn:hover, .hdr-link:hover {
+            background: rgba(255,255,255,0.12);
+            color: var(--gold-light);
+        }
+        .hdr-gold {
+            background: var(--gold);
+            border-color: var(--gold);
+        }
+
+        .wrap {
+            max-width: 1240px;
+            margin: 18px auto;
+            padding: 0 14px;
+        }
+
+        .status-bar {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 12px 16px;
+            margin-bottom: 14px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            font-size: 13.5px;
+        }
+        .pill {
+            display: inline-block;
+            padding: 3px 10px;
+            border-radius: 14px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+        .pill-ok { background: #dcfce7; color: #166534; }
+        .pill-warn { background: #fef3c7; color: #92400e; }
+        .pill-err { background: #fee2e2; color: #991b1b; }
+        .pill-navy { background: #e0e7ff; color: var(--navy); }
+
+        /* Mobile Single-Box Switcher */
+        .mobile-tabs {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 6px;
+            margin-bottom: 12px;
+        }
+        .m-tab {
+            padding: 10px 6px;
+            border-radius: 8px;
+            border: 1.5px solid var(--border);
+            background: var(--card);
+            color: var(--navy);
+            font-weight: 700;
+            font-size: 12px;
+            cursor: pointer;
+            text-align: center;
+        }
+        .m-tab.active {
+            background: var(--navy);
+            color: #ffffff;
+            border-color: var(--navy);
+        }
+        .mobile-nav-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            margin-top: 12px;
+        }
+
+        .lab-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 16px;
+        }
+        @media (min-width: 821px) {
+            .lab-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .mobile-tabs, .mobile-nav-row {
+                display: none !important;
+            }
+            .lab-card.hidden-on-desktop {
+                display: block !important;
+            }
+        }
+
+        .lab-card {
+            background: var(--card);
+            border: 1.5px solid var(--border);
+            border-top: 4px solid var(--navy);
+            border-radius: 10px;
+            padding: 18px;
+            box-shadow: 0 4px 12px rgba(15, 41, 74, 0.04);
+        }
+        .card-title {
+            margin: 0 0 10px 0;
+            font-family: 'Noto Serif Devanagari', serif;
+            color: var(--navy);
+            font-size: 17.5px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .admin-guide-box {
+            background: #fdfbf7;
+            border: 1.5px solid #e5dec9;
+            border-left: 5px solid var(--gold);
+            border-radius: 8px;
+            padding: 12px 14px;
+            margin-bottom: 12px;
+            font-size: 14px;
+            white-space: pre-line;
+        }
+
+        /* Animated Devices Rack & Ports */
+        .devices-rack {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 10px;
+            margin-top: 10px;
+        }
+        .dev-node {
+            border: 1.5px solid var(--border);
+            border-radius: 8px;
+            padding: 10px;
+            background: #f8fafc;
+            transition: all 0.25s ease;
+        }
+        .dev-node.active-flow {
+            border-color: var(--success);
+            background: #f0fdf4;
+            box-shadow: 0 0 0 2px rgba(21, 128, 61, 0.16);
+        }
+        .dev-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 700;
+            font-size: 13.5px;
+            color: var(--navy);
+            margin-bottom: 6px;
+        }
+        .led-dot {
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            background: #94a3b8;
+            display: inline-block;
+        }
+        .dev-node.active-flow .led-dot {
+            background: #22c55e;
+            animation: pulseLed 1.1s infinite;
+        }
+        @keyframes pulseLed {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.35); opacity: 0.65; }
+        }
+        .port-chip {
+            display: inline-block;
+            font-size: 11px;
+            font-weight: 700;
+            padding: 2px 6px;
+            border-radius: 4px;
+            margin: 2px 2px 0 0;
+            background: #e2e8f0;
+            color: #0f172a;
+            border: 1px solid #cbd5e1;
+        }
+        .port-chip.linked {
+            background: #bbf7d0;
+            color: #14532d;
+            border-color: #22c55e;
+        }
+
+        /* Active Wire Line Animation */
+        .wire-status-box {
+            background: #0f172a;
+            color: #f8fafc;
+            border-radius: 8px;
+            padding: 12px 14px;
+            margin: 12px 0;
+            font-size: 13.5px;
+        }
+        .wire-track {
+            height: 6px;
+            background: #334155;
+            border-radius: 4px;
+            overflow: hidden;
+            margin-top: 8px;
+            position: relative;
+        }
+        .wire-flow-bar {
+            height: 100%;
+            width: 35%;
+            background: #22c55e;
+            border-radius: 4px;
+            animation: flowSlide 1.2s linear infinite;
+            display: none;
+        }
+        .wire-flow-bar.running {
+            display: block;
+        }
+        @keyframes flowSlide {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(350%); }
+        }
+
+        .result-badge-box {
+            padding: 11px 14px;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 14px;
+            margin-top: 10px;
+        }
+        .res-correct { background: #f0fdf4; color: var(--success); border: 1.5px solid #86efac; }
+        .res-wrong { background: #fef2f2; color: var(--danger); border: 1.5px solid #fca5a5; }
+        .res-idle { background: #f8fafc; color: var(--muted); border: 1.5px solid var(--border); }
+
+        /* Monitor Display Screen */
+        .cctv-monitor {
+            background: #090d16;
+            border: 5px solid #1e293b;
+            border-radius: 10px;
+            padding: 12px;
+            color: #e2e8f0;
+            margin-top: 10px;
+        }
+        .monitor-top {
+            display: flex;
+            justify-content: space-between;
+            font-size: 12px;
+            color: #94a3b8;
+            border-bottom: 1px solid #1e293b;
+            padding-bottom: 6px;
+            margin-bottom: 10px;
+        }
+        .cam-feed-screen {
+            background: #111827;
+            border: 1px solid #334155;
+            border-radius: 6px;
+            min-height: 150px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 14px;
+            position: relative;
+            overflow: hidden;
+        }
+        .cam-feed-screen.live-cam {
+            background: radial-gradient(circle at center, #1e293b 0%, #090d16 100%);
+            border-color: #22c55e;
+        }
+        .rec-tag {
+            position: absolute;
+            top: 8px;
+            left: 10px;
+            font-size: 11px;
+            font-weight: 700;
+            color: #ef4444;
+        }
+        .cam-animated-subject {
+            font-size: 32px;
+            margin-bottom: 6px;
+        }
+        .cam-feed-screen.live-cam .cam-animated-subject {
+            animation: camPan 2.4s ease-in-out infinite alternate;
+        }
+        @keyframes camPan {
+            0% { transform: translateX(-18px); }
+            100% { transform: translateX(18px); }
+        }
+
+        .chat-box, .bot-box {
+            max-height: 185px;
+            overflow-y: auto;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 10px;
+            margin-bottom: 10px;
+            font-size: 13px;
+        }
+        .msg-bubble {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            padding: 7px 10px;
+            margin-bottom: 6px;
+        }
+        .msg-bubble.admin-b {
+            background: #fffbeb;
+            border-color: #fcd34d;
+        }
+
+        .admin-panel {
+            background: var(--card);
+            border: 2px solid var(--gold);
+            border-radius: 10px;
+            padding: 20px;
+            margin-top: 20px;
+        }
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 12px;
+        }
+        label {
+            display: block;
+            font-weight: 600;
+            font-size: 13px;
+            color: var(--navy);
+            margin-bottom: 4px;
+        }
+        select, input, textarea {
+            width: 100%;
+            padding: 8px 11px;
+            border: 1.5px solid var(--border);
+            border-radius: 6px;
+            font-size: 13.5px;
+            margin-bottom: 10px;
+            background: #ffffff;
+        }
+        .btn {
+            background: var(--navy);
+            color: #ffffff;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 6px;
+            font-size: 13.5px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .btn:hover:not(:disabled) { background: var(--navy-mid); }
+        .btn:disabled { background: #94a3b8; cursor: not-allowed; }
+        .btn-gold { background: var(--gold); color: #ffffff; }
+        .btn-success { background: var(--success); color: #ffffff; }
+        .btn-sm { padding: 6px 11px; font-size: 12.5px; }
+    </style>
+</head>
+<body>
+
+<header class="top-hdr">
+    <div class="hdr-inner">
+        <div>
+            <h1 class="hdr-title">LOGIC FUTURE ACADEMY — CCTV ANIMATED CONNECTION LAB</h1>
+            <p class="hdr-sub">HD/IP Camera, DVR/NVR, PoE Switch, 12V SMPS, HDD, Wire & Ports — Live View & Marks</p>
+        </div>
+        <div class="hdr-btns">
+            <a href="index.html" class="hdr-link">🏠 Main Page</a>
+            <a href="code-class.html" class="hdr-link">💻 Coding Lab</a>
+            <button type="button" class="hdr-btn hdr-gold" onclick="scrollToAdmin()">🛡️ Admin Control</button>
+        </div>
+    </div>
+</header>
+
+<div class="wrap">
+
+    <!-- Status & Marks Strip -->
+    <div class="status-bar">
+        <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+            <span class="pill pill-navy" id="cctv-batch-pill">Batch: CCTV Lab</span>
+            <strong id="cctv-student-label">छात्र: Guest</strong>
+            <button type="button" class="btn btn-sm" onclick="setStudentRoll()">Roll No डालें</button>
+        </div>
+        <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+            <span class="pill pill-ok" id="cctv-marks-pill">प्राप्त Marks: 0</span>
+            <span class="pill pill-warn" id="cctv-conn-pill">Connection: प्रतीक्षारत</span>
+        </div>
+    </div>
+
+    <!-- Phone Single-Box Tabs -->
+    <div class="mobile-tabs" id="mobile-tabs">
+        <button type="button" class="m-tab active" data-m="1" onclick="switchMobileBox(1)">1. पाठ व पोर्ट</button>
+        <button type="button" class="m-tab" data-m="2" onclick="switchMobileBox(2)">2. वायर जोड़ें</button>
+        <button type="button" class="m-tab" data-m="3" onclick="switchMobileBox(3)">3. Monitor View</button>
+        <button type="button" class="m-tab" data-m="4" onclick="switchMobileBox(4)">4. चर्चा व Bot</button>
+    </div>
+
+    <div class="lab-grid">
+
+        <!-- BOX 1: ADMIN DEVICE GUIDE + ALL CCTV DEVICES & PORTS -->
+        <section class="lab-card" id="lab-box-1" data-lab-box="1">
+            <h2 class="card-title">📦 Box 1: शिक्षक का मार्गदर्शन व सभी CCTV Devices / Ports</h2>
+
+            <div class="admin-guide-box" id="admin-explanation-display">शिक्षक (Admin) का निर्देश: HD Camera की BNC वीडियो केबल DVR के BNC CH1 पोर्ट में जुड़ती है और 12V SMPS से कैमरा व DVR को पावर मिलती है। सही कनेक्शन जोड़ने पर "Connection Correct" आएगा और Monitor पर Camera View दिखेगा।</div>
+
+            <div class="devices-rack" id="devices-rack">
+                <div class="dev-node" id="dev-HD_CAM">
+                    <div class="dev-head"><span>📷 HD Camera</span><span class="led-dot"></span></div>
+                    <span class="port-chip" id="port-HD_CAM_BNC">BNC Out</span>
+                    <span class="port-chip" id="port-HD_CAM_DC">12V DC In</span>
+                </div>
+                <div class="dev-node" id="dev-IP_CAM">
+                    <div class="dev-head"><span>🎥 IP Camera</span><span class="led-dot"></span></div>
+                    <span class="port-chip" id="port-IP_CAM_RJ45">RJ45 PoE/LAN</span>
+                </div>
+                <div class="dev-node" id="dev-SMPS">
+                    <div class="dev-head"><span>⚡ 12V SMPS</span><span class="led-dot"></span></div>
+                    <span class="port-chip" id="port-SMPS_AC">AC 230V In</span>
+                    <span class="port-chip" id="port-SMPS_DC">12V DC Out</span>
+                </div>
+                <div class="dev-node" id="dev-POE">
+                    <div class="dev-head"><span>🔀 PoE Switch</span><span class="led-dot"></span></div>
+                    <span class="port-chip" id="port-POE_OUT">PoE Port 1</span>
+                    <span class="port-chip" id="port-POE_UP">LAN Uplink</span>
+                </div>
+                <div class="dev-node" id="dev-DVR">
+                    <div class="dev-head"><span>📼 DVR + HDD</span><span class="led-dot"></span></div>
+                    <span class="port-chip" id="port-DVR_BNC">BNC CH1</span>
+                    <span class="port-chip" id="port-DVR_DC">12V DC In</span>
+                    <span class="port-chip" id="port-DVR_HDD">SATA HDD</span>
+                    <span class="port-chip" id="port-DVR_HDMI">HDMI Out</span>
+                </div>
+                <div class="dev-node" id="dev-NVR">
+                    <div class="dev-head"><span>🗄️ NVR + HDD</span><span class="led-dot"></span></div>
+                    <span class="port-chip" id="port-NVR_LAN">LAN/PoE In</span>
+                    <span class="port-chip" id="port-NVR_HDD">SATA HDD</span>
+                    <span class="port-chip" id="port-NVR_HDMI">HDMI Out</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- BOX 2: WIRE, CONNECTOR & TARGET PORT CONNECTION BUILDER -->
+        <section class="lab-card hidden-on-desktop" id="lab-box-2" data-lab-box="2">
+            <h2 class="card-title">🔌 Box 2: वायर, कनेक्टर और पोर्ट जोड़ें (Connection Builder)</h2>
+
+            <div class="admin-guide-box" style="background:#eff6ff; border-color:#bfdbfe; border-left-color:var(--navy-mid);">
+                <strong>❓ प्रश्न:</strong> <span id="active-question-text">यह वायर / कनेक्शन कहाँ जुड़ेगा? सही Wire, Connector और Target Port चुनकर जोड़ें।</span>
+            </div>
+
+            <div class="grid-2">
+                <div>
+                    <label>1. Source Device व Wire चुनें:</label>
+                    <select id="sel-wire">
+                        <option value="RG59_BNC|HD_CAM_BNC">RG59 Coaxial Wire + BNC (HD Camera BNC Out)</option>
+                        <option value="DC_12V|HD_CAM_DC">12V DC Wire + DC Pin (HD Camera 12V In)</option>
+                        <option value="DC_12V_DVR|SMPS_DC">12V DC Power Wire (12V SMPS DC Out)</option>
+                        <option value="CAT6_IP|IP_CAM_RJ45">CAT6 Cable + RJ45 (IP Camera Port)</option>
+                        <option value="CAT6_NVR|POE_OUT">CAT6 PoE Wire + RJ45 (PoE Switch Out)</option>
+                        <option value="HDMI_MON|DVR_HDMI">HDMI Cable (DVR HDMI Out)</option>
+                        <option value="HDMI_NVR|NVR_HDMI">HDMI Cable (NVR HDMI Out)</option>
+                        <option value="SATA_HDD|DVR_HDD">SATA Cable + Power (HDD inside DVR)</option>
+                    </select>
+                </div>
+                <div>
+                    <label>2. Target Device व Port चुनें (कहाँ जुड़ेगा?):</label>
+                    <select id="sel-target">
+                        <option value="DVR|DVR_BNC">DVR — BNC CH1 Port</option>
+                        <option value="DVR|DVR_DC">DVR — 12V DC In Port</option>
+                        <option value="DVR|DVR_HDD">DVR — SATA HDD Slot</option>
+                        <option value="DVR|DVR_HDMI">DVR — HDMI Out Port</option>
+                        <option value="POE|POE_OUT">PoE Switch — PoE Port 1</option>
+                        <option value="NVR|NVR_LAN">NVR — LAN / PoE Port</option>
+                        <option value="NVR|NVR_HDMI">NVR — HDMI Out Port</option>
+                        <option value="MON|MON_HDMI">Monitor — HDMI In Port</option>
+                    </select>
+                </div>
+            </div>
+
+            <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                <button type="button" class="btn btn-success" onclick="checkConnection()">🔗 Connection जोड़ें व जाँचें</button>
+                <button type="button" class="btn btn-sm" onclick="resetConnectionFlow()">↺ रीसेट करें</button>
+            </div>
+
+            <div class="wire-status-box">
+                <div id="wire-live-label">Wire Status: अभी कोई कनेक्शन सक्रिय नहीं है।</div>
+                <div class="wire-track"><div class="wire-flow-bar" id="wire-flow-bar"></div></div>
+            </div>
+
+            <div id="connection-result-box" class="result-badge-box res-idle">
+                परिणाम यहाँ दिखेगा: सही जोड़ने पर "Connection Correct" लिखा आएगा।
+            </div>
+        </section>
+
+        <!-- BOX 3: MONITOR DISPLAY (LIVE CAMERA VIEW WHEN CORRECT) -->
+        <section class="lab-card hidden-on-desktop" id="lab-box-3" data-lab-box="3">
+            <h2 class="card-title">🖥️ Box 3: Monitor Display व Camera View</h2>
+
+            <div class="cctv-monitor">
+                <div class="monitor-top">
+                    <span id="mon-source-label">INPUT: NO SIGNAL</span>
+                    <span id="mon-hdd-label">HDD: STANDBY</span>
+                </div>
+                <div class="cam-feed-screen" id="cam-feed-screen">
+                    <span class="rec-tag" id="cam-rec-tag" style="display:none;">● LIVE REC</span>
+                    <div class="cam-animated-subject" id="cam-visual-icon">📡</div>
+                    <strong id="cam-feed-title">NO SIGNAL / कनेक्शन अधूरा है</strong>
+                    <p id="cam-feed-desc" style="margin: 4px 0 0 0; font-size: 12.5px; color: #94a3b8;">सही wire और port जोड़ने पर यहाँ Camera View दिखाई देगा।</p>
+                </div>
+            </div>
+
+            <div style="margin-top: 12px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
+                <span style="font-size: 13.5px; font-weight: 700; color: var(--navy);" id="marks-earned-text">इस टास्क के Marks: 0 / 20</span>
+                <button type="button" class="btn btn-sm btn-gold" onclick="submitMarksToSheet()">💾 Marks सेव करें</button>
+            </div>
+        </section>
+
+        <!-- BOX 4: STUDENT DISCUSSION + AUTO BOT -->
+        <section class="lab-card hidden-on-desktop" id="lab-box-4" data-lab-box="4">
+            <h2 class="card-title">🤖 Box 4: Auto-Bot Help व Student Discussion</h2>
+
+            <label>🤖 Auto-Bot (Device, Wire, Connector & Port जानकारी):</label>
+            <div class="bot-box" id="auto-bot-feed">
+                <div class="msg-bubble">
+                    <strong>Auto-Bot:</strong> नमस्ते! मैं CCTV Lab Auto-Bot हूँ। HD Camera के लिए BNC + 12V SMPS, IP Camera के लिए CAT6 RJ45 + PoE Switch/NVR, HDD के लिए SATA, और Monitor के लिए HDMI इस्तेमाल होता है। नीचे सवाल पूछें या hint लें।
+                </div>
+            </div>
+            <div style="display: flex; gap: 6px; margin-bottom: 12px;">
+                <input type="text" id="bot-query-input" placeholder="जैसे: dvr, hdd, poe, bnc, smps, monitor..." style="margin: 0; flex: 1;" onkeydown="if(event.key==='Enter') askAutoBot()">
+                <button type="button" class="btn btn-sm btn-gold" onclick="askAutoBot()">Bot से पूछें</button>
+            </div>
+
+            <label>💬 Student Discussion (शिक्षक को दिखेगा):</label>
+            <div class="chat-box" id="cctv-chat-feed">
+                <div class="msg-bubble admin-b"><strong>शिक्षक:</strong> अपना कनेक्शन जोड़ें और कोई संदेह हो तो यहाँ लिखें।</div>
+            </div>
+            <div style="display: flex; gap: 6px;">
+                <input type="text" id="cctv-chat-input" placeholder="शिक्षक से सवाल पूछें..." style="margin: 0; flex: 1;" onkeydown="if(event.key==='Enter') sendCctvChat()">
+                <button type="button" class="btn btn-sm" onclick="sendCctvChat()">भेजें</button>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- Mobile Next / Prev Box Bar -->
+    <div class="mobile-nav-row" id="mobile-nav-row">
+        <button type="button" class="btn btn-sm" id="m-prev-btn" onclick="moveMobileBox(-1)">← पिछला Box</button>
+        <button type="button" class="btn btn-sm btn-gold" id="m-next-btn" onclick="moveMobileBox(1)">अगला Box ➔</button>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- ADMIN CONTROL PANEL (INSIDE cctv.html)                    -->
+    <!-- ========================================================= -->
+    <section class="admin-panel" id="admin-cctv-panel">
+        <h2 class="card-title" style="color: #92400e;">🛡️ Admin CCTV Lab Control</h2>
+
+        <div id="adm-login-area">
+            <p style="font-size: 13px; color: var(--muted); margin-top: 0;">अपना व्याख्या बॉक्स (Box 1), कनेक्शन प्रश्न/सही जोड़, और Marks अपडेट करने के लिए एडमिन पासवर्ड डालें:</p>
+            <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                <input type="password" id="adm-pwd" placeholder="Admin Password" style="margin: 0; flex: 1; min-width: 180px;">
+                <button type="button" class="btn btn-gold" onclick="unlockCctvAdmin()">Admin Unlock</button>
+            </div>
+        </div>
+
+        <div id="adm-controls-area" class="hidden">
+            <label>Box 1 — शिक्षक का स्पष्टीकरण (कौन-सा device कैसे काम करता है और किससे जुड़ता है):</label>
+            <textarea id="adm-explain-input" rows="3"></textarea>
+
+            <div class="grid-2">
+                <div>
+                    <label>कनेक्शन प्रश्न (छात्र को दिखने वाला सवाल):</label>
+                    <input type="text" id="adm-question-input" value="यह HD Camera की BNC वीडियो वायर DVR के किस पोर्ट में जुड़ेगी?">
+                </div>
+                <div>
+                    <label>सही Connection Key (Wire|Target):</label>
+                    <select id="adm-expected-pair">
+                        <option value="RG59_BNC|DVR|DVR_BNC">HD Camera BNC -> DVR BNC CH1</option>
+                        <option value="DC_12V_DVR|DVR|DVR_DC">12V SMPS DC -> DVR 12V DC In</option>
+                        <option value="CAT6_IP|POE|POE_OUT">IP Camera CAT6 -> PoE Switch Port 1</option>
+                        <option value="CAT6_NVR|NVR|NVR_LAN">PoE/LAN -> NVR LAN/PoE Port</option>
+                        <option value="SATA_HDD|DVR|DVR_HDD">SATA HDD -> DVR SATA HDD Slot</option>
+                        <option value="HDMI_MON|MON|MON_HDMI">DVR HDMI Out -> Monitor HDMI In</option>
+                    </select>
+                </div>
+            </div>
+
+            <button type="button" class="btn btn-success" onclick="applyAdminCctvSetup()">लाइव Lab में अपडेट करें</button>
+        </div>
+    </section>
+
+</div>
+
+<script>
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyewTrYSdFgqaZvCkFdwRLOotlEf4OPhfhI7_p30xcFpF9nb_Pd1SQeMshTlQTk7ftOrw/exec";
+
+    let currentBox = 1;
+    let earnedMarks = 0;
+    let totalMarks = 0;
+    let adminPass = sessionStorage.getItem("lfa_admin_pwd") || "";
+
+    let studentInfo = JSON.parse(sessionStorage.getItem("lfa_code_student") || "null");
+    if (!studentInfo) {
+        const s = JSON.parse(sessionStorage.getItem("lfa_student_session") || "null");
+        if (s && s.rollNo) studentInfo = { rollNo: s.rollNo, name: s.fullName || s.rollNo };
+    }
+
+    function updateStudentHeader() {
+        const el = document.getElementById("cctv-student-label");
+        el.innerText = (studentInfo && studentInfo.rollNo)
+            ? `छात्र: ${studentInfo.name} (${studentInfo.rollNo})`
+            : "छात्र: Guest (Roll No डालें)";
+    }
+
+    function setStudentRoll() {
+        const r = prompt("अपना Roll Number डालें (जैसे LFA-1001):", (studentInfo && studentInfo.rollNo) || "");
+        if (!r) return;
+        const n = prompt("अपना नाम डालें:", (studentInfo && studentInfo.name) || r.trim().toUpperCase());
+        studentInfo = { rollNo: r.trim().toUpperCase(), name: (n || r.trim().toUpperCase()).trim() };
+        sessionStorage.setItem("lfa_code_student", JSON.stringify(studentInfo));
+        updateStudentHeader();
+    }
+
+    /* Phone Single-Box Navigation */
+    function switchMobileBox(num) {
+        currentBox = Math.max(1, Math.min(4, num));
+        document.querySelectorAll(".m-tab").forEach(b => {
+            b.classList.toggle("active", Number(b.getAttribute("data-m")) === currentBox);
+        });
+        document.querySelectorAll("[data-lab-box]").forEach(card => {
+            const bNum = Number(card.getAttribute("data-lab-box"));
+            if (window.innerWidth <= 820) {
+                card.classList.toggle("hidden", bNum !== currentBox);
+            } else {
+                card.classList.remove("hidden");
+            }
+        });
+        document.getElementById("m-prev-btn").disabled = currentBox === 1;
+        document.getElementById("m-next-btn").disabled = currentBox === 4;
+        document.getElementById("m-next-btn").innerText = currentBox === 4 ? "अंतिम Box ✓" : `अगला Box (${currentBox + 1}) ➔`;
+    }
+
+    function moveMobileBox(d) {
+        switchMobileBox(currentBox + d);
+    }
+
+    window.addEventListener("resize", () => switchMobileBox(currentBox));
+
+    /* Connection Validation & Animated Camera Output */
+    function checkConnection() {
+        const wireVal = document.getElementById("sel-wire").value; // e.g. RG59_BNC|HD_CAM_BNC
+        const targetVal = document.getElementById("sel-target").value; // e.g. DVR|DVR_BNC
+        const [wireCode, srcPortId] = wireVal.split("|");
+        const [tgtDev, tgtPortId] = targetVal.split("|");
+
+        const expectedPair = document.getElementById("adm-expected-pair").value; // e.g. RG59_BNC|DVR|DVR_BNC
+        const [expWire, expDev, expPort] = expectedPair.split("|");
+
+        const isCorrect = (wireCode === expWire && tgtDev === expDev && tgtPortId === expPort);
+        const resBox = document.getElementById("connection-result-box");
+        const connPill = document.getElementById("cctv-conn-pill");
+        const flowBar = document.getElementById("wire-flow-bar");
+        const wireLabel = document.getElementById("wire-live-label");
+
+        if (isCorrect) {
+            resBox.className = "result-badge-box res-correct";
+            resBox.innerText = "✅ Connection Correct! सही Wire, Connector और Port जुड़ गया है।";
+            connPill.className = "pill pill-ok";
+            connPill.innerText = "Connection: Connection Correct";
+            flowBar.classList.add("running");
+            wireLabel.innerText = `Active Wire: ${wireCode} ➔ ${tgtDev} (${tgtPortId}) [Signal/Power Flowing]`;
+
+            // Highlight ports & devices
+            document.querySelectorAll(".port-chip").forEach(p => p.classList.remove("linked"));
+            document.querySelectorAll(".dev-node").forEach(d => d.classList.remove("active-flow"));
+            if (document.getElementById("port-" + srcPortId)) document.getElementById("port-" + srcPortId).classList.add("linked");
+            if (document.getElementById("port-" + tgtPortId)) document.getElementById("port-" + tgtPortId).classList.add("linked");
+
+            const srcDevKey = srcPortId.split("_").slice(0, -1).join("_");
+            if (document.getElementById("dev-" + srcDevKey)) document.getElementById("dev-" + srcDevKey).classList.add("active-flow");
+            if (document.getElementById("dev-" + tgtDev)) document.getElementById("dev-" + tgtDev).classList.add("active-flow");
+
+            // Show live animated camera feed on Monitor
+            activateMonitorFeed(wireCode, tgtDev);
+
+            if (earnedMarks === 0) {
+                earnedMarks = 20;
+                totalMarks += 20;
+                document.getElementById("cctv-marks-pill").innerText = `प्राप्त Marks: ${totalMarks}`;
+                document.getElementById("marks-earned-text").innerText = `इस टास्क के Marks: ${earnedMarks} / 20`;
+            }
+
+            if (window.innerWidth <= 820) {
+                switchMobileBox(3);
+            }
+        } else {
+            resBox.className = "result-badge-box res-wrong";
+            resBox.innerText = "❌ Connection Galat! सही device/port चुनें (Auto-Bot से मदद ले सकते हैं)।";
+            connPill.className = "pill pill-err";
+            connPill.innerText = "Connection: Galat";
+            flowBar.classList.remove("running");
+            wireLabel.innerText = `Mismatch: ${wireCode} ➔ ${tgtDev} (${tgtPortId}) — सही कनेक्शन नहीं है।`;
+            resetMonitorToNoSignal();
+        }
+    }
+
+    function activateMonitorFeed(wireCode, tgtDev) {
+        const screen = document.getElementById("cam-feed-screen");
+        screen.classList.add("live-cam");
+        document.getElementById("cam-rec-tag").style.display = "inline-block";
+        document.getElementById("cam-visual-icon").innerText = "📹";
+        document.getElementById("cam-feed-title").innerText = "CAMERA LIVE VIEW ACTIVE";
+        document.getElementById("cam-feed-desc").innerText = `Source: ${wireCode} | Connected to: ${tgtDev} | Recording Active`;
+        document.getElementById("mon-source-label").innerText = `INPUT: ${tgtDev} LIVE`;
+        document.getElementById("mon-hdd-label").innerText = "HDD: RECORDING ●";
+    }
+
+    function resetMonitorToNoSignal() {
+        const screen = document.getElementById("cam-feed-screen");
+        screen.classList.remove("live-cam");
+        document.getElementById("cam-rec-tag").style.display = "none";
+        document.getElementById("cam-visual-icon").innerText = "📡";
+        document.getElementById("cam-feed-title").innerText = "NO SIGNAL / कनेक्शन अधूरा है";
+        document.getElementById("cam-feed-desc").innerText = "सही wire और port जोड़ने पर यहाँ Camera View दिखाई देगा।";
+        document.getElementById("mon-source-label").innerText = "INPUT: NO SIGNAL";
+        document.getElementById("mon-hdd-label").innerText = "HDD: STANDBY";
+    }
+
+    function resetConnectionFlow() {
+        earnedMarks = 0;
+        document.getElementById("marks-earned-text").innerText = "इस टास्क के Marks: 0 / 20";
+        document.getElementById("connection-result-box").className = "result-badge-box res-idle";
+        document.getElementById("connection-result-box").innerText = "परिणाम यहाँ दिखेगा: सही जोड़ने पर \"Connection Correct\" लिखा आएगा।";
+        document.getElementById("cctv-conn-pill").className = "pill pill-warn";
+        document.getElementById("cctv-conn-pill").innerText = "Connection: प्रतीक्षारत";
+        document.getElementById("wire-flow-bar").classList.remove("running");
+        document.getElementById("wire-live-label").innerText = "Wire Status: अभी कोई कनेक्शन सक्रिय नहीं है।";
+        document.querySelectorAll(".port-chip").forEach(p => p.classList.remove("linked"));
+        document.querySelectorAll(".dev-node").forEach(d => d.classList.remove("active-flow"));
+        resetMonitorToNoSignal();
+    }
+
+    /* Auto-Bot Help */
+    function askAutoBot() {
+        const inp = document.getElementById("bot-query-input");
+        const q = inp.value.trim();
+        if (!q) return;
+        const ql = q.toLowerCase();
+
+        let reply = "HD Camera के लिए BNC वीडियो + 12V SMPS पावर, IP Camera के लिए CAT6 RJ45 + PoE Switch/NVR, HDD के लिए SATA पोर्ट, और Monitor के लिए HDMI पोर्ट इस्तेमाल होता है।";
+        if (ql.includes("dvr") || ql.includes("bnc") || ql.includes("hd")) {
+            reply = "HD Camera की BNC वीडियो केबल DVR के BNC CH1 पोर्ट में लगती है, और HD Camera व DVR को 12V SMPS से 12V DC पावर दी जाती है।";
+        } else if (ql.includes("ip") || ql.includes("poe") || ql.includes("nvr") || ql.includes("rj45")) {
+            reply = "IP Camera में RJ45 कनेक्टर और CAT6 केबल लगती है। यह PoE Switch के PoE Port या NVR के LAN/PoE पोर्ट से जुड़ती है।";
+        } else if (ql.includes("hdd") || ql.includes("sata")) {
+            reply = "HDD (Hard Disk Drive) DVR या NVR के अंदर SATA डेटा और पावर कनेक्शन से जुड़ती है, जिससे कैमरा रिकॉर्डिंग सेव होती है।";
+        } else if (ql.includes("smps") || ql.includes("power") || ql.includes("12v")) {
+            reply = "12V SMPS AC 230V लेकर 12V DC आउटपुट देता है, जिससे HD कैमरे और DVR को सुरक्षित पावर मिलती है।";
+        } else if (ql.includes("monitor") || ql.includes("hdmi") || ql.includes("view")) {
+            reply = "DVR या NVR के HDMI Out पोर्ट से HDMI केबल Monitor के HDMI In में जुड़ती है, जिससे स्क्रीन पर कैमरा व्यू दिखता है।";
+        }
+
+        const feed = document.getElementById("auto-bot-feed");
+        feed.innerHTML += `<div class="msg-bubble"><strong>आप:</strong> ${escapeTxt(q)}</div>`;
+        feed.innerHTML += `<div class="msg-bubble admin-b"><strong>Auto-Bot:</strong> ${escapeTxt(reply)}</div>`;
+        feed.scrollTop = feed.scrollHeight;
+        inp.value = "";
+    }
+
+    /* Student Discussion -> Admin */
+    async function sendCctvChat() {
+        const inp = document.getElementById("cctv-chat-input");
+        const msg = inp.value.trim();
+        if (!msg) return;
+        if (!studentInfo || !studentInfo.rollNo) {
+            setStudentRoll();
+            if (!studentInfo || !studentInfo.rollNo) return;
+        }
+
+        const feed = document.getElementById("cctv-chat-feed");
+        feed.innerHTML += `<div class="msg-bubble"><strong>${escapeTxt(studentInfo.name)} (${escapeTxt(studentInfo.rollNo)}):</strong> ${escapeTxt(msg)}</div>`;
+        feed.scrollTop = feed.scrollHeight;
+        inp.value = "";
+
+        try {
+            await fetch(SCRIPT_URL, {
+                method: "POST",
+                body: JSON.stringify({
+                    action: "postCodeChat",
+                    categoryKey: "IP_CCTV_LAN_GROUP",
+                    senderRole: "STUDENT",
+                    rollNo: studentInfo.rollNo,
+                    message: "[CCTV Lab] " + msg
+                })
+            });
+        } catch (e) {}
+    }
+
+    async function submitMarksToSheet() {
+        if (!studentInfo || !studentInfo.rollNo) {
+            setStudentRoll();
+            if (!studentInfo || !studentInfo.rollNo) return;
+        }
+        if (earnedMarks <= 0) {
+            alert("पहले सही कनेक्शन जोड़ें ताकि Marks मिलें।");
+            return;
+        }
+
+        try {
+            await fetch(SCRIPT_URL, {
+                method: "POST",
+                body: JSON.stringify({
+                    action: "submitCodeAttempt",
+                    categoryKey: "IP_CCTV_LAN_GROUP",
+                    rollNo: studentInfo.rollNo,
+                    codeContent: "CCTV Connection Verified: " + document.getElementById("adm-expected-pair").value,
+                    outputSummary: "Connection Correct | Marks: " + totalMarks,
+                    isFinalSubmit: true
+                })
+            });
+            alert(`आपके Marks (${totalMarks}) सेव हो गए हैं!`);
+        } catch (e) {
+            alert("Marks सेव करने में समस्या आई।");
+        }
+    }
+
+    /* Admin Controls inside cctv.html */
+    function scrollToAdmin() {
+        document.getElementById("admin-cctv-panel").scrollIntoView({ behavior: "smooth" });
+    }
+
+    async function unlockCctvAdmin() {
+        const pwd = document.getElementById("adm-pwd").value.trim();
+        if (!pwd) return;
+        const res = await fetch(SCRIPT_URL, {
+            method: "POST",
+            body: JSON.stringify({ action: "verifyAdminPassword", password: pwd })
+        });
+        const data = await res.json();
+        if (data.status === "success") {
+            adminPass = pwd;
+            sessionStorage.setItem("lfa_admin_pwd", pwd);
+            document.getElementById("adm-login-area").classList.add("hidden");
+            document.getElementById("adm-controls-area").classList.remove("hidden");
+            document.getElementById("adm-explain-input").value = document.getElementById("admin-explanation-display").innerText;
+        } else {
+            alert("गलत पासवर्ड।");
+        }
+    }
+
+    function applyAdminCctvSetup() {
+        const exp = document.getElementById("adm-explain-input").value.trim();
+        const q = document.getElementById("adm-question-input").value.trim();
+        if (exp) document.getElementById("admin-explanation-display").innerText = exp;
+        if (q) document.getElementById("active-question-text").innerText = q;
+        resetConnectionFlow();
+        alert("CCTV Lab का नया निर्देश व कनेक्शन प्रश्न अपडेट हो गया है।");
+    }
+
+    function escapeTxt(s) {
+        return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    }
+
+    updateStudentHeader();
+    switchMobileBox(1);
+</script>
+</body>
+</html>
